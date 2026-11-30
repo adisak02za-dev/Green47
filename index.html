@@ -352,8 +352,19 @@
   .seg button.active{background:var(--surface);color:var(--green-deep);border-color:var(--green)}
   .seg button:active{transform:scale(.97)}
 
+  /* ============ หน้าล็อกอิน ============ */
+  .login{position:fixed;inset:0;z-index:100;background:var(--ground);overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(24px + var(--safe-b))}
+  .login-card{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px 20px}
+  .login-logo{width:64px;height:64px;border-radius:18px;background:var(--bar-bg);color:#fff;display:grid;place-items:center;margin:0 auto 14px}
+  .login h2{font:700 22px/1.3 var(--f-disp);text-align:center}
+  .login .lead{text-align:center;color:var(--ink-3);font-size:14.5px;margin:6px 0 22px}
+  .login .inp{margin-bottom:12px}
+  .login .sync-status{text-align:center}
+  .login-skip{display:block;margin:16px auto 0;color:var(--ink-3);font-size:14px;text-decoration:underline}
+  body.locked{overflow:hidden}
+
   #toast{position:fixed;left:50%;bottom:calc(88px + var(--safe-b));transform:translateX(-50%);background:var(--toast-bg);color:var(--toast-ink);padding:12px 18px;border-radius:14px;
-         font-size:14.5px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50;width:max-content;max-width:min(92vw,480px);text-align:center}
+         font-size:14.5px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:200;width:max-content;max-width:min(92vw,480px);text-align:center}
   #toast.show{opacity:1}
 
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -376,6 +387,19 @@
 </style>
 </head>
 <body>
+
+<section id="loginScreen" class="login" hidden>
+  <div class="login-card">
+    <div class="login-logo" data-icon="drop"></div>
+    <h2>บันทึกน้ำยาง</h2>
+    <p class="lead">ใส่รหัสคีย์เพื่อเชื่อมต่อข้อมูล<br>ใช้รหัสเดียวกันทุกเครื่อง ข้อมูลจะซิงค์ให้อัตโนมัติ</p>
+    <label class="flabel" for="syncKeyInput">รหัสคีย์ซิงค์</label>
+    <input type="text" id="syncKeyInput" class="inp" placeholder="เช่น adisak-47" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
+    <button type="button" class="btn wide" id="connectSyncBtn"><span data-icon="check"></span>เชื่อมต่อและซิงค์</button>
+    <p id="syncStatus" class="sync-status"></p>
+    <button type="button" class="login-skip" id="skipLoginBtn">ใช้งานในเครื่องนี้อย่างเดียว (ไม่ซิงค์)</button>
+  </div>
+</section>
 
 <header class="appbar">
   <div class="appbar-in">
@@ -450,12 +474,10 @@
     </div>
 
     <div class="group">
-      <h3>ซิงค์ข้อมูลอัตโนมัติ (Real-time)</h3>
-      <p class="help">ใส่รหัสคีย์เดียวกันในทุกเครื่อง (เช่น adisak-suan-2569) เมื่อแก้ไขเครื่องหนึ่ง อีกเครื่องจะเปลี่ยนตามทันทีโดยอัตโนมัติ</p>
-      <label class="flabel" for="syncKeyInput">รหัสคีย์ซิงค์</label>
-      <input type="text" id="syncKeyInput" class="inp" placeholder="เช่น adisak-suan-2569" autocomplete="off" autocapitalize="none" spellcheck="false" style="margin-bottom:12px">
-      <button type="button" class="btn wide" id="connectSyncBtn"><span data-icon="check"></span>เชื่อมต่อและซิงค์</button>
-      <p id="syncStatus" class="sync-status"></p>
+      <h3>ซิงค์ข้อมูลอัตโนมัติ</h3>
+      <p class="help">เชื่อมต่ออยู่กับรหัส: <b id="syncKeyShow">–</b></p>
+      <p id="syncStatusSettings" class="sync-status" style="margin:0 0 12px"></p>
+      <button type="button" class="btn line wide" id="logoutBtn">เปลี่ยนรหัส / ออกจากระบบซิงค์</button>
     </div>
 
     <div class="group">
@@ -564,6 +586,7 @@ const FIREBASE_DB_URL = 'https://adisak47-d0714-default-rtdb.asia-southeast1.fir
 const THEME_KEY = 'rubber_theme_v1';
 const SYNC_KEY_STORE = 'rubber_sync_key_v1';
 const SYNC_LAST_STORE = 'rubber_sync_last_v1';
+const SKIP_LOGIN_STORE = 'rubber_skip_login_v1';
 const DEFAULT_OWNER_PCT = 60;
 const DEFAULT_TEAM = ['โอ็ต', 'กรีน', 'พี่นิ่ม'];
 const TH_M = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
@@ -1420,8 +1443,7 @@ function renderSettings(){
   $('#ownerPctInput').value = fmtP(ownerPct());
   $('#tapperPctLabel').textContent = fmtP(tapperPct());
 
-  const savedKey = localStorage.getItem(SYNC_KEY_STORE);
-  if (savedKey && !$('#syncKeyInput').value) $('#syncKeyInput').value = savedKey;
+  $('#syncKeyShow').textContent = localStorage.getItem(SYNC_KEY_STORE) || 'ยังไม่เชื่อมต่อ (ใช้ในเครื่องอย่างเดียว)';
   showSyncStatus();
 
   applyTheme();
@@ -1454,7 +1476,7 @@ function addTeamMember(){
 $('#addTeamMember').onclick = addTeamMember;
 $('#newTeamName').addEventListener('keydown', ev => { if (ev.key === 'Enter') addTeamMember(); });
 
-/* ================= ระบบซิงค์อัตโนมัติ (Polling แบบเสถียร) ================= */
+/* ================= ระบบซิงค์อัตโนมัติ + หน้าล็อกอิน ================= */
 let pollTimer = null;
 const thTime = ts => new Date(ts).toLocaleString('th-TH', { dateStyle:'medium', timeStyle:'short' });
 
@@ -1465,32 +1487,32 @@ function syncUrl(key){
   return `${FIREBASE_DB_URL.replace(/\/+$/, '')}/sync/${encodeURIComponent(key)}.json`;
 }
 function showSyncStatus(msg, isErr){
-  const el = $('#syncStatus'); if (!el) return;
-  el.classList.toggle('err', !!isErr);
-  if (msg){ el.textContent = msg; return; }
+  const key = localStorage.getItem(SYNC_KEY_STORE);
   const last = Number(localStorage.getItem(SYNC_LAST_STORE));
-  el.innerHTML = last ? `ซิงค์อัตโนมัติเปิดอยู่ (ล่าสุด: <b>${thTime(last)}</b>)` : 'พร้อมซิงค์อัตโนมัติ';
+  ['#syncStatus', '#syncStatusSettings'].forEach(sel => {
+    const el = $(sel); if (!el) return;
+    el.classList.toggle('err', !!isErr);
+    if (msg) el.textContent = msg;
+    else if (!key) el.textContent = '';
+    else el.innerHTML = last ? `ซิงค์อัตโนมัติเปิดอยู่ (ล่าสุด: <b>${thTime(last)}</b>)` : 'ซิงค์อัตโนมัติเปิดอยู่';
+  });
 }
 
 async function checkRemoteUpdate(){
   const key = localStorage.getItem(SYNC_KEY_STORE);
   if (!key || !FIREBASE_DB_URL || !navigator.onLine || document.hidden) return;
-  
   try {
     const res = await fetch(syncUrl(key), { cache:'no-store' });
     if (!res.ok) return;
     const remote = await res.json();
     if (remote && remote.updatedAt && remote.data) {
-      const remoteTime = remote.updatedAt;
       const localTime = Number(localStorage.getItem(SYNC_LAST_STORE)) || 0;
-      
-      if (remoteTime > localTime + 300) {
+      if (remote.updatedAt > localTime + 300) {
         isRemoteUpdating = true;
         state = fixSettings(JSON.parse(remote.data));
         saveState();
-        localStorage.setItem(SYNC_LAST_STORE, String(remoteTime));
+        localStorage.setItem(SYNC_LAST_STORE, String(remote.updatedAt));
         isRemoteUpdating = false;
-
         openKeys.clear();
         if ($('#tab-daily').classList.contains('active')) renderDaily();
         if ($('#tab-period').classList.contains('active')) renderPeriod();
@@ -1498,30 +1520,49 @@ async function checkRemoteUpdate(){
         toast('อัปเดตข้อมูลอัตโนมัติจากเครื่องอื่นแล้ว!');
       }
     }
-  } catch(err){}
+  } catch(err){ isRemoteUpdating = false; }
 }
-
-function startLiveSync(key){
+function startLiveSync(){
   if (pollTimer) clearInterval(pollTimer);
   pollTimer = setInterval(checkRemoteUpdate, 5000);
 }
+function stopLiveSync(){
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = null;
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkRemoteUpdate(); });
 
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) checkRemoteUpdate();
-});
+/* ----- หน้าล็อกอิน ----- */
+function showLogin(){
+  $('#loginScreen').hidden = false;
+  document.body.classList.add('locked');
+  $('#syncKeyInput').value = localStorage.getItem(SYNC_KEY_STORE) || '';
+  showSyncStatus();
+}
+function hideLogin(){
+  $('#loginScreen').hidden = true;
+  document.body.classList.remove('locked');
+}
+function goToSummary(){
+  hideLogin();
+  dPeriodDate = today(); curPeriodDate = dPeriodDate;
+  showTab('period');
+}
 
 $('#connectSyncBtn').onclick = async () => {
+  const btn = $('#connectSyncBtn');
   const key = cleanSyncKey($('#syncKeyInput').value);
   if (key.length < 6){ toast('รหัสคีย์ต้องยาวอย่างน้อย 6 ตัวอักษร'); return; }
   if (!navigator.onLine){ toast('ไม่มีอินเทอร์เน็ต'); return; }
   $('#syncKeyInput').value = key;
-
+  btn.disabled = true;
   showSyncStatus('กำลังเชื่อมต่อ...');
   try {
     const res = await fetch(syncUrl(key), { cache:'no-store' });
-    if (!res.ok) throw new Error();
+    if (!res.ok) throw { status: res.status };
     const remote = await res.json();
-    
+    let pulled = false;
+
     if (remote && remote.data){
       const s = JSON.parse(remote.data);
       if (s && typeof s.entries === 'object'){
@@ -1529,41 +1570,53 @@ $('#connectSyncBtn').onclick = async () => {
         state = fixSettings(s);
         saveState();
         isRemoteUpdating = false;
-        localStorage.setItem(SYNC_KEY_STORE, key);
         localStorage.setItem(SYNC_LAST_STORE, String(remote.updatedAt || Date.now()));
-        startLiveSync(key);
-        renderDaily();
-        renderSettings();
-        toast('เชื่อมต่อและดึงข้อมูลสำเร็จ!');
-        return;
+        pulled = true;
       }
     }
-    
-    const now = Date.now();
-    await fetch(syncUrl(key), {
-      method:'PUT',
-      headers:{ 'Content-Type':'application/json' },
-      body: JSON.stringify({ updatedAt: now, data: JSON.stringify(state) })
-    });
+    if (!pulled){
+      const now = Date.now();
+      const put = await fetch(syncUrl(key), {
+        method:'PUT',
+        headers:{ 'Content-Type':'application/json' },
+        body: JSON.stringify({ updatedAt: now, data: JSON.stringify(state) })
+      });
+      if (!put.ok) throw { status: put.status };
+      localStorage.setItem(SYNC_LAST_STORE, String(now));
+    }
+
     localStorage.setItem(SYNC_KEY_STORE, key);
-    localStorage.setItem(SYNC_LAST_STORE, String(now));
-    startLiveSync(key);
+    localStorage.removeItem(SKIP_LOGIN_STORE);
+    openKeys.clear();
+    startLiveSync();
     showSyncStatus();
-    toast('เชื่อมต่อและสร้างข้อมูลบนคลาวด์สำเร็จ!');
+    goToSummary();
+    toast(pulled ? 'เชื่อมต่อและดึงข้อมูลสำเร็จ!' : 'เชื่อมต่อสำเร็จ สร้างข้อมูลบนคลาวด์แล้ว');
   } catch(e) {
-    showSyncStatus('เชื่อมต่อไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตหรือ Rules', true);
+    isRemoteUpdating = false;
+    const st = e && e.status;
+    showSyncStatus(st === 401 || st === 403 ? 'ถูกปฏิเสธสิทธิ์: ตรวจ Rules ใน Firebase' : 'เชื่อมต่อไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต', true);
     toast('เชื่อมต่อไม่สำเร็จ');
+  } finally {
+    btn.disabled = false;
   }
 };
-
-window.addEventListener('DOMContentLoaded', () => {
-  const savedKey = localStorage.getItem(SYNC_KEY_STORE);
-  if (savedKey && FIREBASE_DB_URL){
-    const inp = $('#syncKeyInput'); if (inp) inp.value = savedKey;
-    startLiveSync(savedKey);
-    showSyncStatus();
-  }
+$('#syncKeyInput').addEventListener('keydown', ev => {
+  if (ev.key === 'Enter'){ ev.preventDefault(); $('#connectSyncBtn').click(); }
 });
+$('#skipLoginBtn').onclick = () => {
+  localStorage.setItem(SKIP_LOGIN_STORE, '1');
+  hideLogin();
+  showTab('daily');
+};
+$('#logoutBtn').onclick = () => {
+  if (!confirm('ออกจากระบบซิงค์? ข้อมูลในเครื่องนี้ยังอยู่ครบ')) return;
+  stopLiveSync();
+  localStorage.removeItem(SYNC_KEY_STORE);
+  localStorage.removeItem(SYNC_LAST_STORE);
+  localStorage.removeItem(SKIP_LOGIN_STORE);
+  showLogin();
+};
 
 $('#ownerPctInput').addEventListener('input', ev => {
   const v = parseFloat(ev.target.value);
@@ -1631,9 +1684,13 @@ document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => {
 
 /* ================= เริ่มต้น ================= */
 renderDaily();
-if (firstRun){
-  saveState();
-  setTimeout(() => toast('ตัวอย่าง 14-11-69: 82.3 กก. × 40 = 3,292 → ทีมตัด 1,316.80 หาร 3 คน (โอ็ต, กรีน, พี่นิ่ม)'), 300);
+if (firstRun) saveState();
+
+if (localStorage.getItem(SYNC_KEY_STORE)){
+  startLiveSync();
+  checkRemoteUpdate();
+} else if (!localStorage.getItem(SKIP_LOGIN_STORE)){
+  showLogin();
 }
 </script>
 </body>
