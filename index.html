@@ -166,8 +166,8 @@
   .dsumbar b{display:block;font:600 16px/1.3 var(--f-num);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
   .dsumbar b small{font:400 12px var(--f-body);color:var(--ink-3);margin-left:3px}
 
-  /* ----- การ์ดชั่ง (กระชับ ให้อยู่ในจอเดียว) ----- */
-  .ed{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:14px 14px 14px;scroll-margin-top:66px}
+  /* ----- การ์ดชั่ง (จอเดียว) ----- */
+  .ed{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:14px;scroll-margin-top:66px}
   .ed-h{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
   .ed-h h2{font:600 18px/1.3 var(--f-disp)}
   .ed-h .s1{color:var(--ink-3);font-size:13px}
@@ -625,20 +625,11 @@
 
     <div class="group">
       <h3>สูตรคิดเปอร์เซ็นต์น้ำยาง</h3>
-      <p class="help">% = น้ำยางสุทธิ (ปัดเป็นจำนวนเต็ม) ÷ น้ำหนักรวม × 100 ÷ ตัวหาร<br>เช่น 86.7 − 4.4 = 82.3 → 82 · 82 ÷ 86.7 × 100 ÷ 2.8 = 33.8%</p>
+      <p class="help">% = น้ำยางสุทธิ (ตามจริง) ÷ น้ำหนักรวม × 100 ÷ ตัวหาร<br>เช่น 86.7 − 4.4 = 82.3 · 82.3 ÷ 86.7 × 100 ÷ 2.8 = 33.91%</p>
       <label class="flabel" for="pctDivInput">ตัวหาร</label>
       <div class="add-row" style="margin-top:0">
         <input type="text" id="pctDivInput" class="inp" inputmode="decimal" enterkeyhint="done" placeholder="2.8" aria-label="ตัวหาร">
         <button type="button" class="btn" id="savePctDiv">บันทึก</button>
-      </div>
-    </div>
-
-    <div class="group">
-      <h3>การปัดน้ำหนักยางแห้ง</h3>
-      <p class="help">น้ำยางปัดเต็ม × เปอร์เซ็นต์ = ยางแห้ง (ทศนิยม 1 ตำแหน่ง)</p>
-      <div class="seg seg2" id="roundSeg">
-        <button type="button" data-round="down"><span>ปัดลง</span><small>27.76 → 27.7</small></button>
-        <button type="button" data-round="round"><span>ปัดตามหลัก</span><small>27.76 → 27.8</small></button>
       </div>
     </div>
 
@@ -832,14 +823,13 @@ function defaultState(){
     entries: {},
     extraIncomes: {},
     periodTeam: {},
-    settings: { cutoffs:[8,25], dryRound:'down', pctDiv:DEFAULT_PCT_DIV }
+    settings: { cutoffs:[8,25], pctDiv:DEFAULT_PCT_DIV }
   };
 }
 function fixSettings(s){
   if (!s.entries || typeof s.entries !== 'object') s.entries = {};
   s.settings = s.settings || {};
   if (!Array.isArray(s.settings.cutoffs) || !s.settings.cutoffs.length) s.settings.cutoffs = [8,25];
-  if (!['down','round'].includes(s.settings.dryRound)) s.settings.dryRound = 'down';
   if (!parseNum(s.settings.pctDiv)) s.settings.pctDiv = DEFAULT_PCT_DIV;
   if (!Array.isArray(s.team) || !s.team.length) s.team = DEFAULT_TEAM.map(n => ({ id:newId(), name:n, active:true }));
   if (!Array.isArray(s.tappers) || !s.tappers.length) s.tappers = [{ id:newId(), name:'ตี๋', active:true }];
@@ -975,25 +965,23 @@ function restoreRosters(snap){
   });
 }
 
-/* ================= คำนวณ ================= */
+/* ================= คำนวณ (ไม่ปัดน้ำหนัก) ================= */
 const pctDiv = () => parseNum(state.settings.pctDiv) || DEFAULT_PCT_DIV;
 
 function calcRow(r){
   if (!r) return null;
   const vals = String(r.gross || '').split(/[+,;\s]+/).filter(Boolean).map(Number).filter(v => isFinite(v));
   if (!vals.length) return null;
-  const gross = r1(vals.reduce((a,b) => a+b, 0));
+  const gross = vals.reduce((a,b) => a+b, 0);
   const bucket = parseFloat(r.bucket) || 0;
-  const net = r1(gross - bucket);
-  const rnet = Math.round(net + 1e-9);
-  return { gross, bucket, net, rnet, multi: vals.length > 1 };
+  const net = gross - bucket; // ค่าจริงตามจริง ไม่ปัด
+  return { gross, bucket, net, rnet: net, multi: vals.length > 1 };
 }
 function autoPct(rnet, gross){
-  return gross > 0 ? r1(rnet / gross * 100 / pctDiv()) : 0;
+  return gross > 0 ? (rnet / gross * 100 / pctDiv()) : 0;
 }
 function dryOf(w, pct){
-  const x = w * pct / 100;
-  return state.settings.dryRound === 'round' ? r1(x) : Math.floor(x * 10 + 1e-6) / 10;
+  return w * pct / 100; // ค่าจริงตามจริง ไม่ปัด
 }
 
 function splitMoney(money, e, key){
@@ -1048,7 +1036,6 @@ function dayData(key){
     per[t.id] = c; gross += c.gross; bucket += c.bucket; net += c.net; rnet += c.rnet; count++;
   }
   if (!count) return null;
-  gross = r1(gross); net = r1(net);
   const pctAuto = autoPct(rnet, gross);
   const pctManual = parseNum(e.pct);
   const pct = pctManual || pctAuto;
@@ -1056,7 +1043,7 @@ function dayData(key){
   const dry = pct ? dryOf(rnet, pct) : 0;
   const priced = !!(pct && price);
   const money = priced ? floorB(dry * price) : 0;
-  return { gross, bucket:r1(bucket), net, rnet, real:net, count, per,
+  return { gross, bucket, net, rnet, real:net, count, per,
            pct, pctAuto, pctManual:!!pctManual, dry, price, priced, money, ...splitMoney(money, e, key) };
 }
 function statusOf(key, dd){ return dd ? 'work' : (key > todayKey() ? 'future' : 'off'); }
@@ -1185,7 +1172,7 @@ function stripChipHTML(k){
   if (k > t && !dd) cls.push('future');
   if (sel) cls.push('sel');
   return `<button type="button" class="${cls.join(' ')}" data-key="${k}" aria-pressed="${sel}" aria-label="${thShort(d, true)}">
-    <span class="w">${k === t ? 'วันนี้' : TH_D[d.getDay()]}</span><b>${d.getDate()}</b><span class="k">${dd ? dd.rnet + ' กก.' : '–'}</span></button>`;
+    <span class="w">${k === t ? 'วันนี้' : TH_D[d.getDay()]}</span><b>${d.getDate()}</b><span class="k">${dd ? fmt1(dd.rnet) + ' กก.' : '–'}</span></button>`;
 }
 function renderStrip(){
   const strip = $('#dStrip');
@@ -1305,7 +1292,7 @@ function updateEditor(){
     const c = calcRow({ gross:gIn.value, bucket:bIn ? bIn.value : '' });
     const gs = ed.querySelector(`.gsum[data-tid="${cssq(tid)}"]`);
     if (gs) gs.textContent = c
-      ? `ได้จริง ${fmt1(c.net)} กก. → ปัด ${c.rnet} กก.${c.multi ? ` (ชั่งหลายครั้ง รวม ${fmt1(c.gross)})` : ''}` : '';
+      ? `ได้จริง ${fmt1(c.net)} กก.${c.multi ? ` (ชั่งหลายครั้ง รวม ${fmt1(c.gross)})` : ''}` : '';
     const db = ed.querySelector(`[data-act="defbucket"][data-tid="${cssq(tid)}"]`);
     if (db){
       const lb = lastBucket(k, tid);
@@ -1333,8 +1320,8 @@ function updateEditor(){
     out = `<span class="out-h">คำนวณทันที</span><p class="out-empty">กรอกน้ำหนักรวมเพื่อดูน้ำยางสุทธิ ยางแห้ง และเงินวันนี้</p>`;
   } else {
     const how = dd.pctManual
-      ? `${dd.rnet} × ${fmtP(dd.pct)}% (กรอกเอง)`
-      : `${dd.rnet} ÷ ${fmt1(dd.gross)} × 100 ÷ ${fmtP(pctDiv())} = ${fmtP(dd.pct)}%`;
+      ? `${fmt1(dd.rnet)} × ${fmtP(dd.pct)}% (กรอกเอง)`
+      : `${fmt1(dd.rnet)} ÷ ${fmt1(dd.gross)} × 100 ÷ ${fmtP(pctDiv())} = ${fmtP(dd.pct)}%`;
     let line = '';
     if (dd.priced){
       line = `<span class="x">${fmt1(dd.dry)} × ${fmtP(dd.price)} · ทำงาน ${dd.sharerCount} คน · ได้ <b>~${fmt2(dd.each)}</b> บาท/คน</span>`;
@@ -1344,10 +1331,10 @@ function updateEditor(){
       line = `<span class="x"><span class="nop">ยังไม่ใส่ราคา จึงยังคิดเงินไม่ได้</span></span>`;
     }
     out = `<span class="out-h">คำนวณทันที</span>
-      <span class="out-f">${fmt1(dd.gross)} − ${fmt1(dd.bucket)} = ${fmt1(dd.net)} → <em>${dd.rnet} กก.</em></span>
+      <span class="out-f">${fmt1(dd.gross)} − ${fmt1(dd.bucket)} = <em>${fmt1(dd.net)} กก.</em></span>
       <span class="out-f">${how}</span>
       <div class="out3">
-        <div><span class="out-lb">สุทธิ (ปัด)</span><b class="v">${dd.rnet}<small>กก.</small></b></div>
+        <div><span class="out-lb">น้ำยางสุทธิ</span><b class="v">${fmt1(dd.rnet)}<small>กก.</small></b></div>
         <div><span class="out-lb">ยางแห้ง</span><b class="v g">${fmt1(dd.dry)}<small>กก.</small></b></div>
         <div><span class="out-lb">เงินวันนี้</span><b class="v m">${dd.priced ? fmt2(dd.money) : '–'}<small>${dd.priced ? '฿' : ''}</small></b></div>
       </div>
@@ -1780,7 +1767,7 @@ function renderPeriod(){
       <dl>
         <div><dt>น้ำหนักรวม<small>ยังไม่หักน้ำหนักถัง</small></dt><dd>${fmt1(P.tGross)}<small>กก.</small></dd></div>
         <div class="minus"><dt>หักน้ำหนักถัง</dt><dd>− ${fmt1(P.tBucket)}<small>กก.</small></dd></div>
-        <div><dt>น้ำยางได้จริง<small>ปัดเป็นจำนวนเต็มรายวัน = ${P.tRnet} กก.</small></dt><dd>${fmt1(P.tReal)}<small>กก.</small></dd></div>
+        <div><dt>น้ำยางได้จริง<small>ตามจริง = ${fmt1(P.tReal)} กก.</small></dt><dd>${fmt1(P.tReal)}<small>กก.</small></dd></div>
         <div><dt>เปอร์เซ็นต์เฉลี่ย</dt><dd>${P.avgPct ? fmtP(P.avgPct) : '–'}<small>%</small></dd></div>
         <div class="total"><dt>ยางแห้งรวม</dt><dd>${fmt1(P.tDry)}<small>กก.</small></dd></div>
       </dl>
@@ -1838,7 +1825,7 @@ function renderDayTable(P){
   const head = `<thead><tr>
     <th class="c-day" scope="col">วัน</th>
     <th class="num" scope="col">น้ำยาง<small>กก.</small></th>
-    <th class="num" scope="col">ปัด<small>กก.</small></th>
+    <th class="num" scope="col">สุทธิ<small>กก.</small></th>
     <th class="num" scope="col">%</th>
     <th class="num" scope="col">ยางแห้ง<small>กก.</small></th>
     <th class="num" scope="col">ราคา<small>บาท/กก.</small></th>
@@ -1872,7 +1859,7 @@ function renderDayTable(P){
     return `<tr class="r-work" data-key="${x.k}">
       <th class="c-day" scope="row"><b>${x.d.getDate()}</b><small>${TH_D[x.d.getDay()]} ${TH_M[x.d.getMonth()]}</small></th>
       <td class="num">${fmt1(dd.net)}</td>
-      <td class="num">${dd.rnet}</td>
+      <td class="num">${fmt1(dd.rnet)}</td>
       <td class="num">${fmtP(dd.pct)}${dd.pctManual ? '*' : ''}</td>
       <td class="num kg">${fmt1(dd.dry)}</td>
       <td class="num">${dd.price ? fmtP(dd.price) : '<span class="nop">ไม่มีราคา</span>'}</td>
@@ -1885,7 +1872,7 @@ function renderDayTable(P){
   const foot = `<tfoot><tr>
     <th class="c-day" scope="row">รวม</th>
     <td class="num">${fmt1(P.tReal)}</td>
-    <td class="num">${P.tRnet}</td>
+    <td class="num">${fmt1(P.tRnet)}</td>
     <td class="num">${P.avgPct ? fmtP(P.avgPct) : '—'}</td>
     <td class="num kg">${fmt1(P.tDry)}</td>
     <td class="num">${P.avgPrice ? fmtP(P.avgPrice) : '—'}</td>
@@ -2021,7 +2008,7 @@ $('#csvBtn').onclick = () => {
   rows.push(['น้ำหนักรวม (กก.)',    ...days.map(x => work(x) ? x.dd.gross  : ''), P.work, P.tGross]);
   rows.push(['น้ำหนักถัง (กก.)',    ...days.map(x => work(x) ? x.dd.bucket : ''), P.work, P.tBucket]);
   rows.push(['น้ำยางได้จริง (กก.)',  ...days.map(x => work(x) ? x.dd.net    : ''), P.work, P.tReal]);
-  rows.push(['ปัดจำนวนเต็ม (กก.)',   ...days.map(x => work(x) ? x.dd.rnet   : ''), P.work, P.tRnet]);
+  rows.push(['สุบัติตามจริง (กก.)', ...days.map(x => work(x) ? x.dd.rnet   : ''), P.work, P.tRnet]);
   rows.push(['เปอร์เซ็นต์ (%)',      ...days.map(x => work(x) ? x.dd.pct : ''), '', P.avgPct || '']);
   rows.push(['ยางแห้ง (กก.)',       ...days.map(x => work(x) ? x.dd.dry : ''), '', P.tDry]);
   rows.push(['ราคา (บาท/กก.)',      ...days.map(x => work(x) ? (x.dd.price || '') : ''), '', P.avgPrice || '']);
@@ -2103,12 +2090,6 @@ function addTeamMember(){
 $('#addTeamMember').onclick = addTeamMember;
 $('#newTeamName').addEventListener('keydown', ev => { if (ev.key === 'Enter') addTeamMember(); });
 
-$('#roundSeg').addEventListener('click', ev => {
-  const b = ev.target.closest('[data-round]'); if (!b) return;
-  state.settings.dryRound = b.dataset.round;
-  saveState(); renderSettings();
-  toast(b.dataset.round === 'round' ? 'ใช้การปัดตามหลักคณิตแล้ว' : 'ใช้การปัดลงแล้ว');
-});
 $('#savePctDiv').onclick = () => {
   const v = parseNum($('#pctDivInput').value);
   if (!v) return toast('กรุณาใส่ตัวเลขมากกว่า 0 เช่น 2.8');
@@ -2228,6 +2209,7 @@ $('#connectSyncBtn').onclick = async () => {
 
     localStorage.setItem(SYNC_KEY_STORE, key);
     localStorage.removeItem(SKIP_LOGIN_STORE);
+    openKeys.clear();
     startLiveSync();
     showSyncStatus();
     goToSummary();
@@ -2317,7 +2299,7 @@ document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => {
 renderDaily();
 if (firstRun){
   saveState();
-  setTimeout(() => toast('ตัวอย่าง: 86.7 − 4.4 = 82.3 → 82 · 82 ÷ 86.7 × 100 ÷ 2.8 = 33.8% · ยางแห้ง 27.7 × 25 = 692 บาท'), 300);
+  setTimeout(() => toast('ตัวอย่าง: 86.7 − 4.4 = 82.3 · 82.3 ÷ 86.7 × 100 ÷ 2.8 = 33.91% · ยางแห้ง 27.9 × 25 = 697.5 บาท'), 300);
 }
 
 if (localStorage.getItem(SYNC_KEY_STORE)){
