@@ -19,7 +19,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root{
     color-scheme:light;
@@ -36,6 +36,7 @@
     --r-card:20px;
     --f-body:'IBM Plex Sans Thai','Noto Sans Thai','Sarabun',system-ui,-apple-system,'Segoe UI',sans-serif;
     --f-disp:'Prompt','IBM Plex Sans Thai','Noto Sans Thai',system-ui,sans-serif;
+    --f-mono:'JetBrains Mono','SF Mono',ui-monospace,Menlo,Consolas,monospace;
     --safe-b:env(safe-area-inset-bottom,0px);
   }
   @media screen{
@@ -48,7 +49,7 @@
       --off:#A3B1BC; --off-tint:#262F37;
       --danger:#FF8A80; --danger-tint:#3A1D1B;
       --bar-bg:#0A1310; --slip-bg:#134433; --on-green:#062A1D;
-      --input-bg:#111A16; --placeholder:#6F8178; --tabbar-bg:rgba(20,29,25,.97);
+      --input-bg:#0A100D; --placeholder:#6F8178; --tabbar-bg:rgba(20,29,25,.97);
       --future-bg:#232E29; --warn-line:#6A2D28; --inactive-bg:#1D2722; --knob-off:#5E6C76;
       --toast-bg:#E7EFEA; --toast-ink:#0E1512; --slip-shadow:rgba(0,0,0,.7);
     }
@@ -129,40 +130,97 @@
   .radd .inp{flex:1;height:44px;font-size:15px}
   .radd .btn{min-height:44px;padding:0 14px}
 
-  /* ============ หน้ากรอกรายวัน ============ */
-  .tab > .daymeta{margin-top:12px}
-  .daymeta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
-  .daymeta .pill-btn{margin-left:auto}
-  .pick{position:relative;min-height:48px;display:flex;flex-direction:column;justify-content:center;border-radius:14px;background:var(--surface);border:1px solid var(--line);cursor:pointer}
-  .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
-  .dsumbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .dsumbar > div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
-  .dsumbar span{display:block;font-size:12.5px;color:var(--ink-3)}
+  /* ============ หน้ากรอกรายวัน (แบบใหม่) ============ */
+  .dnav{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:12px}
+  .dnav-top{display:flex;align-items:center;gap:8px}
+  .dnav-top .iconbtn{width:46px;height:46px;background:var(--ground)}
+  .datepick{position:relative;flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 10px;border-radius:14px;
+            background:var(--ground);border:1px solid var(--line);font:600 16px var(--f-disp);cursor:pointer;white-space:nowrap;overflow:hidden}
+  .datepick > span{display:inline-flex;color:var(--green)}
+  .datepick #dDateLabel{color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+  .datepick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px;cursor:pointer}
+  .todaybtn{flex:none;height:46px;padding:0 14px;border-radius:14px;background:var(--ground);border:1px solid var(--line);font-weight:600;font-size:15px}
+  .todaybtn.on{background:var(--green-tint);color:var(--green-deep);border-color:var(--green)}
+  .todaybtn:active{transform:scale(.97)}
+
+  .dstrip{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px -12px 0;padding:2px 12px 4px;
+          touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .dstrip::-webkit-scrollbar{display:none}
+  .dstrip *{touch-action:pan-x pan-y}
+  .dchip{flex:none;width:62px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0 7px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink-2)}
+  .dchip .w{font-size:12.5px;color:var(--ink-3);line-height:1.3}
+  .dchip b{font:700 21px/1.15 var(--f-disp);color:var(--ink)}
+  .dchip .k{font:600 11.5px/1.4 var(--f-mono);color:var(--ink-3);white-space:nowrap}
+  .dchip.work{border-color:var(--green);background:var(--green-tint)}
+  .dchip.work .k{color:var(--green)}
+  .dchip.today .w{color:var(--money);font-weight:600}
+  .dchip.future{opacity:.6}
+  .dchip.sel{background:var(--green);border-color:var(--green)}
+  .dchip.sel .w,.dchip.sel b,.dchip.sel .k{color:var(--on-green)}
+  .dchip:active{transform:scale(.96)}
+  .dperiod{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--ink-3)}
+  .dperiod b{font:600 14px var(--f-disp);color:var(--ink-2)}
+  .dsumbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+  .dsumbar > div{background:var(--ground);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+  .dsumbar span{display:block;font-size:12px;color:var(--ink-3)}
   .dsumbar b{display:block;font:700 16px/1.3 var(--f-disp);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
   .dsumbar b small{font:400 12px var(--f-body);color:var(--ink-3);margin-left:3px}
 
-  .dcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;scroll-margin-top:72px}
-  .dcard.today{border:2px solid var(--green)}
-  .dhead{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 14px 12px}
-  .dsum{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
-  .dbody{display:grid;gap:12px;padding:0 14px 12px}
-  .trow-in{padding-top:12px;border-top:1.5px dashed var(--line-2)}
-  .tn{font:600 15px/1.3 var(--f-disp);color:var(--ink-2);margin-bottom:8px;overflow-wrap:anywhere}
-  .fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-  .fwrap{display:flex;gap:8px}
-  .dcard .inp{height:46px;font-size:16px}
-  .plus{flex:none;width:46px;height:46px;border-radius:12px;background:var(--green-tint);color:var(--green-deep);display:grid;place-items:center}
-  .in-gross,.in-bucket,.in-price,.in-pct{text-align:right}
-  .in-price{color:var(--money);font-weight:600}
-  .in-pct{color:var(--green);font-weight:600}
-  .gsum{font-size:13.5px;color:var(--green);font-weight:500;margin-top:6px}
+  .ed{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:20px 16px 16px}
+  .ed-h h2{font:700 21px/1.3 var(--f-disp)}
+  .ed-h .s1{color:var(--ink-3);font-size:15px;margin-top:2px}
+  .ed-h .s2{color:var(--ink-3);font-size:13px;margin-top:6px}
+  .ed-sec{margin-top:20px}
+  .tap + .tap{margin-top:22px;padding-top:18px;border-top:1.5px dashed var(--line-2)}
+  .tap .tn{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:var(--green-tint);color:var(--green-deep);font:600 14px var(--f-disp);margin-bottom:12px}
+  .tap:first-child{margin-top:20px}
+  .lrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;min-height:36px}
+  .lrow label,.lrow .lt{font:600 15.5px/1.3 var(--f-disp);color:var(--ink)}
+  .lacts{display:flex;gap:2px}
+  .lnk{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 8px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+  .lnk.g{color:var(--green)}
+  .lnk.m{color:var(--money)}
+  .lnk:active{background:var(--ground)}
+  .bigbox{position:relative}
+  .bigbox .inp{height:76px;padding:0 64px 0 20px;border-radius:16px;font:700 36px/1 var(--f-mono);letter-spacing:-.5px}
+  .bigbox .u{position:absolute;right:20px;top:50%;transform:translateY(-50%);color:var(--ink-3);font-size:17px;font-weight:600;pointer-events:none}
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+  .steps button{height:52px;border-radius:14px;background:var(--ground);border:1px solid var(--line-2);font:700 15.5px var(--f-mono);color:var(--ink);white-space:nowrap}
+  .steps button:active{transform:scale(.96);background:var(--green-tint)}
+  .ed .inp.mono{height:56px;border-radius:14px;font:600 20px var(--f-mono);padding:0 18px}
+  .ed .in-price{color:var(--money)}
+  .ed .in-pct{color:var(--green)}
+  .gsum{font-size:13.5px;color:var(--green);font-weight:500;margin-top:8px}
   .gsum:empty{display:none}
-  .dfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+  .out{margin-top:22px;border-radius:18px;border:1px solid var(--line-2);background:var(--input-bg);padding:16px}
+  .out-h{display:block;font:600 14.5px var(--f-disp);color:var(--ink-2)}
+  .out code{display:block;font:500 14px/1.6 var(--f-mono);margin-top:6px;color:var(--ink-2);overflow-wrap:anywhere}
+  .out code em{font-style:normal;color:var(--money);font-weight:700}
+  .out-empty{font-size:14.5px;color:var(--ink-3);margin-top:6px}
+  .out-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;border-top:1px solid var(--line-2);margin-top:14px;padding-top:14px}
+  .out-lb{display:block;font-size:13.5px;color:var(--ink-3)}
+  .out .v{display:block;font:700 30px/1.25 var(--f-mono);color:var(--ink);overflow-wrap:anywhere}
+  .out .v small{font:500 15px var(--f-body);color:var(--ink-3);margin-left:4px}
+  .out .v.g{color:var(--green)}
+  .out .v.m{color:var(--money);font-size:32px}
+  .out .x{display:block;font:500 12.5px/1.5 var(--f-mono);color:var(--ink-3);overflow-wrap:anywhere}
+  .out .x.ded{color:var(--danger)}
+  .out-money{border-top:1px solid var(--line-2);margin-top:14px;padding-top:14px}
+  .out .nop{color:var(--danger);font-weight:600;font-size:14px}
+
+  .ed .day-people{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;padding:0}
+  .wx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .wx button{height:54px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--ground);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15.5px;color:var(--ink-2)}
+  .wx button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+  .wx button:active{transform:scale(.97)}
+  .ed .adj{margin-top:20px}
+  .fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .dfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px}
   .linkdel{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;background:var(--danger-tint);color:var(--danger);font-weight:600;font-size:14px}
-  .dcard .day-people{padding:0 14px 14px}
 
   .adj{border-top:1.5px dashed var(--line-2);padding-top:6px}
-  .adj summary{cursor:pointer;font-weight:600;color:var(--green-deep);font-size:14.5px;list-style:none;display:flex;align-items:center;gap:6px;min-height:40px}
+  .adj summary{cursor:pointer;font-weight:600;color:var(--green-deep);font-size:14.5px;list-style:none;display:flex;align-items:center;gap:6px;min-height:44px}
   .adj summary::-webkit-details-marker{display:none}
   .adj summary::after{content:"▾";margin-left:auto;color:var(--ink-3)}
   .adj[open] summary::after{content:"▴"}
@@ -170,8 +228,17 @@
   .adj-head,.adj-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
   .adj-head{font-size:12.5px;color:var(--ink-3)}
   .adj-row .nm{font-weight:600;overflow-wrap:anywhere}
-  .dcard .adj .inp{height:42px;font-size:15px;text-align:right}
-  .dcard .adj .in-dnote{text-align:left}
+  .ed .adj .inp{height:44px;font-size:15px;text-align:right;font-family:var(--f-mono)}
+  .ed .adj .in-dnote{text-align:left;font-family:var(--f-body)}
+
+  .day-people{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+  .pchip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:58px;padding:6px;border-radius:12px;background:var(--green-tint);color:var(--green-deep);min-width:0;border:1.5px solid transparent}
+  .pchip .pn{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pchip .pv{font:700 16px var(--f-mono);font-variant-numeric:tabular-nums}
+  .pchip.fx{background:var(--money-tint);color:var(--money)}
+  .pchip.off{background:var(--danger-tint);border:1.5px solid var(--danger);color:var(--danger)}
+  .pchip.off .pn{font-weight:600}
+  .pchip.off .pv{font:600 14px var(--f-body)}
 
   /* ============ ใบชั่ง / สลิป ============ */
   .slip{position:relative;background:var(--surface);border-radius:6px;overflow:hidden;
@@ -227,6 +294,10 @@
     .income{font-size:14.5px}
     .income li{column-gap:6px}
     .income b{min-width:0;font-size:15.5px}
+    .bigbox .inp{font-size:30px}
+    .steps button{font-size:13.5px}
+    .out .v{font-size:25px}
+    .todaybtn{padding:0 10px}
   }
 
   /* ============ สรุปงวด ============ */
@@ -311,33 +382,6 @@
   .xadd{display:flex;justify-content:flex-end;padding:6px 12px 10px}
   .xadd .pill-btn{height:36px;font-size:13.5px;padding:0 14px}
 
-  .daylist{display:flex;flex-direction:column;gap:10px}
-  .day{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-  .day-date{display:flex;flex-direction:column;align-items:center;line-height:1.1}
-  .day-date b{font:700 24px/1 var(--f-disp)}
-  .day-date small{font-size:12.5px;color:var(--ink-3);margin-top:4px;white-space:nowrap}
-  .day-kg{display:block;font-weight:500;font-size:15px;font-variant-numeric:tabular-nums}
-  .day-wt{display:block;font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums;margin-top:2px}
-  .day-real{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:15px;line-height:1.3}
-  .day-real .lbl{display:inline-flex;align-items:center;align-self:center;height:24px;padding:0 9px;border-radius:999px;background:var(--green-tint);color:var(--green-deep);font-size:13px;font-weight:600;white-space:nowrap}
-  .day-real b{font:700 23px/1.15 var(--f-disp);color:var(--green)}
-  .day-real .u{white-space:nowrap}
-  .day-money{text-align:right;font-variant-numeric:tabular-nums}
-  .day-money b{display:block;font:700 18px/1.3 var(--f-disp);color:var(--money)}
-  .day-money small{display:block;font-size:12.5px;color:var(--ink-3);white-space:nowrap}
-  .day-money small.ded{color:var(--danger)}
-  .day-money .nop{color:var(--danger);font-weight:600;font-size:13px}
-  .day-people{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;padding:0 14px 14px}
-  .pchip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;padding:6px;border-radius:12px;background:var(--green-tint);color:var(--green-deep);min-width:0;border:1.5px solid transparent}
-  .pchip .pn{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .pchip .pv{font:600 15px var(--f-disp);font-variant-numeric:tabular-nums}
-  .pchip.fx{background:var(--money-tint);color:var(--money)}
-  .pchip.off{background:var(--danger-tint);border:1.5px solid var(--danger);color:var(--danger)}
-  .pchip.off .pn{font-weight:600}
-  .pchip.off .pv{font:600 14px var(--f-body)}
-  .day.thin{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;background:transparent;border:1.5px dashed var(--line-2);border-radius:12px;color:var(--ink-3);text-align:left;scroll-margin-top:72px}
-  .day.thin b{font:600 16px var(--f-disp);min-width:24px;text-align:right}
-  .day.thin .day-state{margin-left:auto;font-size:13.5px}
   .stack{display:grid;gap:10px}
 
   /* ============ ตารางรายวัน ============ */
@@ -446,7 +490,7 @@
     #tab-period{display:block!important}
     body{background:#fff}
     .shell{padding:0;max-width:none}
-    .slip,.day,.stats,.extra-box,.tcard{box-shadow:none;border:1px solid #bbb}
+    .slip,.stats,.extra-box,.tcard{box-shadow:none;border:1px solid #bbb}
     .slip::before,.slip::after{display:none}
     .tscroll{overflow:visible}
     .dtable{font-size:11px;min-width:0}
@@ -484,21 +528,23 @@
 
   <!-- ===== กรอกรายวัน ===== -->
   <section id="tab-daily" class="tab active" aria-label="กรอกรายวัน">
-    <div class="periodnav">
-      <button type="button" class="iconbtn" id="dPrevPeriod" aria-label="งวดก่อน" data-icon="chevL"></button>
-      <label class="period-label pick">
-        <input type="date" id="dDateInput" aria-label="เลือกวันที่">
-        <span id="dPeriodLabel"></span>
-      </label>
-      <button type="button" class="iconbtn" id="dNextPeriod" aria-label="งวดถัดไป" data-icon="chevR"></button>
+    <div class="dnav">
+      <div class="dnav-top">
+        <button type="button" class="iconbtn" id="dPrevDay" aria-label="วันก่อน" data-icon="chevL"></button>
+        <label class="datepick">
+          <span data-icon="calendar"></span>
+          <span id="dDateLabel"></span>
+          <input type="date" id="dDateInput" aria-label="เลือกวันที่">
+        </label>
+        <button type="button" class="iconbtn" id="dNextDay" aria-label="วันถัดไป" data-icon="chevR"></button>
+        <button type="button" class="todaybtn" id="dTodayBtn">วันนี้</button>
+      </div>
+      <div class="dstrip" id="dStrip" role="group" aria-label="เลือกวันในงวด"></div>
+      <div class="dperiod" id="dPeriodLine"></div>
+      <div id="dSum" class="dsumbar"></div>
     </div>
-    <div id="dSum" class="dsumbar"></div>
-    <div id="dRoster" class="roster-wrap"></div>
-    <div class="daymeta">
-      <span class="sub">% = น้ำยางปัดเต็ม ÷ น้ำหนักรวม × 100 ÷ 2.8 · แตะชื่อทีมงานในการ์ดวันเพื่อตั้งหยุด</span>
-      <button type="button" class="pill-btn" id="todayBtn" hidden>ไปวันนี้</button>
-    </div>
-    <div id="dayEntryList" class="daylist"></div>
+    <div id="dEditor"></div>
+    <div id="dRoster"></div>
   </section>
 
   <!-- ===== สรุปงวด ===== -->
@@ -654,7 +700,11 @@ const PATHS = {
   moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
   phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/>',
   table:'<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M3.5 14.5h17M9 10v9"/>',
-  users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.4c1.6.7 2.7 2.3 3 4.6"/>'
+  users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.4c1.6.7 2.7 2.3 3 4.6"/>',
+  calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  mist:'<path d="M7 14a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 8 3.5 3.5 0 0 1 18 15"/><path d="M5 18h10M8 21h10"/>',
+  rain:'<path d="M7 14a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 8 3.5 3.5 0 0 1 18 15H7"/><path d="M9 18l-1 3M13 18l-1 3M17 18l-1 3"/>',
+  undo:'<path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5"/><path d="M4 4v4.5h4.5"/>'
 };
 const ic = (name, size = 22) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[name]}</svg>`;
 document.querySelectorAll('[data-icon]').forEach(el => { el.insertAdjacentHTML('afterbegin', ic(el.dataset.icon, el.classList.contains('mark') ? 20 : 22)); });
@@ -672,6 +722,7 @@ const DEFAULT_PCT_DIV = 2.8;
 const TH_M = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const TH_M_FULL = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 const TH_D = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
+const WX = { clear:{ t:'แจ่มใส', i:'sun' }, mist:{ t:'หมอก', i:'mist' }, rain:{ t:'ฝนตก', i:'rain' } };
 const SAMPLE_DATE = '2026-11-14';
 const SAMPLE_ROWS = [ ['86.7','4.4'] ];
 const SAMPLE_PRICE = '25';
@@ -827,7 +878,7 @@ function saveState(){
 function cleanupEntry(key){
   const e = state.entries[key];
   if (!e) return;
-  const empty = !Object.keys(e.rows || {}).length && !e.note && !e.price && !e.pct && !e.deduct && !e.deductNote
+  const empty = !Object.keys(e.rows || {}).length && !e.note && !e.price && !e.pct && !e.deduct && !e.deductNote && !e.wx
     && !(e.teamOff && e.teamOff.length)
     && !(e.fixed && Object.keys(e.fixed).length)
     && !(e.penalty && Object.keys(e.penalty).length);
@@ -838,6 +889,13 @@ function lastBefore(key, f){
   if (!ks.length) return null;
   const k = ks[ks.length-1];
   return { key:k, val:parseNum(state.entries[k][f]) };
+}
+function lastBucket(key, tid){
+  const has = k => { const r = state.entries[k].rows && state.entries[k].rows[tid]; return r && parseNum(r.bucket); };
+  let ks = Object.keys(state.entries).filter(k => k < key && has(k)).sort();
+  if (!ks.length) ks = Object.keys(state.entries).filter(k => k !== key && has(k)).sort();
+  if (!ks.length) return 0;
+  return parseNum(state.entries[ks[ks.length-1]].rows[tid].bucket);
 }
 function getEntry(key){
   let e = state.entries[key];
@@ -988,15 +1046,6 @@ function dayData(key){
 }
 function statusOf(key, dd){ return dd ? 'work' : (key > todayKey() ? 'future' : 'off'); }
 
-function realLineHTML(dd){
-  const w = `รวม ${fmt1(dd.gross)} − ถัง ${fmt1(dd.bucket)} = ${fmt1(dd.net)} → ${dd.rnet}`;
-  const how = dd.pctManual
-    ? `${dd.rnet} × ${fmtP(dd.pct)}% (กรอกเอง)`
-    : `${dd.rnet} ÷ ${fmt1(dd.gross)} × 100 ÷ ${fmtP(pctDiv())} = ${fmtP(dd.pct)}%`;
-  return `<span class="day-real"><span class="lbl">ยางแห้ง</span><b>${fmt1(dd.dry)}</b><span class="u">กก.${dd.price ? ' × ' + fmtP(dd.price) : ''}</span></span>`
-       + `<span class="day-wt">${w}</span><span class="day-wt">${how}</span>`;
-}
-
 /* ================= ตั้ง/ยกเลิกวันหยุดรายคน ================= */
 function toggleTeamOff(key, id){
   const m = state.team.find(t => t.id === id);
@@ -1077,12 +1126,11 @@ function onRosterKey(ev){
   $(sel).addEventListener('keydown', onRosterKey);
 });
 
-/* ================= หน้ากรอกรายวัน ================= */
+/* ================= หน้ากรอกรายวัน (แบบใหม่: แก้ทีละวัน) ================= */
 let state = loadState();
 let dPeriodDate = firstRun ? fromKey(SAMPLE_DATE) : today();
 let curPeriodDate = dPeriodDate;
-const openKeys = new Set();
-let scrollToKey = toKey(dPeriodDate);
+const selKey = () => toKey(dPeriodDate);
 
 function adjHTML(k, e){
   const fixed = e.fixed || {}, pen = e.penalty || {};
@@ -1113,125 +1161,28 @@ function adjHTML(k, e){
   </details>`;
 }
 
-function dayCardHTML(k){
-  const d = fromKey(k), dd = dayData(k), isToday = k === todayKey();
-  const dn = d.getDate(), wd = TH_D[d.getDay()], mo = TH_M[d.getMonth()];
-
-  if (!dd && !isToday && !openKeys.has(k)){
-    const st = statusOf(k, dd);
-    return `<button type="button" class="day thin" data-act="open" data-key="${k}"><b>${dn}</b><span>${wd} ${mo}</span><span class="day-state">${st === 'future' ? 'ยังไม่ถึง' : 'วันหยุด'} · แตะเพื่อกรอก</span></button>`;
-  }
-
-  const e = state.entries[k] || {};
-  const rows = e.rows || {};
-  const tlist = state.tappers.filter(t => t.active || rows[t.id]);
-  const tHTML = tlist.map(t => {
-    const r = rows[t.id] || {};
-    const gid = esc(`g-${k}-${t.id}`), bid = esc(`b-${k}-${t.id}`);
-    return `<div class="trow-in" data-tid="${esc(t.id)}">
-      <div class="tn">${esc(t.name)}</div>
-      <div class="fields">
-        <div>
-          <label class="flabel" for="${gid}">น้ำหนักรวม <span>กก.</span></label>
-          <div class="fwrap">
-            <input id="${gid}" class="inp in-gross" data-f="gross" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${esc(r.gross)}" placeholder="0.0">
-            <button class="plus" type="button" data-act="plus" aria-label="ชั่งเพิ่มอีกครั้ง">${ic('plus')}</button>
-          </div>
-        </div>
-        <div>
-          <label class="flabel" for="${bid}">น้ำหนักถัง <span>กก.</span></label>
-          <input id="${bid}" class="inp in-bucket" data-f="bucket" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${esc(r.bucket)}" placeholder="0.0">
-        </div>
-      </div>
-      <div class="gsum"></div>
-    </div>`;
-  }).join('') || '<div class="notice">ยังไม่มีรายชื่อคนกรีด</div>';
-
-  return `<article class="dcard${isToday ? ' today' : ''}" data-key="${k}">
-    <div class="dhead">
-      <span class="day-date"><b>${dn}</b><small>${wd} ${mo}</small></span>
-      <span class="dsum"></span>
-      <span class="day-money"></span>
-    </div>
-    <div class="dbody">
-      ${tHTML}
-      <div class="fields">
-        <div>
-          <label class="flabel" for="c-${k}">เปอร์เซ็นต์ <span>% (ว่าง = คิดให้)</span></label>
-          <input id="c-${k}" class="inp in-pct" data-f="pct" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${esc(e.pct)}" placeholder="อัตโนมัติ">
-        </div>
-        <div>
-          <label class="flabel" for="p-${k}">ราคา <span>บาท/กก.แห้ง</span></label>
-          <input id="p-${k}" class="inp in-price" data-f="price" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${esc(e.price)}" placeholder="เช่น 25">
-        </div>
-      </div>
-      <div>
-        <label class="flabel" for="n-${k}">หมายเหตุ</label>
-        <input id="n-${k}" class="inp in-note" data-f="note" type="text" enterkeyhint="next" value="${esc(e.note)}" placeholder="เช่น ฝนตก">
-      </div>
-      ${adjHTML(k, e)}
-      <div class="dfoot">
-        <button type="button" class="pill-btn gold" data-act="lastprice" hidden></button>
-        <button type="button" class="linkdel" data-act="clear">${ic('trash', 18)}ลบข้อมูลวันนี้</button>
-      </div>
-    </div>
-    <div class="day-people"></div>
-  </article>`;
+/* ----- แถบเลือกวัน ----- */
+function stripChipHTML(k){
+  const d = fromKey(k), dd = dayData(k), t = todayKey(), sel = k === selKey();
+  const cls = ['dchip'];
+  if (dd) cls.push('work');
+  if (k === t) cls.push('today');
+  if (k > t && !dd) cls.push('future');
+  if (sel) cls.push('sel');
+  return `<button type="button" class="${cls.join(' ')}" data-key="${k}" aria-pressed="${sel}" aria-label="${thShort(d, true)}">
+    <span class="w">${k === t ? 'วันนี้' : TH_D[d.getDay()]}</span><b>${d.getDate()}</b><span class="k">${dd ? dd.rnet + 'kg' : '–'}</span></button>`;
 }
-
-function updateDayCard(card){
-  const k = card.dataset.key, dd = dayData(k), e = state.entries[k];
-  const isToday = k === todayKey();
-  const tag = isToday ? '<span class="badge work">วันนี้</span>' : '';
-  const stText = isToday ? 'ยังไม่กรอก' : (statusOf(k, dd) === 'future' ? 'ยังไม่ถึง' : 'วันหยุด');
-
-  card.querySelector('.dsum').innerHTML = dd
-    ? `${realLineHTML(dd)}${tag}`
-    : `<span class="day-kg sub">${stText}</span>${tag}`;
-
-  let moneyHTML = '';
-  if (dd){
-    if (dd.priced){
-      moneyHTML = `<b>${fmt2(dd.money)}</b>`;
-      if (dd.deduct) moneyHTML += `<small class="ded">หัก${dd.deductNote ? ' ' + esc(dd.deductNote) : ''} ${fmt2(dd.deduct)}</small>`;
-      if (dd.fixedTotal) moneyHTML += `<small>เหมา ${fmt2(dd.fixedTotal)}</small>`;
-      if (dd.sharerCount) moneyHTML += `<small>หาร ${dd.sharerCount} คน คนละ ${fmt2(dd.each)}</small>`;
-    } else {
-      moneyHTML = `<span class="nop">ยังไม่ใส่ราคา</span>`;
-    }
-  }
-  card.querySelector('.day-money').innerHTML = moneyHTML;
-
-  const pin = card.querySelector('.in-pct');
-  if (pin) pin.placeholder = dd && dd.pctAuto ? `อัตโนมัติ ${fmtP(dd.pctAuto)}` : 'อัตโนมัติ';
-
-  card.querySelectorAll('.trow-in').forEach(row => {
-    const c = calcRow({ gross: row.querySelector('.in-gross').value, bucket: row.querySelector('.in-bucket').value });
-    row.querySelector('.gsum').textContent = c
-      ? `ได้จริง ${fmt1(c.net)} กก. → ปัด ${c.rnet} กก.${c.multi ? ` (รวมหลายครั้ง ${fmt1(c.gross)})` : ''}` : '';
+function renderStrip(){
+  const strip = $('#dStrip');
+  strip.innerHTML = periodKeys(dPeriodDate).map(stripChipHTML).join('');
+  requestAnimationFrame(() => {
+    const el = strip.querySelector('.sel');
+    if (el) strip.scrollLeft = el.offsetLeft - strip.clientWidth / 2 + el.offsetWidth / 2;
   });
-
-  const lpBtn = card.querySelector('[data-act="lastprice"]');
-  const lp = !parseNum(e && e.price) ? lastBefore(k, 'price') : null;
-  if (lp){
-    lpBtn.hidden = false; lpBtn.dataset.price = lp.val;
-    lpBtn.textContent = `ใช้ราคาล่าสุด ${fmtP(lp.val)} บาท (${thShort(fromKey(lp.key))})`;
-  } else lpBtn.hidden = true;
-  const clr = card.querySelector('[data-act="clear"]');
-  clr.hidden = !e;
-  card.querySelector('.dfoot').hidden = lpBtn.hidden && clr.hidden;
-
-  const offList = dd ? dd.teamOff : ((e && e.teamOff) || []);
-  const fixed = (e && e.fixed) || {};
-  card.querySelector('.day-people').innerHTML = rosterOf(pkOf(k)).map(m => {
-    const isOff = offList.includes(m.id);
-    const isFx = !isOff && parseNum(fixed[m.id]);
-    const p = dd && dd.penOut[m.id] ? dd.penOut[m.id] : 0;
-    const gain = dd && dd.penIn[m.id] ? dd.penIn[m.id] : 0;
-    const val = dd && dd.priced ? (dd.teamPer[m.id] || 0) : 0;
-    const tagTxt = isFx ? ' · เหมา' : (p ? ` · หัก${fmt2(p)}` : (gain ? ` · +${fmt2(r2(gain))}` : ''));
-    return `<button type="button" class="pchip${isOff ? ' off' : ''}${isFx ? ' fx' : ''}" data-act="off" data-mid="${m.id}" aria-pressed="${isOff}" title="${isOff ? 'แตะเพื่อยกเลิกวันหยุด' : 'แตะเพื่อตั้งเป็นวันหยุด'}"><span class="pn">${esc(m.name)}${tagTxt}</span><span class="pv">${isOff ? 'หยุด' : (val ? fmt2(val) : '–')}</span></button>`;
-  }).join('');
+}
+function updateStripChip(k){
+  const old = $('#dStrip').querySelector(`[data-key="${k}"]`);
+  if (old) old.outerHTML = stripChipHTML(k);
 }
 
 function updateDailySummary(){
@@ -1242,49 +1193,235 @@ function updateDailySummary(){
     <div><span>เงินรวม</span><b class="money">${fmt2(P.tMoney)}<small>บาท</small></b></div>`;
 }
 
-function renderDaily(){
-  const p = getPeriod(dPeriodDate);
-  $('#dPeriodLabel').innerHTML = `<b>งวด ${thShort(p.start)} – ${thShort(p.end)}</b><small>แตะเพื่อเลือกวันที่</small>`;
-  $('#dDateInput').value = toKey(dPeriodDate);
-  $('#dRoster').innerHTML = rosterHTML(dPeriodDate);
-  const keys = periodKeys(dPeriodDate);
-  const list = $('#dayEntryList');
-  list.innerHTML = keys.map(dayCardHTML).join('');
-  list.querySelectorAll('.dcard').forEach(updateDayCard);
-  $('#todayBtn').hidden = keys.includes(todayKey());
-  updateDailySummary();
-  if (scrollToKey){
-    const k = scrollToKey; scrollToKey = null;
-    requestAnimationFrame(() => {
-      const el = list.querySelector(`[data-key="${k}"]`);
-      if (el) el.scrollIntoView({ block:'start' });
-    });
-  }
-}
-function replaceCard(k){
-  const old = $('#dayEntryList').querySelector(`[data-key="${k}"]`); if (!old) return null;
-  old.outerHTML = dayCardHTML(k);
-  const card = $('#dayEntryList').querySelector(`.dcard[data-key="${k}"]`);
-  if (card) updateDayCard(card);
-  return card;
+/* ----- การ์ดแก้ไขของวันที่เลือก ----- */
+function editorHTML(k){
+  const e = state.entries[k] || {}, rows = e.rows || {};
+  const tlist = state.tappers.filter(t => t.active || rows[t.id]);
+  const multi = tlist.length > 1;
+  const tHTML = tlist.map(t => {
+    const r = rows[t.id] || {};
+    const gid = esc(`g-${t.id}`), bid = esc(`b-${t.id}`);
+    return `<div class="tap" data-tid="${esc(t.id)}">
+      ${multi ? `<div class="tn">${esc(t.name)}</div>` : ''}
+      <div class="lrow">
+        <label for="${gid}">น้ำหนักรวม (กก.)</label>
+        <span class="lacts">
+          <button type="button" class="lnk g" data-act="plus" aria-label="ชั่งเพิ่มอีกถัง">${ic('plus', 16)}ชั่งเพิ่ม</button>
+          <button type="button" class="lnk" data-act="cleargross">ล้าง</button>
+        </span>
+      </div>
+      <div class="bigbox">
+        <input id="${gid}" class="inp in-gross" data-f="gross" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${esc(r.gross)}" placeholder="0.0">
+        <span class="u">กก.</span>
+      </div>
+      <div class="steps">${[-5, -1, 1, 5].map(s => `<button type="button" data-step="${s}">${s > 0 ? '+' : '−'}${Math.abs(s)} กก.</button>`).join('')}</div>
+      <div class="gsum"></div>
+      <div class="lrow" style="margin-top:18px">
+        <label for="${bid}">น้ำหนักถัง (กก.)</label>
+        <button type="button" class="lnk g" data-act="defbucket" hidden></button>
+      </div>
+      <input id="${bid}" class="inp mono in-bucket" data-f="bucket" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${esc(r.bucket)}" placeholder="0.0">
+    </div>`;
+  }).join('') || '<div class="notice" style="margin-top:16px">ยังไม่มีรายชื่อคนกรีด</div>';
+
+  const wxBtns = Object.entries(WX).map(([v, w]) =>
+    `<button type="button" data-wx="${v}" aria-pressed="false">${ic(w.i, 20)}${w.t}</button>`).join('');
+
+  return `<article class="ed" data-key="${k}">
+    <header class="ed-h">
+      <h2>ชั่งน้ำยาง &amp; ยางแห้ง</h2>
+      <p class="s1"></p>
+      <p class="s2"></p>
+    </header>
+    ${tHTML}
+    <div class="ed-sec">
+      <div class="lrow"><label for="c-in">เปอร์เซ็นต์ยาง (%)</label><span class="hint">ว่าง = คิดให้อัตโนมัติ</span></div>
+      <input id="c-in" class="inp mono in-pct" data-f="pct" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${esc(e.pct)}" placeholder="อัตโนมัติ">
+    </div>
+    <div class="ed-sec">
+      <div class="lrow"><label for="p-in">ราคา / กก.แห้ง (฿)</label><button type="button" class="lnk m" data-act="lastprice" hidden></button></div>
+      <input id="p-in" class="inp mono in-price" data-f="price" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${esc(e.price)}" placeholder="เช่น 25">
+    </div>
+    <div class="out" id="edOut" aria-live="polite"></div>
+    <div class="ed-sec">
+      <div class="lrow"><span class="lt">ทีมงานวันนี้</span><span class="hint">แตะชื่อเพื่อตั้งหยุด</span></div>
+      <div class="day-people" id="edPeople"></div>
+    </div>
+    <div class="ed-sec">
+      <div class="lrow"><span class="lt">สภาพอากาศเช้านี้</span></div>
+      <div class="wx" id="edWx">${wxBtns}</div>
+    </div>
+    <div class="ed-sec">
+      <div class="lrow"><label for="n-in">หมายเหตุ</label></div>
+      <input id="n-in" class="inp in-note" data-f="note" type="text" enterkeyhint="done" value="${esc(e.note)}" placeholder="เช่น กรีดสาย ยางน้อย">
+    </div>
+    ${adjHTML(k, e)}
+    <div class="dfoot">
+      <button type="button" class="linkdel" data-act="clear">${ic('trash', 18)}ลบข้อมูลวันนี้</button>
+    </div>
+  </article>`;
 }
 
-$('#dayEntryList').addEventListener('input', ev => {
+function updateEditor(){
+  const ed = $('#dEditor .ed'); if (!ed) return;
+  const k = ed.dataset.key, dd = dayData(k), e = state.entries[k];
+  const t = todayKey();
+
+  /* หัวการ์ด */
+  const roster = rosterIds(pkOf(k));
+  const offs = ((e && e.teamOff) || []).filter(x => roster.includes(x));
+  const nWork = roster.length - offs.length;
+  ed.querySelector('.s1').textContent =
+    `${dd ? 'แก้ไขข้อมูลที่บันทึกแล้ว' : (k > t ? 'ยังไม่ถึงวันนี้' : 'บันทึกใหม่')} · ${thShort(fromKey(k), true)}`;
+  ed.querySelector('.s2').textContent =
+    `ปัดน้ำยางเป็นจำนวนเต็ม · % ÷ ${fmtP(pctDiv())} · ยางแห้ง${state.settings.dryRound === 'round' ? 'ปัดตามหลัก' : 'ปัดลง'} · ทีมทำงาน ${nWork} คน`;
+
+  /* แต่ละคนกรีด */
+  ed.querySelectorAll('.tap').forEach(row => {
+    const g = row.querySelector('.in-gross').value, b = row.querySelector('.in-bucket').value;
+    const c = calcRow({ gross:g, bucket:b });
+    row.querySelector('.gsum').textContent = c
+      ? `ได้จริง ${fmt1(c.net)} กก. → ปัด ${c.rnet} กก.${c.multi ? ` (ชั่งหลายครั้ง รวม ${fmt1(c.gross)})` : ''}` : '';
+    const db = row.querySelector('[data-act="defbucket"]');
+    const lb = lastBucket(k, row.dataset.tid);
+    if (lb && parseNum(b) !== lb){
+      db.hidden = false; db.dataset.val = lb;
+      db.innerHTML = `${ic('undo', 16)}ค่าเดิม ${fmtP(lb)}`;
+    } else db.hidden = true;
+  });
+
+  /* เปอร์เซ็นต์ / ราคาล่าสุด */
+  const pin = ed.querySelector('.in-pct');
+  pin.placeholder = dd && dd.pctAuto ? `อัตโนมัติ ${fmtP(dd.pctAuto)}` : 'อัตโนมัติ';
+  const lpBtn = ed.querySelector('[data-act="lastprice"]');
+  const lp = !parseNum(e && e.price) ? lastBefore(k, 'price') : null;
+  if (lp){
+    lpBtn.hidden = false; lpBtn.dataset.price = lp.val;
+    lpBtn.textContent = `ใช้ราคาล่าสุด ${fmtP(lp.val)}`;
+  } else lpBtn.hidden = true;
+
+  /* กล่องคำนวณทันที */
+  let out;
+  if (!dd){
+    out = `<span class="out-h">คำนวณทันที</span><p class="out-empty">กรอกน้ำหนักรวมเพื่อดูน้ำยางสุทธิ ยางแห้ง และเงินวันนี้</p>`;
+  } else {
+    const how = dd.pctManual
+      ? `${dd.rnet} × ${fmtP(dd.pct)}% (กรอกเอง)`
+      : `${dd.rnet} ÷ ${fmt1(dd.gross)} × 100 ÷ ${fmtP(pctDiv())} = ${fmtP(dd.pct)}%`;
+    let money;
+    if (dd.priced){
+      const extra = [];
+      if (dd.deduct) extra.push(`<span class="x ded">หัก${dd.deductNote ? ' ' + esc(dd.deductNote) : ''} ${fmt2(dd.deduct)}</span>`);
+      if (dd.fixedTotal) extra.push(`<span class="x">จ่ายเหมา ${fmt2(dd.fixedTotal)}</span>`);
+      money = `<div class="out-money">
+        <span class="out-lb">เงินวันนี้</span>
+        <b class="v m">฿${fmt2(dd.money)}</b>
+        <span class="x">${fmt1(dd.dry)} × ${fmtP(dd.price)} · ทำงาน ${dd.sharerCount} คน · ~฿${fmt2(dd.each)}/คน</span>
+        ${extra.join('')}
+      </div>`;
+    } else {
+      money = `<div class="out-money"><span class="nop">ยังไม่ใส่ราคา จึงยังคิดเงินไม่ได้</span></div>`;
+    }
+    out = `<span class="out-h">คำนวณทันที</span>
+      <code>${fmt1(dd.gross)} − ${fmt1(dd.bucket)} = ${fmt1(dd.net)} กก. → <em>${dd.rnet} กก.</em></code>
+      <code>${how}</code>
+      <div class="out-grid">
+        <div>
+          <span class="out-lb">น้ำยางสุทธิ (ปัด)</span>
+          <b class="v">${dd.rnet}<small>กก.</small></b>
+          <span class="x">จริง: ${fmt1(dd.net)} กก.</span>
+        </div>
+        <div>
+          <span class="out-lb">ยางแห้ง (${fmtP(dd.pct)}%)</span>
+          <b class="v g">${fmt1(dd.dry)}<small>กก.</small></b>
+          <span class="x">${dd.price ? `มูลค่า: ฿${fmt2(r2(dd.dry * dd.price))}` : 'ยังไม่มีราคา'}</span>
+        </div>
+      </div>
+      ${money}`;
+  }
+  ed.querySelector('#edOut').innerHTML = out;
+
+  /* ทีมงานวันนี้ */
+  const offList = dd ? dd.teamOff : offs;
+  const fixed = (e && e.fixed) || {};
+  ed.querySelector('#edPeople').innerHTML = rosterOf(pkOf(k)).map(m => {
+    const isOff = offList.includes(m.id);
+    const isFx = !isOff && parseNum(fixed[m.id]);
+    const p = dd && dd.penOut[m.id] ? dd.penOut[m.id] : 0;
+    const gain = dd && dd.penIn[m.id] ? dd.penIn[m.id] : 0;
+    const val = dd && dd.priced ? (dd.teamPer[m.id] || 0) : 0;
+    const tagTxt = isFx ? ' · เหมา' : (p ? ` · หัก${fmt2(p)}` : (gain ? ` · +${fmt2(r2(gain))}` : ''));
+    return `<button type="button" class="pchip${isOff ? ' off' : ''}${isFx ? ' fx' : ''}" data-act="off" data-mid="${m.id}" aria-pressed="${isOff}" title="${isOff ? 'แตะเพื่อยกเลิกวันหยุด' : 'แตะเพื่อตั้งเป็นวันหยุด'}"><span class="pn">${esc(m.name)}${tagTxt}</span><span class="pv">${isOff ? 'หยุด' : (val ? fmt2(val) : '–')}</span></button>`;
+  }).join('') || '<p class="hint">ยังไม่มีทีมงานในงวดนี้</p>';
+
+  /* สภาพอากาศ */
+  const wx = e && e.wx;
+  ed.querySelectorAll('#edWx [data-wx]').forEach(b => {
+    const on = b.dataset.wx === wx;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+  });
+
+  ed.querySelector('[data-act="clear"]').hidden = !e;
+}
+
+function renderDaily(){
+  const k = selKey(), d = dPeriodDate, p = getPeriod(d);
+  $('#dDateLabel').textContent = `${TH_D[d.getDay()]} ${d.getDate()} ${TH_M[d.getMonth()]} ${beYY(d)}`;
+  $('#dDateInput').value = k;
+  $('#dTodayBtn').classList.toggle('on', k === todayKey());
+  $('#dPeriodLine').innerHTML = `<b>งวด ${thShort(p.start)} – ${thShort(p.end)}</b><span>ปัดซ้าย-ขวาเพื่อเลือกวัน</span>`;
+  renderStrip();
+  updateDailySummary();
+  $('#dEditor').innerHTML = editorHTML(k);
+  updateEditor();
+  $('#dRoster').innerHTML = rosterHTML(d);
+}
+function afterDayChange(k){
+  updateEditor(); updateStripChip(k); updateDailySummary();
+}
+function stepGross(v, s){
+  const parts = String(v || '').split('+');
+  let last = parseFloat(String(parts[parts.length - 1]).replace(/,/g, '')) || 0;
+  last = Math.max(0, r1(last + s));
+  parts[parts.length - 1] = last ? String(last) : '';
+  return parts.join('+').replace(/^\++|\++$/g, '');
+}
+
+/* ----- เหตุการณ์ของแถบวัน ----- */
+const goDay = d => { dPeriodDate = d; renderDaily(); };
+$('#dPrevDay').onclick = () => goDay(addDays(dPeriodDate, -1));
+$('#dNextDay').onclick = () => goDay(addDays(dPeriodDate, 1));
+$('#dTodayBtn').onclick = () => goDay(today());
+$('#dDateInput').addEventListener('change', ev => { const v = ev.target.value; if (v) goDay(fromKey(v)); });
+$('#dDateInput').addEventListener('click', ev => { try{ if (ev.target.showPicker) ev.target.showPicker(); }catch(_){} });
+$('#dStrip').addEventListener('click', ev => {
+  const c = ev.target.closest('[data-key]'); if (!c || c.dataset.key === selKey()) return;
+  goDay(fromKey(c.dataset.key));
+});
+
+/* ----- เหตุการณ์ของการ์ดแก้ไข ----- */
+$('#dEditor').addEventListener('input', ev => {
   const inp = ev.target, f = inp.dataset.f; if (!f) return;
-  const card = inp.closest('.dcard'); if (!card) return;
-  const k = card.dataset.key;
+  const ed = inp.closest('.ed'); if (!ed) return;
+  const k = ed.dataset.key;
   const e = getEntry(k);
   const v = inp.value.trim();
   if (f === 'gross' || f === 'bucket'){
-    const row = inp.closest('.trow-in'), tid = row.dataset.tid;
+    const row = inp.closest('.tap'), tid = row.dataset.tid;
+    const isNew = !e.rows[tid];
     const g = row.querySelector('.in-gross').value.trim();
-    const b = row.querySelector('.in-bucket').value.trim();
+    const bIn = row.querySelector('.in-bucket');
+    let b = bIn.value.trim();
+    if (f === 'gross' && isNew && g && !b){
+      const lb = lastBucket(k, tid);
+      if (lb){ b = String(lb); bIn.value = b; }
+    }
     if (!g && !b) delete e.rows[tid]; else e.rows[tid] = { gross:g, bucket:b };
     if (Object.keys(e.rows).length && e.price === undefined){
       const lv = lastBefore(k, 'price');
       if (lv){
         e.price = String(lv.val);
-        const el = card.querySelector('.in-price'); if (el) el.value = e.price;
+        const el = ed.querySelector('.in-price'); if (el) el.value = e.price;
         toast(`ใส่ราคาล่าสุด ${fmtP(lv.val)} บาท ให้แล้ว`);
       }
     }
@@ -1296,58 +1433,62 @@ $('#dayEntryList').addEventListener('input', ev => {
   } else {
     if (v) e[f] = v; else delete e[f];
   }
-  cleanupEntry(k); saveState(); updateDayCard(card); updateDailySummary();
+  cleanupEntry(k); saveState(); afterDayChange(k);
 });
 
-$('#dayEntryList').addEventListener('click', ev => {
+$('#dEditor').addEventListener('click', ev => {
+  const ed = ev.target.closest('.ed'); if (!ed) return;
+  const k = ed.dataset.key;
+
+  const stepBtn = ev.target.closest('[data-step]');
+  if (stepBtn){
+    const inp = stepBtn.closest('.tap').querySelector('.in-gross');
+    inp.value = stepGross(inp.value, Number(stepBtn.dataset.step));
+    inp.dispatchEvent(new Event('input', { bubbles:true }));
+    return;
+  }
+  const wxBtn = ev.target.closest('[data-wx]');
+  if (wxBtn){
+    const e = getEntry(k), v = wxBtn.dataset.wx;
+    if (e.wx === v) delete e.wx; else e.wx = v;
+    cleanupEntry(k); saveState(); afterDayChange(k);
+    return;
+  }
   const b = ev.target.closest('[data-act]'); if (!b) return;
   const act = b.dataset.act;
 
-  if (act === 'open'){
-    const k = b.dataset.key; openKeys.add(k);
-    const card = replaceCard(k);
-    if (card){ const g = card.querySelector('.in-gross'); if (g) g.focus(); }
-    return;
-  }
-  const card = b.closest('.dcard'); if (!card) return;
-  const k = card.dataset.key;
-
   if (act === 'plus'){
-    const inp = b.parentElement.querySelector('.in-gross');
+    const inp = b.closest('.tap').querySelector('.in-gross');
     const v = inp.value.trim();
     if (v && !v.endsWith('+')) inp.value = v + '+';
     inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
     inp.dispatchEvent(new Event('input', { bubbles:true }));
+  } else if (act === 'cleargross'){
+    const inp = b.closest('.tap').querySelector('.in-gross');
+    inp.value = ''; inp.dispatchEvent(new Event('input', { bubbles:true })); inp.focus();
+  } else if (act === 'defbucket'){
+    const inp = b.closest('.tap').querySelector('.in-bucket');
+    inp.value = b.dataset.val; inp.dispatchEvent(new Event('input', { bubbles:true }));
   } else if (act === 'lastprice'){
-    const i = card.querySelector('.in-price'); i.value = b.dataset.price;
+    const i = ed.querySelector('.in-price'); i.value = b.dataset.price;
     i.dispatchEvent(new Event('input', { bubbles:true }));
   } else if (act === 'off'){
-    if (toggleTeamOff(k, b.dataset.mid)){ updateDayCard(card); updateDailySummary(); }
+    if (toggleTeamOff(k, b.dataset.mid)) afterDayChange(k);
   } else if (act === 'clear'){
     if (!state.entries[k]) return;
     if (!confirm(`ลบข้อมูลของ ${thShort(fromKey(k), true)} ทั้งหมด?`)) return;
-    delete state.entries[k]; openKeys.delete(k); saveState();
-    replaceCard(k); updateDailySummary();
+    delete state.entries[k]; saveState(); renderDaily();
     toast('ลบแล้ว วันนั้นเป็นวันหยุด');
   }
 });
 
-$('#dayEntryList').addEventListener('keydown', ev => {
+$('#dEditor').addEventListener('keydown', ev => {
   if (ev.key !== 'Enter' || ev.target.tagName !== 'INPUT') return;
   ev.preventDefault();
-  const ins = [...ev.target.closest('.dcard').querySelectorAll('input')].filter(i => i.offsetParent !== null);
+  const ins = [...$('#dEditor').querySelectorAll('input')].filter(i => i.offsetParent !== null);
   const next = ins[ins.indexOf(ev.target) + 1];
   if (next){ next.focus(); next.select(); } else ev.target.blur();
 });
-
-$('#dPrevPeriod').onclick = () => { dPeriodDate = addDays(getPeriod(dPeriodDate).start, -1); renderDaily(); window.scrollTo(0,0); };
-$('#dNextPeriod').onclick = () => { dPeriodDate = addDays(getPeriod(dPeriodDate).end, 1); renderDaily(); window.scrollTo(0,0); };
-$('#todayBtn').onclick = () => { dPeriodDate = today(); scrollToKey = todayKey(); renderDaily(); };
-$('#dDateInput').addEventListener('change', ev => {
-  const v = ev.target.value; if (!v) return;
-  dPeriodDate = fromKey(v); openKeys.add(v); scrollToKey = v; renderDaily();
-});
-$('#dDateInput').addEventListener('click', ev => { try{ if (ev.target.showPicker) ev.target.showPicker(); }catch(_){} });
 
 /* ================= หน้าสรุปงวด ================= */
 function collectPeriod(date = curPeriodDate){
@@ -1725,6 +1866,7 @@ function renderDayTable(P){
     const ded = dd.deduct ? `<span class="tded">หัก${dd.deductNote ? ' ' + esc(dd.deductNote) : ''} ${fmt2(dd.deduct)}</span>` : '';
     const fx = dd.fixedTotal ? `<span class="tnote">เหมา ${fmt2(dd.fixedTotal)}</span>` : '';
     const pens = priced ? dd.penList.map(pl => `<span class="tded">${esc(memberName(pl.id))} ถูกหัก ${fmt2(pl.amount)}</span>`).join('') : '';
+    const wx = e.wx && WX[e.wx] ? `<span class="tnote">อากาศ: ${WX[e.wx].t}</span>` : '';
     return `<tr class="r-work" data-key="${x.k}">
       <th class="c-day" scope="row"><b>${x.d.getDate()}</b><small>${TH_D[x.d.getDay()]} ${TH_M[x.d.getMonth()]}</small></th>
       <td class="num">${fmt1(dd.net)}</td>
@@ -1734,7 +1876,7 @@ function renderDayTable(P){
       <td class="num">${dd.price ? fmtP(dd.price) : '<span class="nop">ไม่มีราคา</span>'}</td>
       <td class="num money">${priced ? fmt2(dd.money) : '–'}</td>
       ${mem}
-      <td class="c-note">รวม ${fmt1(dd.gross)} − ถัง ${fmt1(dd.bucket)}${dd.pctManual ? '<span class="tnote">* % กรอกเอง</span>' : ''}${ded}${fx}${pens}${e.note ? `<span class="tnote">${esc(e.note)}</span>` : ''}</td>
+      <td class="c-note">รวม ${fmt1(dd.gross)} − ถัง ${fmt1(dd.bucket)}${dd.pctManual ? '<span class="tnote">* % กรอกเอง</span>' : ''}${ded}${fx}${pens}${wx}${e.note ? `<span class="tnote">${esc(e.note)}</span>` : ''}</td>
     </tr>`;
   }).join('') || `<tr class="r-empty"><td colspan="${cols}">ไม่มีรายการในตัวกรองนี้</td></tr>`;
 
@@ -1818,8 +1960,7 @@ $('#extraIncomeSection').addEventListener('click', ev => {
 
 $('#penaltySection').addEventListener('click', ev => {
   const li = ev.target.closest('[data-key]'); if (!li) return;
-  const k = li.dataset.key;
-  dPeriodDate = fromKey(k); openKeys.add(k); scrollToKey = k;
+  dPeriodDate = fromKey(li.dataset.key);
   showTab('daily');
 });
 
@@ -1831,8 +1972,7 @@ $('#dayList').addEventListener('click', ev => {
   }
   const row = ev.target.closest('tr[data-key]');
   if (row){
-    const k = row.dataset.key;
-    dPeriodDate = fromKey(k); openKeys.add(k); scrollToKey = k;
+    dPeriodDate = fromKey(row.dataset.key);
     showTab('daily');
   }
 });
@@ -2011,11 +2151,11 @@ async function checkRemoteUpdate(){
         saveState();
         localStorage.setItem(SYNC_LAST_STORE, String(remote.updatedAt));
         isRemoteUpdating = false;
-        openKeys.clear();
         const ae = document.activeElement;
-        const typing = ae && ae.id === 'extraAmount' && ae.value;
-        if ($('#tab-daily').classList.contains('active')) renderDaily();
-        if ($('#tab-period').classList.contains('active') && !typing) renderPeriod();
+        const typingExtra = ae && ae.id === 'extraAmount' && ae.value;
+        const typingDaily = ae && ae.tagName === 'INPUT' && ae.closest && ae.closest('#dEditor');
+        if ($('#tab-daily').classList.contains('active') && !typingDaily) renderDaily();
+        if ($('#tab-period').classList.contains('active') && !typingExtra) renderPeriod();
         if ($('#tab-settings').classList.contains('active')) renderSettings();
         toast('อัปเดตข้อมูลอัตโนมัติจากเครื่องอื่นแล้ว!');
       }
@@ -2086,7 +2226,6 @@ $('#connectSyncBtn').onclick = async () => {
 
     localStorage.setItem(SYNC_KEY_STORE, key);
     localStorage.removeItem(SKIP_LOGIN_STORE);
-    openKeys.clear();
     startLiveSync();
     showSyncStatus();
     goToSummary();
@@ -2144,12 +2283,12 @@ $('#restoreFile').addEventListener('change', ev => {
 $('#sampleBtn').onclick = () => {
   if (state.entries[SAMPLE_DATE] && !confirm('วันที่ 14 พ.ย. 69 มีข้อมูลอยู่แล้ว เขียนทับ?')) return;
   applySample(state); saveState();
-  dPeriodDate = fromKey(SAMPLE_DATE); curPeriodDate = dPeriodDate; scrollToKey = SAMPLE_DATE;
+  dPeriodDate = fromKey(SAMPLE_DATE); curPeriodDate = dPeriodDate;
   showTab('daily'); toast('ใส่ข้อมูลตัวอย่างแล้ว');
 };
 $('#resetBtn').onclick = () => {
   if (!confirm('ล้างข้อมูลทั้งหมด?')) return;
-  state = defaultState(); saveState(); dPeriodDate = today(); curPeriodDate = dPeriodDate; openKeys.clear(); openXg.clear(); extraTo = '';
+  state = defaultState(); saveState(); dPeriodDate = today(); curPeriodDate = dPeriodDate; openXg.clear(); extraTo = '';
   renderSettings(); toast('ล้างข้อมูลแล้ว');
 };
 
@@ -2165,8 +2304,9 @@ function showTab(name){
 document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => {
   if (b.dataset.tab === 'period') curPeriodDate = dPeriodDate;
   if (b.dataset.tab === 'daily'){
-    dPeriodDate = curPeriodDate;
-    if (periodKeys(dPeriodDate).includes(todayKey())) scrollToKey = todayKey();
+    if (toKey(getPeriod(curPeriodDate).start) !== pkOf(selKey())){
+      dPeriodDate = periodKeys(curPeriodDate).includes(todayKey()) ? today() : getPeriod(curPeriodDate).start;
+    }
   }
   showTab(b.dataset.tab);
 });
