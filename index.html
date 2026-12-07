@@ -647,16 +647,58 @@
     .cmpmem b,.cmpmini b{font-size:13.5px}
   }
 
-  /* ----- ตารางเทียบ ----- */
-  .cmpt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-  .cmpt th,.cmpt td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;font:500 14px var(--f-num);white-space:nowrap}
-  .cmpt th:first-child,.cmpt td:first-child{text-align:left;font:500 14px var(--f-body);color:var(--ink-2);white-space:normal;padding-left:0}
-  .cmpt thead th{font:600 12.5px var(--f-body);color:var(--ink-3);border-bottom:1px solid var(--edge)}
+  /* —— ตารางเทียบ (กระชับ) —— */
+  .cmptbl{padding:12px 12px 8px}
+  .cmptbl .bh{margin-bottom:6px}
+  .cmpt{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-variant-numeric:tabular-nums}
+  .cmpt col.c0{width:31%}
+  .cmpt th,.cmpt td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:right;font:500 12.5px/1.3 var(--f-num);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cmpt th:first-child,.cmpt td:first-child{text-align:left;font:400 12.5px/1.3 var(--f-body);color:var(--ink-2);white-space:normal;padding-left:2px}
+  .cmpt thead th{font:600 11.5px var(--f-body);color:var(--ink-3);padding:4px;border-bottom:1px solid var(--edge)}
   .cmpt thead th.ha{color:var(--cyan)} .cmpt thead th.hb{color:var(--green)}
-  .cmpt tr.sec td{padding:14px 0 4px;font:600 13px var(--f-disp);color:var(--cyan);border-bottom:0;text-align:left}
+  .cmpt tr.sec td{padding:8px 2px 3px;font:600 11.5px var(--f-disp);color:var(--cyan);letter-spacing:.3px;text-align:left;border-bottom:1px dashed var(--line-2)}
   .cmpt tr:last-child td{border-bottom:0}
   .cmpt .up{color:var(--green)} .cmpt .dn{color:var(--danger)} .cmpt .eq{color:var(--ink-3)}
-  .cmpt td small{display:block;font:400 11px var(--f-num);opacity:.85}
+  .cmpt td small{display:block;font:400 10.5px/1.15 var(--f-num);opacity:.8}
+
+  /* —— กราฟเงินรวมทุกงวด —— */
+  .cmpchart{padding:14px 12px 12px}
+  .cmpchart .bh{align-items:center;margin-bottom:8px}
+  .ckind{display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line-2)}
+  .ckind button{height:30px;padding:0 14px;border-radius:999px;font:500 13px var(--f-body);color:var(--ink-3)}
+  .ckind button.on{background:var(--cyan-tint);color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan)}
+  .cscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding-bottom:4px;scrollbar-width:thin}
+  .cscroll,.cscroll *{touch-action:pan-x pan-y}
+  .cscroll svg{display:block}
+  .cmpchart .kgl{stroke:var(--line-2);stroke-width:1}
+  .cmpchart .kgt{fill:var(--ink-3);font:500 10px var(--f-num)}
+  .cmpchart .kcol{fill:var(--panel-2)}
+  .cmpchart .kcol.a{fill:var(--cyan-tint)} .cmpchart .kcol.b{fill:var(--green-tint)}
+  .cmpchart .kbar{fill:var(--ink-3);opacity:.5}
+  .cmpchart .kbar.a{fill:var(--cyan);opacity:1;filter:drop-shadow(0 0 5px var(--glow-c))}
+  .cmpchart .kbar.b{fill:var(--green);opacity:1;filter:drop-shadow(0 0 5px var(--glow-g))}
+  .cmpchart .kvt{fill:var(--ink-2);font:600 10.5px var(--f-num);text-anchor:middle}
+  .cmpchart .kvt.a{fill:var(--cyan)} .cmpchart .kvt.b{fill:var(--green)}
+  .cmpchart .kxl{fill:var(--ink-2);font:500 11px var(--f-body);text-anchor:middle}
+  .cmpchart .kxs{fill:var(--ink-3);font:400 10px var(--f-num);text-anchor:middle}
+  .cmpchart .kxl.a,.cmpchart .kxs.a{fill:var(--cyan);font-weight:600}
+  .cmpchart .kxl.b,.cmpchart .kxs.b{fill:var(--green);font-weight:600}
+  .cmpchart .kln{fill:none;stroke:var(--cyan);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+  .cmpchart .kar{fill:var(--cyan-tint)}
+  .cmpchart .kpt{fill:var(--ground);stroke:var(--ink-3);stroke-width:2}
+  .cmpchart .kpt.a{fill:var(--cyan);stroke:var(--cyan)} .cmpchart .kpt.b{fill:var(--green);stroke:var(--green)}
+  .cmpchart .kavg{stroke:var(--money);stroke-width:1.2;stroke-dasharray:4 4}
+  .cmpchart .kavgt{fill:var(--money);font:600 10px var(--f-num)}
+  .cmpchart .khit{fill:transparent;cursor:pointer}
+  .clegend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:var(--ink-3)}
+  .clegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .clegend i.dash{height:0;width:14px;border-top:2px dashed var(--money);border-radius:0;vertical-align:3px}
+  .ckpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+  .ckpi > div{padding:7px 8px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line-2);min-width:0}
+  .ckpi span{display:block;font-size:11.5px;color:var(--ink-3)}
+  .ckpi b{display:block;font:600 14px/1.3 var(--f-num);overflow-wrap:anywhere}
+  .ckpi small{display:block;font-size:11px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ckpi .hi b{color:var(--green)} .ckpi .lo b{color:var(--danger)} .ckpi .sum b{color:var(--money)}
 
   /* ================= ตั้งค่า ================= */
   .group{padding:16px}
@@ -2453,6 +2495,131 @@ function cmpRow(label, a, b, f, unit, goodUp = true){
   const pct = a > 0 ? `<small>${d > 0 ? '+' : ''}${fmtP(r1(d / a * 100))}%</small>` : '';
   return `<tr><td>${label}</td><td>${f(a)}</td><td>${f(b)}</td><td class="${cls}">${sign}${f(d)}${pct}</td></tr>`;
 }
+
+/* ================= กราฟเงินรวมทุกงวด ================= */
+let cmpChartKind = 'bar';
+const kShort = v => {
+  v = Math.round(v);
+  if (Math.abs(v) < 1000) return String(v);
+  const k = v / 1000;
+  return (k >= 100 ? Math.round(k) : r1(k)) + 'k';
+};
+function cmpShort(pk){
+  const e = getPeriod(fromKey(pk)).end;
+  const dim = new Date(e.getFullYear(), e.getMonth()+1, 0).getDate();
+  const i = state.settings.cutoffs.findIndex(c => Math.min(c, dim) === e.getDate());
+  return { top: `${TH_M[e.getMonth()]} ว.${(i < 0 ? 0 : i) + 1}`, sub: beYY(e) };
+}
+/* ทุกงวดต่อเนื่อง ตั้งแต่งวดแรกถึงงวดล่าสุด */
+function cmpSeries(){
+  const ks = cmpKeys();
+  if (!ks.length) return [];
+  const last = ks[0], out = [];
+  let d = fromKey(ks[ks.length - 1]), guard = 0;
+  while (guard++ < 400){
+    const p = getPeriod(d), pk = toKey(p.start);
+    if (pk > last) break;
+    out.push({ pk, paid: collectPeriod(d).tPaid });
+    d = addDays(p.end, 1);
+  }
+  return out;
+}
+function cmpChartHTML(S){
+  if (!S.length) return '';
+  const slot = 54, padL = 6, top = 26, bottom = 40, H = 220;
+  const W = Math.max(padL * 2 + S.length * slot, 300);
+  const ch = H - top - bottom, base = top + ch;
+  const vmax = Math.max(1, ...S.map(s => s.paid));
+  const pw = Math.pow(10, Math.floor(Math.log10(vmax))), mm = vmax / pw;
+  const nice = (mm <= 1 ? 1 : mm <= 2 ? 2 : mm <= 2.5 ? 2.5 : mm <= 5 ? 5 : 10) * pw;
+  const y = v => base - v / nice * ch;
+  const cx = i => padL + i * slot + slot / 2;
+  const tag = pk => pk === cmpA ? ' a' : (pk === cmpB ? ' b' : '');
+
+  /* เส้นกริด */
+  let grid = '';
+  for (let t = 0; t <= 4; t++){
+    const v = nice * t / 4, yy = y(v);
+    grid += `<line class="kgl" x1="0" x2="${W}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}"/>`;
+    if (t) grid += `<text class="kgt" x="2" y="${(yy - 3).toFixed(1)}">${kShort(v)}</text>`;
+  }
+
+  /* พื้นหลังคอลัมน์ A/B + ป้ายแกน X */
+  let cols = '', labs = '';
+  S.forEach((s, i) => {
+    const t = tag(s.pk), lb = cmpShort(s.pk);
+    if (t) cols += `<rect class="kcol${t}" x="${padL + i * slot + 2}" y="${top - 20}" width="${slot - 4}" height="${ch + 20}" rx="8"/>`;
+    labs += `<text class="kxl${t}" x="${cx(i)}" y="${H - 24}">${lb.top}</text>`
+          + `<text class="kxs${t}" x="${cx(i)}" y="${H - 10}">${t === ' a' ? 'A·' : t === ' b' ? 'B·' : ''}${lb.sub}</text>`;
+  });
+
+  /* แท่ง หรือ เส้น */
+  let marks = '';
+  if (cmpChartKind === 'bar'){
+    const bw = slot - 22;
+    S.forEach((s, i) => {
+      const t = tag(s.pk), h = s.paid ? Math.max(2, base - y(s.paid)) : 0;
+      if (!h) return;
+      marks += `<rect class="kbar${t}" x="${(cx(i) - bw / 2).toFixed(1)}" y="${(base - h).toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="4"/>`
+             + `<text class="kvt${t}" x="${cx(i)}" y="${(base - h - 5).toFixed(1)}">${kShort(s.paid)}</text>`;
+    });
+  } else {
+    const pts = S.map((s, i) => `${cx(i).toFixed(1)},${y(s.paid).toFixed(1)}`).join(' ');
+    marks += `<polygon class="kar" points="${cx(0)},${base} ${pts} ${cx(S.length - 1)},${base}"/>`
+           + `<polyline class="kln" points="${pts}"/>`;
+    S.forEach((s, i) => {
+      const t = tag(s.pk), yy = y(s.paid);
+      marks += `<circle class="kpt${t}" cx="${cx(i)}" cy="${yy.toFixed(1)}" r="${t ? 5 : 3.5}"/>`;
+      if (s.paid) marks += `<text class="kvt${t}" x="${cx(i)}" y="${(yy - 9).toFixed(1)}">${kShort(s.paid)}</text>`;
+    });
+  }
+
+  /* เส้นค่าเฉลี่ย (เฉพาะงวดที่มีรายได้) */
+  const wk = S.filter(s => s.paid > 0);
+  const avg = wk.length ? wk.reduce((a, s) => a + s.paid, 0) / wk.length : 0;
+  if (avg){
+    const ya = y(avg);
+    marks += `<line class="kavg" x1="0" x2="${W}" y1="${ya.toFixed(1)}" y2="${ya.toFixed(1)}"/>`
+           + `<text class="kavgt" x="${W - 4}" y="${(ya - 4).toFixed(1)}" text-anchor="end">เฉลี่ย ${kShort(avg)}</text>`;
+  }
+
+  /* พื้นที่แตะ */
+  const hits = S.map((s, i) =>
+    `<rect class="khit" data-pk="${s.pk}" x="${padL + i * slot}" y="0" width="${slot}" height="${H}"><title>${esc(cmpLabel(s.pk).name)}: ${fmt2(s.paid)} บาท</title></rect>`).join('');
+
+  /* สรุปตัวเลข */
+  const hi = wk.length ? wk.reduce((a, s) => s.paid > a.paid ? s : a, wk[0]) : null;
+  const lo = wk.length ? wk.reduce((a, s) => s.paid < a.paid ? s : a, wk[0]) : null;
+  const total = r2(S.reduce((a, s) => a + s.paid, 0));
+
+  return `<div class="cmpbox cmpchart">
+    <div class="bh">
+      <h3>เงินรวมทีมได้ ทุกงวด<small>${S.length} งวด</small></h3>
+      <div class="ckind" role="group" aria-label="รูปแบบกราฟ">
+        <button type="button" data-kind="bar" class="${cmpChartKind === 'bar' ? 'on' : ''}" aria-pressed="${cmpChartKind === 'bar'}">แท่ง</button>
+        <button type="button" data-kind="line" class="${cmpChartKind === 'line' ? 'on' : ''}" aria-pressed="${cmpChartKind === 'line'}">เส้น</button>
+      </div>
+    </div>
+    <div class="cscroll">
+      <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟเงินรวมทีมได้ทุกงวด">
+        ${grid}${cols}${marks}${labs}${hits}
+      </svg>
+    </div>
+    <div class="clegend">
+      <span><i style="background:var(--cyan)"></i>งวด A</span>
+      <span><i style="background:var(--green)"></i>งวด B</span>
+      <span><i style="background:var(--ink-3);opacity:.5"></i>งวดอื่น</span>
+      <span><i class="dash"></i>ค่าเฉลี่ย</span>
+    </div>
+    <div class="ckpi">
+      <div class="hi"><span>สูงสุด</span><b>${hi ? fmt2(hi.paid) : '–'}</b><small>${hi ? esc(cmpLabel(hi.pk).name) : ''}</small></div>
+      <div class="lo"><span>ต่ำสุด</span><b>${lo ? fmt2(lo.paid) : '–'}</b><small>${lo ? esc(cmpLabel(lo.pk).name) : ''}</small></div>
+      <div class="sum"><span>รวมทุกงวด</span><b>${fmt2(total)}</b><small>เฉลี่ย ${fmt2(r2(avg))}/งวด</small></div>
+    </div>
+    <p class="hint" style="margin-top:8px">แตะแท่ง/จุดในกราฟเพื่อตั้งงวดนั้นเป็นงวด B · เลื่อนซ้าย-ขวาดูงวดอื่น</p>
+  </div>`;
+}
+
 function renderCompare(){
   const keys = cmpKeys(); cmpEnsure(keys);
   const opts = sel => keys.map(k => {
@@ -2479,21 +2646,21 @@ function renderCompare(){
     win = `<div class="cmpwin"><i class="led"></i><p><b>${esc(hi)}</b> ได้เงินรวมมากกว่า ${esc(lo)} อยู่ <b>${fmt2(Math.abs(d))}</b> บาท${pct}</p></div>`;
   }
 
-  /* รายชื่อรวมของทั้ง 2 งวด (ใช้ทั้งการ์ดและตาราง) */
   const ids = state.team.filter(m => A.teamList.some(x => x.id === m.id) || B.teamList.some(x => x.id === m.id));
 
-  /* ตารางเทียบ */
+  /* ตารางเทียบ (กระชับ ข้อมูลครบ) */
   const memRows = ids.map(m => cmpRow(esc(m.name), A.teamPer[m.id].money, B.teamPer[m.id].money, fmt2)).join('');
-  const table = `<div class="cmpbox">
-    <div class="bh" style="margin-bottom:6px"><h3>ตารางเทียบ</h3><span class="hint">ผลต่าง = B − A</span></div>
+  const table = `<div class="cmpbox cmptbl">
+    <div class="bh"><h3>ตารางเทียบ</h3><span class="hint">ผลต่าง = B − A</span></div>
     <table class="cmpt">
-      <thead><tr><th></th><th class="ha">A</th><th class="hb">B</th><th>ผลต่าง</th></tr></thead>
+      <colgroup><col class="c0"><col><col><col></colgroup>
+      <thead><tr><th>รายการ</th><th class="ha">A</th><th class="hb">B</th><th>ผลต่าง</th></tr></thead>
       <tbody>
         <tr class="sec"><td colspan="4">เงิน (บาท)</td></tr>
         ${cmpRow('ทีมได้รับรวม', A.tPaid, B.tPaid, fmt2)}
         ${cmpRow('เงินจากยาง', A.tMoney, B.tMoney, fmt2)}
-        ${cmpRow('รายได้เพิ่มเติมรวม', A.totalExtra, B.totalExtra, fmt2)}
-        ${cmpRow('ราคาเฉลี่ย (บาท/กก.)', A.avgPrice, B.avgPrice, fmt2)}
+        ${cmpRow('รายได้เพิ่มเติม', A.totalExtra, B.totalExtra, fmt2)}
+        ${cmpRow('ราคาเฉลี่ย/กก.', A.avgPrice, B.avgPrice, fmt2)}
         ${memRows ? `<tr class="sec"><td colspan="4">เงินแบ่งรายคน (บาท)</td></tr>${memRows}` : ''}
         <tr class="sec"><td colspan="4">วัน</td></tr>
         ${cmpRow('วันทำงาน', A.work, B.work, fmt2)}
@@ -2505,14 +2672,39 @@ function renderCompare(){
     </table>
   </div>`;
 
-  /* A ซ้าย | B ขวา */
+  /* กราฟทุกงวด */
+  const S = cmpSeries();
+
   $('#cmpResult').innerHTML = `${win}
     <div class="cmppair">
       ${cmpCardHTML(A, 'A', '',  ids, !same && d < 0)}
       ${cmpCardHTML(B, 'B', 'b', ids, !same && d > 0)}
     </div>
-    <div style="margin-top:16px">${table}</div>`;
+    <div style="margin-top:16px">${table}</div>
+    <div style="margin-top:16px">${cmpChartHTML(S)}</div>`;
+
+  /* เลื่อนกราฟให้งวด B อยู่กลางจอ */
+  requestAnimationFrame(() => {
+    const sc = $('#cmpResult .cscroll'); if (!sc) return;
+    let i = S.findIndex(s => s.pk === cmpB); if (i < 0) i = S.length - 1;
+    sc.scrollLeft = 6 + i * 54 + 27 - sc.clientWidth / 2;
+  });
 }
+
+/* แตะปุ่มสลับกราฟ / แตะแท่งเพื่อตั้งเป็นงวด B */
+$('#cmpResult').addEventListener('click', ev => {
+  const kb = ev.target.closest('[data-kind]');
+  if (kb){
+    if (cmpChartKind !== kb.dataset.kind){ cmpChartKind = kb.dataset.kind; renderCompare(); }
+    return;
+  }
+  const h = ev.target.closest('[data-pk]'); if (!h) return;
+  const pk = h.dataset.pk;
+  if (!cmpKeys().includes(pk)){ toast('งวดนี้ยังไม่มีข้อมูล'); return; }
+  if (pk === cmpB) return;
+  cmpB = pk; renderCompare();
+  toast(`ตั้ง ${cmpLabel(pk).name} เป็นงวด B แล้ว`);
+});
 $('#cmpSelA').addEventListener('change', ev => { cmpA = ev.target.value; renderCompare(); });
 $('#cmpSelB').addEventListener('change', ev => { cmpB = ev.target.value; renderCompare(); });
 
@@ -2807,3 +2999,4 @@ if (localStorage.getItem(SYNC_KEY_STORE)){
 </script>
 </body>
 </html>
+
