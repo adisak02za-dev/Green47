@@ -282,8 +282,11 @@
     100%{border-color:var(--edge);box-shadow:inset 0 0 24px rgba(56,189,248,.05),0 0 0 0 transparent}
   }
   .out.flash{animation:outFlash 1.4s ease-out}
-  .out-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 14px var(--f-disp);color:var(--ink-2)}
-  .out-h::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:blink 1.8s ease-in-out infinite;order:2}
+  .out-h{display:flex;align-items:flex-start;gap:8px;font:500 14px/1.5 var(--f-disp);color:var(--ink-2)}
+  .out-h::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:blink 1.8s ease-in-out infinite}
+  .out-t{font:500 14px/1.5 var(--f-disp);color:var(--ink-2)}
+  .out-stamp{margin-left:auto;text-align:right;font:400 11px/1.45 var(--f-num);color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .out-stamp span{display:block;white-space:nowrap}
   .out-f{display:block;font:400 13px/1.6 var(--f-num);color:var(--ink-3);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
   .out-f em{font-style:normal;color:var(--money);font-weight:600}
   .out-empty{font-size:14px;color:var(--ink-3);margin-top:4px}
@@ -298,6 +301,28 @@
   .out .x b{color:var(--money);font-weight:600}
   .out .x.ded{color:var(--danger);margin-top:0}
   .out .nop{color:var(--danger);font:500 13px var(--f-body)}
+
+  /* รายชื่อค่าแรงรายคนใน "คำนวณทันที" */
+  .outteam{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-2)}
+  .ot-total{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .ot-total > span{font:500 14.5px var(--f-disp);color:var(--ink-2)}
+  .ot-total > b{font:700 24px/1.2 var(--f-num);color:var(--money);text-shadow:0 0 14px var(--glow-m);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ot-total > b small{font:400 13px var(--f-body);color:var(--ink-3);margin-left:4px;text-shadow:none}
+  .ot-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+  .ot-list li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-radius:14px;
+              background:var(--green-tint);border:1px solid rgba(110,231,183,.38);box-shadow:inset 0 0 14px rgba(52,211,153,.05)}
+  .ot-list .od{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 2.2s ease-in-out infinite}
+  .ot-list .nm{font:600 16px/1.3 var(--f-disp);color:var(--ink);overflow-wrap:anywhere}
+  .ot-list .wg{font:400 13px var(--f-body);color:var(--ink-3);white-space:nowrap;text-align:right}
+  .ot-list .wg b{font:700 18px var(--f-num);color:var(--green);text-shadow:0 0 10px var(--glow-g);font-variant-numeric:tabular-nums;margin:0 2px}
+  .ot-list li.fx{background:var(--money-tint);border-color:rgba(252,211,77,.45)}
+  .ot-list li.fx .od{background:var(--money);box-shadow:0 0 8px var(--money)}
+  .ot-list li.fx .wg b{color:var(--money);text-shadow:0 0 10px var(--glow-m)}
+  .ot-list li.off{background:var(--danger-tint);border-color:var(--warn-line);box-shadow:none}
+  .ot-list li.off .od{background:var(--danger);box-shadow:0 0 8px var(--danger);animation:none}
+  .ot-list li.off .nm{color:var(--danger)}
+  .ot-list li.off .wg{color:var(--danger);font-weight:600}
+  .ot-note{display:block;font:400 12px/1.5 var(--f-body);color:var(--ink-3);margin-top:6px}
 
   .ed-more{padding:16px}
   .ed-more .ed-sec:first-child{margin-top:0}
@@ -391,6 +416,8 @@
     .bigbox .inp{font-size:28px}
     .fcell .inp{font-size:17px}
     .out .v{font-size:18px}
+    .ot-total > b{font-size:20px}
+    .ot-list .wg small{display:none}
     .dsumbar b{font-size:17px}
     .todaybtn{padding:0 10px}
     .flab label{font-size:12.5px}
@@ -869,6 +896,14 @@ const initialOf = name => {
   const s = String(name || '').replace(/^พี่\s*/, '').replace(/^[เแโใไ]+/, '');
   return Array.from(s)[0] || '?';
 };
+/* วันที่ + เวลา ที่บันทึกข้อมูล เช่น "14 พ.ย. 69 · 13:34" */
+const stampFmt = ts => { const d = new Date(ts); return `${thShort(d)} · ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+function stampHTML(e){
+  if (!e || !e.addedAt) return '';
+  let s = `<span>เพิ่ม ${stampFmt(e.addedAt)}</span>`;
+  if (e.updatedAt && e.updatedAt - e.addedAt > 60000) s += `<span>แก้ไข ${stampFmt(e.updatedAt)}</span>`;
+  return `<div class="out-stamp">${s}</div>`;
+}
 
 let toastTimer;
 function toast(msg){
@@ -1442,7 +1477,7 @@ function updateEditor(){
   /* กล่องคำนวณทันที */
   let out;
   if (!dd){
-    out = `<span class="out-h">คำนวณทันที</span><p class="out-empty">กรอกน้ำหนักรวมเพื่อดูน้ำยางสุทธิ ยางแห้ง และเงินวันนี้</p>`;
+    out = `<div class="out-h"><span class="out-t">คำนวณทันที</span></div><p class="out-empty">กรอกน้ำหนักรวมเพื่อดูน้ำยางสุทธิ ยางแห้ง และเงินวันนี้</p>`;
   } else {
     const how = dd.pctManual
       ? `${fmt1(dd.rnet)} × ${fmtP(dd.pct)}% (กรอกเอง)`
@@ -1455,7 +1490,25 @@ function updateEditor(){
     } else {
       line = `<span class="x"><span class="nop">ยังไม่ใส่ราคา จึงยังคิดเงินไม่ได้</span></span>`;
     }
-    out = `<span class="out-h">คำนวณทันที</span>
+
+    /* เงินรวมวันนี้ทั้งหมด + ค่าแรงรายคน */
+    let team = '';
+    if (dd.priced){
+      const fixedMap = (e && e.fixed) || {};
+      const li = rosterOf(pkOf(k)).map(m => {
+        if (dd.teamOff.includes(m.id))
+          return `<li class="off"><i class="od"></i><span class="nm">${esc(m.name)}</span><span class="wg">หยุด</span></li>`;
+        const isFx = !!parseNum(fixedMap[m.id]);
+        return `<li class="${isFx ? 'fx' : ''}"><i class="od"></i><span class="nm">${esc(m.name)}</span>`
+             + `<span class="wg"><small>ค่าแรงวันนี้</small> <b>${fmt2(dd.teamPer[m.id] || 0)}</b> <small>บาท</small></span></li>`;
+      }).join('');
+      team = `<div class="outteam">
+        <div class="ot-total"><span>เงินรวมวันนี้ทั้งหมด</span><b>${fmt2(dd.money)}<small>บาท</small></b></div>
+        <ul class="ot-list">${li}</ul>
+      </div>`;
+    }
+
+    out = `<div class="out-h"><span class="out-t">คำนวณทันที</span>${stampHTML(e)}</div>
       <span class="out-f">${fmt1(dd.gross)} − ${fmt1(dd.bucket)} = <em>${fmt1(dd.net)} กก.</em></span>
       <span class="out-f">${how}</span>
       <div class="out3">
@@ -1463,7 +1516,8 @@ function updateEditor(){
         <div><span class="out-lb">ยางแห้ง</span><b class="v g">${fmt1(dd.dry)}<small>กก.</small></b></div>
         <div><span class="out-lb">เงินวันนี้</span><b class="v m">${dd.priced ? fmt2(dd.money) : '–'}<small>${dd.priced ? '฿' : ''}</small></b></div>
       </div>
-      ${line}`;
+      ${line}
+      ${team}`;
   }
   ed.querySelector('#edOut').innerHTML = out;
 
@@ -1518,7 +1572,7 @@ function scrollToOut(){
   const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
   const tabH = ($('.tabbar') || {}).offsetHeight || 0;
   const barH = ($('.appbar') || {}).offsetHeight || 0;
-  // ให้ขอบล่างของกล่องอยู่เหนือแถบเมนูล่างพอดี (ช่องถัง/%/ราคา ยังเห็นด้านบน)
+  // ให้ขอบล่างของกล่องอยู่เหนือแถบเมนูล่างพอดี
   let delta = rect.bottom - (vh - tabH - 14);
   // แต่ห้ามดันหัวกล่องขึ้นไปซ่อนใต้แถบบน
   if (rect.top - delta < barH + 10) delta = rect.top - barH - 10;
@@ -1585,6 +1639,12 @@ $('#dEditor').addEventListener('input', ev => {
   } else {
     if (v) e[f] = v; else delete e[f];
   }
+  /* บันทึกวันเวลาที่เพิ่ม/แก้ไขข้อมูล */
+  const nowTs = Date.now();
+  if (Object.keys(e.rows).length){
+    if (!e.addedAt) e.addedAt = nowTs;
+    e.updatedAt = nowTs;
+  } else { delete e.addedAt; delete e.updatedAt; }
   cleanupEntry(k); saveState(); afterDayChange(k);
 });
 
