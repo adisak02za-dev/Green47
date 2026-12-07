@@ -578,7 +578,7 @@
   .dtable tfoot .money{color:var(--money)}
   .dtable tfoot .c-note{font:500 14px var(--f-body);color:var(--ink-2)}
 
-    /* ================= เปรียบเทียบ (A ซ้าย | B ขวา) ================= */
+  /* ================= เปรียบเทียบ (A ซ้าย | B ขวา) ================= */
   .cmpbox{padding:16px}
   .cmpsel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .cmpsel > div{min-width:0}
@@ -833,15 +833,18 @@
         <span class="hint">เลือก 2 งวดเพื่อเทียบกัน</span>
       </div>
       <div class="cmpsel">
-  <div class="la">
-    <label class="flabel" for="cmpSelA"><b>A</b>ฝั่งซ้าย</label>
-    <div class="selbox"><select id="cmpSelA"></select></div>
-  </div>
-  <div class="lb">
-    <label class="flabel" for="cmpSelB"><b>B</b>ฝั่งขวา</label>
-    <div class="selbox"><select id="cmpSelB"></select></div>
-  </div>
-</div>
+        <div class="la">
+          <label class="flabel" for="cmpSelA"><b>A</b>ฝั่งซ้าย</label>
+          <div class="selbox"><select id="cmpSelA"></select></div>
+        </div>
+        <div class="lb">
+          <label class="flabel" for="cmpSelB"><b>B</b>ฝั่งขวา</label>
+          <div class="selbox"><select id="cmpSelB"></select></div>
+        </div>
+      </div>
+    </div>
+    <div id="cmpResult"></div>
+  </section>
 
   <!-- ===== ตั้งค่า ===== -->
   <section id="tab-settings" class="tab" aria-label="ตั้งค่า">
@@ -2442,7 +2445,6 @@ function cmpCardHTML(P, tag, cls, ids, isWin){
     </div>
   </article>`;
 }
-}
 function cmpRow(label, a, b, f, unit, goodUp = true){
   const d = r2(b - a);
   let cls = 'eq', sign = '';
@@ -2509,11 +2511,6 @@ function renderCompare(){
       ${cmpCardHTML(A, 'A', '',  ids, !same && d < 0)}
       ${cmpCardHTML(B, 'B', 'b', ids, !same && d > 0)}
     </div>
-    <div style="margin-top:16px">${table}</div>`;
-}
-
-  $('#cmpResult').innerHTML = `${win}
-    <div class="stack" style="gap:16px;margin-top:16px">${cmpCardHTML(A, 'A', '')}${cmpCardHTML(B, 'B', 'b')}</div>
     <div style="margin-top:16px">${table}</div>`;
 }
 $('#cmpSelA').addEventListener('change', ev => { cmpA = ev.target.value; renderCompare(); });
