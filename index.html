@@ -273,8 +273,15 @@
   .ed .in-pct{color:var(--green)}
 
   .out{position:relative;margin-top:16px;border-radius:16px;border:1px solid var(--edge);background:var(--panel-2);padding:12px 14px;
-       box-shadow:inset 0 0 24px rgba(56,189,248,.05)}
+       box-shadow:inset 0 0 24px rgba(56,189,248,.05);scroll-margin-top:90px;scroll-margin-bottom:100px}
   .out::before{content:"";position:absolute;left:14px;right:14px;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.8}
+  /* เรืองแสงแว้บเมื่อเลื่อนลงมาที่กล่องคำนวณ */
+  @keyframes outFlash{
+    0%{border-color:var(--edge);box-shadow:inset 0 0 24px rgba(56,189,248,.05),0 0 0 0 transparent}
+    25%{border-color:var(--cyan);box-shadow:inset 0 0 30px rgba(56,189,248,.16),0 0 0 3px var(--cyan-tint),0 0 30px var(--glow-c)}
+    100%{border-color:var(--edge);box-shadow:inset 0 0 24px rgba(56,189,248,.05),0 0 0 0 transparent}
+  }
+  .out.flash{animation:outFlash 1.4s ease-out}
   .out-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 14px var(--f-disp);color:var(--ink-2)}
   .out-h::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:blink 1.8s ease-in-out infinite;order:2}
   .out-f{display:block;font:400 13px/1.6 var(--f-num);color:var(--ink-3);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -1339,7 +1346,7 @@ function editorHTML(k){
         </span>
       </div>
       <div class="bigbox">
-        <input id="${gid}" class="inp in-gross" data-f="gross" data-tid="${tid}" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${esc(r.gross)}" placeholder="0.0">
+        <input id="${gid}" class="inp in-gross" data-f="gross" data-tid="${tid}" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${esc(r.gross)}" placeholder="0.0">
         <span class="u">กก.</span>
       </div>
       <div class="gsum" data-tid="${tid}"></div>
@@ -1500,6 +1507,35 @@ function afterDayChange(k){
   updateEditor(); updateStripChip(k); updateDailySummary();
 }
 
+/* ================= เลื่อนลงไปที่กล่อง "คำนวณทันที" อัตโนมัติ ================= */
+let outScrollTimer = null;
+const reduceMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+function scrollToOut(){
+  const out = $('#edOut');
+  if (!out || !$('#tab-daily').classList.contains('active')) return;
+  const rect = out.getBoundingClientRect();
+  const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  const tabH = ($('.tabbar') || {}).offsetHeight || 0;
+  const barH = ($('.appbar') || {}).offsetHeight || 0;
+  // ให้ขอบล่างของกล่องอยู่เหนือแถบเมนูล่างพอดี (ช่องถัง/%/ราคา ยังเห็นด้านบน)
+  let delta = rect.bottom - (vh - tabH - 14);
+  // แต่ห้ามดันหัวกล่องขึ้นไปซ่อนใต้แถบบน
+  if (rect.top - delta < barH + 10) delta = rect.top - barH - 10;
+  if (Math.abs(delta) > 4) window.scrollBy({ top: delta, behavior: reduceMotion() ? 'auto' : 'smooth' });
+  out.classList.remove('flash'); void out.offsetWidth; out.classList.add('flash');
+}
+/* รอให้แป้นพิมพ์ปิดก่อน แล้วค่อยเลื่อน (ถ้าผู้ใช้ยังพิมพ์ช่องอื่นอยู่ จะไม่เลื่อน) */
+function scheduleScrollToOut(force){
+  clearTimeout(outScrollTimer);
+  outScrollTimer = setTimeout(() => {
+    if (!dayData(selKey())) return;
+    const ae = document.activeElement;
+    if (!force && ae && ae.tagName === 'INPUT') return;
+    scrollToOut();
+  }, 380);
+}
+
 /* ----- เหตุการณ์ของแถบวัน ----- */
 const goDay = d => { dPeriodDate = d; renderDaily(); };
 $('#dPrevDay').onclick = () => goDay(addDays(dPeriodDate, -1));
@@ -1552,6 +1588,14 @@ $('#dEditor').addEventListener('input', ev => {
   cleanupEntry(k); saveState(); afterDayChange(k);
 });
 
+/* กรอกน้ำหนักรวมเสร็จ (ออกจากช่อง) → เลื่อนลงไปที่ "คำนวณทันที" */
+$('#dEditor').addEventListener('change', ev => {
+  const inp = ev.target;
+  if (!inp.classList || !inp.classList.contains('in-gross')) return;
+  if (!inp.value.trim()) return;
+  scheduleScrollToOut(false);
+});
+
 $('#dEditor').addEventListener('click', ev => {
   const k = selKey();
   const wxBtn = ev.target.closest('[data-wx]');
@@ -1565,12 +1609,14 @@ $('#dEditor').addEventListener('click', ev => {
   const act = b.dataset.act;
 
   if (act === 'plus'){
+    clearTimeout(outScrollTimer);
     const inp = grossOf(b.dataset.tid); if (!inp) return;
     const v = inp.value.trim();
     if (v && !v.endsWith('+')) inp.value = v + '+';
     inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
     inp.dispatchEvent(new Event('input', { bubbles:true }));
   } else if (act === 'cleargross'){
+    clearTimeout(outScrollTimer);
     const inp = grossOf(b.dataset.tid); if (!inp) return;
     inp.value = ''; inp.dispatchEvent(new Event('input', { bubbles:true })); inp.focus();
   } else if (act === 'defbucket'){
@@ -1592,6 +1638,12 @@ $('#dEditor').addEventListener('click', ev => {
 $('#dEditor').addEventListener('keydown', ev => {
   if (ev.key !== 'Enter' || ev.target.tagName !== 'INPUT') return;
   ev.preventDefault();
+  /* กด "เสร็จ" ที่ช่องน้ำหนักรวม → ปิดแป้นพิมพ์ แล้วเลื่อนไปที่ผลคำนวณ */
+  if (ev.target.classList.contains('in-gross')){
+    ev.target.blur();
+    scheduleScrollToOut(true);
+    return;
+  }
   const ins = [...$('#dEditor').querySelectorAll('input')].filter(i => i.offsetParent !== null);
   const next = ins[ins.indexOf(ev.target) + 1];
   if (next && ev.target.id !== 'p-in'){ next.focus(); next.select(); } else ev.target.blur();
