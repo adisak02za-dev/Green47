@@ -578,17 +578,22 @@
   .dtable tfoot .money{color:var(--money)}
   .dtable tfoot .c-note{font:500 14px var(--f-body);color:var(--ink-2)}
 
-  /* ================= เปรียบเทียบ ================= */
+    /* ================= เปรียบเทียบ (A ซ้าย | B ขวา) ================= */
   .cmpbox{padding:16px}
-  .cmpsel{display:grid;gap:12px}
-  .cmpsel .flabel b{font:600 13px var(--f-num);padding:1px 8px;border-radius:7px;margin-right:6px}
+  .cmpsel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cmpsel > div{min-width:0}
+  .cmpsel .flabel{display:flex;align-items:center;gap:6px;font-size:13.5px;white-space:nowrap}
+  .cmpsel .flabel b{font:600 13px var(--f-num);padding:1px 8px;border-radius:7px}
   .cmpsel .la b{color:var(--cyan);background:var(--cyan-tint);border:1px solid var(--cyan)}
   .cmpsel .lb b{color:var(--green);background:var(--green-tint);border:1px solid var(--green)}
   .selbox{position:relative}
-  .selbox select{appearance:none;-webkit-appearance:none;width:100%;height:52px;padding:0 44px 0 14px;border-radius:14px;border:1px solid var(--line-2);
-      background:var(--input-bg);color:var(--ink);font:500 15.5px var(--f-body);outline:none}
-  .selbox select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px var(--cyan-tint)}
-  .selbox::after{content:"▾";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--cyan);pointer-events:none}
+  .selbox select{appearance:none;-webkit-appearance:none;width:100%;height:50px;padding:0 28px 0 10px;border-radius:14px;border:1px solid var(--line-2);
+      background:var(--input-bg);color:var(--ink);font:500 13.5px var(--f-body);outline:none;text-overflow:ellipsis}
+  .cmpsel .la select{border-color:var(--cyan)}
+  .cmpsel .lb select{border-color:var(--green)}
+  .selbox select:focus{box-shadow:0 0 0 3px var(--cyan-tint)}
+  .selbox::after{content:"▾";position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--cyan);pointer-events:none}
+  .cmpsel .lb .selbox::after{color:var(--green)}
   .selbox option{background:#0F1622;color:#E6EEF8}
   :root[data-theme="light"] .selbox option{background:#fff;color:#0B1626}
 
@@ -600,31 +605,49 @@
   .cmpwin p b{font-family:var(--f-num);color:var(--green)}
   .cmpwin.eq p b{color:var(--cyan)}
 
-  .cmpcard{--k:var(--cyan);--kg:var(--glow-c);--kt:var(--cyan-tint);padding:0;overflow:hidden;border-bottom:3px solid var(--k)}
+  /* ----- 2 ฝั่ง ----- */
+  .cmppair{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px;align-items:stretch}
+  .cmppair::before{content:"VS";position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:3;width:28px;height:28px;border-radius:50%;
+      display:grid;place-items:center;background:var(--ground-2);border:1px solid var(--edge);font:700 10px var(--f-num);color:var(--ink-2);
+      box-shadow:0 0 12px -2px var(--glow-c)}
+  .cmpcard{--k:var(--cyan);--kg:var(--glow-c);--kt:var(--cyan-tint);min-width:0;padding:0;overflow:hidden;display:flex;flex-direction:column;border-top:3px solid var(--k)}
   .cmpcard.b{--k:var(--green);--kg:var(--glow-g);--kt:var(--green-tint)}
-  .cmph{padding:14px 16px;background:linear-gradient(135deg,var(--kt),transparent 70%);border-bottom:1px solid var(--line-2)}
-  .cmph .tg{display:inline-block;font:700 12px var(--f-num);letter-spacing:1px;color:var(--k);padding:1px 8px;border-radius:7px;border:1px solid var(--k);background:var(--kt);margin-bottom:4px}
-  .cmph h3{font:600 17px/1.35 var(--f-disp)}
-  .cmph small{display:block;font:400 13px var(--f-num);color:var(--ink-3)}
-  .cmpbody{padding:12px 16px 16px}
-  .cmptotal{text-align:center;margin:2px 0 12px}
-  .cmptotal span{display:block;font-size:13px;color:var(--ink-3)}
-  .cmptotal b{font:700 32px/1.25 var(--f-num);color:var(--k);text-shadow:0 0 16px var(--kg);font-variant-numeric:tabular-nums}
-  .cmptotal b small{font:500 15px var(--f-body);color:var(--ink-3);margin-left:6px;text-shadow:none}
-  .cmpmem{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-  .cmpmem li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-radius:14px;background:var(--green-tint);border:1px solid rgba(110,231,183,.38)}
-  .cmpmem .od{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 2.2s ease-in-out infinite}
-  .cmpmem .nm{font:600 16px var(--f-disp);overflow-wrap:anywhere}
-  .cmpmem b{font:700 17px var(--f-num);color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .cmpmem b small{font:400 12.5px var(--f-body);color:var(--ink-3);margin-left:3px}
-  .cmpmem li.zero{opacity:.55}
-  .cmpmini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-  .cmpmini > div{padding:9px 10px;border-radius:14px;background:var(--panel-2);border:1px solid var(--line-2);min-width:0}
-  .cmpmini span{display:block;font-size:12.5px;color:var(--ink-3)}
-  .cmpmini b{display:block;font:600 17px/1.35 var(--f-num);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-  .cmpmini b small{font:400 12px var(--f-body);color:var(--ink-3);margin-left:3px}
+  .cmpcard.win{border-color:var(--k);box-shadow:0 0 0 1px var(--k),0 0 26px -6px var(--kg)}
+  .cmph{padding:12px 12px 10px;text-align:center;background:linear-gradient(180deg,var(--kt),transparent);border-bottom:1px solid var(--line-2)}
+  .cmph .tg{display:inline-block;font:700 12px var(--f-num);letter-spacing:1px;color:var(--k);padding:1px 8px;border-radius:7px;border:1px solid var(--k);background:var(--kt)}
+  .cmph .side{display:block;font-size:11.5px;color:var(--k);margin:2px 0}
+  .cmph h3{font:600 14.5px/1.35 var(--f-disp);overflow-wrap:anywhere}
+  .cmph small{display:block;font:400 11.5px/1.45 var(--f-num);color:var(--ink-3)}
+  .cmpbody{flex:1;padding:10px}
+  .cmptotal{text-align:center;padding:8px 4px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line-2);border-bottom:2px solid var(--k)}
+  .cmptotal span{display:block;font-size:12px;color:var(--ink-3)}
+  .cmptotal b{display:block;font:700 clamp(17px,5.2vw,26px)/1.25 var(--f-num);color:var(--k);text-shadow:0 0 14px var(--kg);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .cmptotal em{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:999px;font:600 11.5px var(--f-body);font-style:normal;color:var(--k);background:var(--kt);border:1px solid var(--k)}
+  .cmpsub{font:500 12.5px var(--f-disp);color:var(--ink-3);margin:12px 0 6px}
+  .cmpmem{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .cmpmem li{display:grid;grid-template-columns:8px minmax(0,1fr);column-gap:7px;align-items:center;padding:7px 9px;border-radius:12px;background:var(--green-tint);border:1px solid rgba(110,231,183,.38)}
+  .cmpmem .od{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 2.2s ease-in-out infinite}
+  .cmpmem .nm{font:600 14px/1.3 var(--f-disp);overflow-wrap:anywhere}
+  .cmpmem b{grid-column:2;font:700 15.5px/1.3 var(--f-num);color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cmpmem b small{font:400 11.5px var(--f-body);color:var(--ink-3);margin-left:3px}
+  .cmpmem li.zero{opacity:.5}
+  .cmpmini{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+  .cmpmini > div{display:flex;flex-direction:column;padding:7px 9px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line-2);min-width:0}
+  .cmpmini span{font-size:12px;color:var(--ink-3)}
+  .cmpmini b{font:600 15px/1.35 var(--f-num);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .cmpmini b small{font:400 11.5px var(--f-body);color:var(--ink-3);margin-left:3px}
   .cmpmini .m b{color:var(--money)} .cmpmini .g b{color:var(--green)} .cmpmini .r b{color:var(--danger)} .cmpmini .c b{color:var(--cyan)}
+  @media (min-width:520px){ .cmpmini{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:359px){
+    .cmppair{gap:8px}
+    .cmpbody{padding:8px}
+    .cmph{padding:10px 8px 8px}
+    .cmph h3{font-size:13px}
+    .cmpmem li,.cmpmini > div{padding:6px 7px}
+    .cmpmem b,.cmpmini b{font-size:13.5px}
+  }
 
+  /* ----- ตารางเทียบ ----- */
   .cmpt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
   .cmpt th,.cmpt td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;font:500 14px var(--f-num);white-space:nowrap}
   .cmpt th:first-child,.cmpt td:first-child{text-align:left;font:500 14px var(--f-body);color:var(--ink-2);white-space:normal;padding-left:0}
@@ -810,18 +833,15 @@
         <span class="hint">เลือก 2 งวดเพื่อเทียบกัน</span>
       </div>
       <div class="cmpsel">
-        <div class="la">
-          <label class="flabel" for="cmpSelA"><b>A</b>งวดแรก</label>
-          <div class="selbox"><select id="cmpSelA"></select></div>
-        </div>
-        <div class="lb">
-          <label class="flabel" for="cmpSelB"><b>B</b>งวดที่เอามาเทียบ</label>
-          <div class="selbox"><select id="cmpSelB"></select></div>
-        </div>
-      </div>
-    </div>
-    <div id="cmpResult"></div>
-  </section>
+  <div class="la">
+    <label class="flabel" for="cmpSelA"><b>A</b>ฝั่งซ้าย</label>
+    <div class="selbox"><select id="cmpSelA"></select></div>
+  </div>
+  <div class="lb">
+    <label class="flabel" for="cmpSelB"><b>B</b>ฝั่งขวา</label>
+    <div class="selbox"><select id="cmpSelB"></select></div>
+  </div>
+</div>
 
   <!-- ===== ตั้งค่า ===== -->
   <section id="tab-settings" class="tab" aria-label="ตั้งค่า">
@@ -2384,27 +2404,44 @@ function cmpEnsure(keys){
     cmpA = keys[i + 1] || keys[i - 1] || keys[0];
   }
 }
-function cmpCardHTML(P, tag, cls){
+function cmpCardHTML(P, tag, cls, ids, isWin){
   const lab = cmpLabel(P.pKey);
-  const members = P.teamList.map(m => {
-    const v = P.teamPer[m.id].money;
-    return `<li class="${v ? '' : 'zero'}"><i class="od"></i><span class="nm">${esc(m.name)}</span><b>${fmt2(v)}<small>บาท</small></b></li>`;
+  const side = tag === 'A' ? 'ฝั่งซ้าย' : 'ฝั่งขวา';
+  /* ใช้รายชื่อชุดเดียวกันทั้ง 2 ฝั่ง ให้แต่ละคนอยู่บรรทัดตรงกัน */
+  const members = ids.map(m => {
+    const s = P.teamPer[m.id], v = s ? s.money : 0;
+    return `<li class="${v ? '' : 'zero'}"><i class="od"></i><span class="nm">${esc(m.name)}</span>`
+         + `<b>${v ? fmt2(v) : '–'}${v ? '<small>บาท</small>' : ''}</b></li>`;
   }).join('') || '<li class="zero"><i class="od"></i><span class="nm">ยังไม่มีทีมงาน</span><b>–</b></li>';
-  return `<article class="cmpcard ${cls}">
-    <div class="cmph"><span class="tg">${tag}</span><h3>${esc(lab.name)}</h3><small>${lab.range}</small></div>
+
+  return `<article class="cmpcard ${cls}${isWin ? ' win' : ''}" aria-label="งวด ${tag} ${side}">
+    <div class="cmph">
+      <span class="tg">${tag}</span>
+      <span class="side">${side}</span>
+      <h3>${esc(lab.name)}</h3>
+      <small>${lab.range}</small>
+    </div>
     <div class="cmpbody">
-      <div class="cmptotal"><span>เงินรวมที่ทีมได้</span><b>${fmt2(P.tPaid)}<small>บาท</small></b></div>
+      <div class="cmptotal">
+        <span>เงินรวมที่ทีมได้</span>
+        <b>${fmt2(P.tPaid)}</b>
+        <span>บาท</span>
+        ${isWin ? '<em>▲ สูงกว่า</em>' : ''}
+      </div>
+      <p class="cmpsub">เงินแบ่งรายคน</p>
       <ul class="cmpmem">${members}</ul>
+      <p class="cmpsub">ข้อมูลงวด</p>
       <div class="cmpmini">
         <div class="g"><span>ทำงาน</span><b>${P.work}<small>วัน</small></b></div>
         <div class="r"><span>หยุด</span><b>${P.off}<small>วัน</small></b></div>
         <div class="c"><span>น้ำยางได้จริง</span><b>${fmt1(P.tReal)}<small>กก.</small></b></div>
         <div class="g"><span>ยางแห้ง</span><b>${fmt1(P.tDry)}<small>กก.</small></b></div>
-        <div class="m"><span>รายได้เพิ่มเติมรวม</span><b>${fmt2(P.totalExtra)}<small>บาท</small></b></div>
         <div class="m"><span>เงินจากยาง</span><b>${fmt2(P.tMoney)}<small>บาท</small></b></div>
+        <div class="m"><span>รายได้เพิ่มเติม</span><b>${fmt2(P.totalExtra)}<small>บาท</small></b></div>
       </div>
     </div>
   </article>`;
+}
 }
 function cmpRow(label, a, b, f, unit, goodUp = true){
   const d = r2(b - a);
@@ -2420,28 +2457,30 @@ function renderCompare(){
     const l = cmpLabel(k);
     return `<option value="${k}"${k === sel ? ' selected' : ''}>${esc(l.name)} · ${l.range}</option>`;
   }).join('');
-  const sa = $('#cmpSelA'), sb = $('#cmpSelB');
-  sa.innerHTML = opts(cmpA); sb.innerHTML = opts(cmpB);
+  $('#cmpSelA').innerHTML = opts(cmpA);
+  $('#cmpSelB').innerHTML = opts(cmpB);
 
   const A = collectPeriod(fromKey(cmpA)), B = collectPeriod(fromKey(cmpB));
   const la = cmpLabel(cmpA).name, lb = cmpLabel(cmpB).name;
+  const same = cmpA === cmpB;
+  const d = r2(B.tPaid - A.tPaid);
 
   /* สรุปผู้ชนะ */
   let win;
-  if (cmpA === cmpB){
+  if (same){
     win = `<div class="cmpwin eq"><i class="led"></i><p>เลือกงวดเดียวกันอยู่ ลองเลือกคนละงวดเพื่อเปรียบเทียบ</p></div>`;
+  } else if (d === 0){
+    win = `<div class="cmpwin eq"><i class="led"></i><p>ทั้งสองงวดได้เงินรวมเท่ากัน <b>${fmt2(A.tPaid)}</b> บาท</p></div>`;
   } else {
-    const d = r2(B.tPaid - A.tPaid);
-    if (d === 0) win = `<div class="cmpwin eq"><i class="led"></i><p>ทั้งสองงวดได้เงินรวมเท่ากัน <b>${fmt2(A.tPaid)}</b> บาท</p></div>`;
-    else {
-      const hi = d > 0 ? lb : la, lo = d > 0 ? la : lb, base = d > 0 ? A.tPaid : B.tPaid;
-      const pct = base > 0 ? ` (${fmtP(r1(Math.abs(d) / base * 100))}%)` : '';
-      win = `<div class="cmpwin"><i class="led"></i><p><b>${esc(hi)}</b> ได้เงินรวมมากกว่า ${esc(lo)} อยู่ <b>${fmt2(Math.abs(d))}</b> บาท${pct}</p></div>`;
-    }
+    const hi = d > 0 ? lb : la, lo = d > 0 ? la : lb, base = d > 0 ? A.tPaid : B.tPaid;
+    const pct = base > 0 ? ` (${fmtP(r1(Math.abs(d) / base * 100))}%)` : '';
+    win = `<div class="cmpwin"><i class="led"></i><p><b>${esc(hi)}</b> ได้เงินรวมมากกว่า ${esc(lo)} อยู่ <b>${fmt2(Math.abs(d))}</b> บาท${pct}</p></div>`;
   }
 
-  /* ตารางเทียบ */
+  /* รายชื่อรวมของทั้ง 2 งวด (ใช้ทั้งการ์ดและตาราง) */
   const ids = state.team.filter(m => A.teamList.some(x => x.id === m.id) || B.teamList.some(x => x.id === m.id));
+
+  /* ตารางเทียบ */
   const memRows = ids.map(m => cmpRow(esc(m.name), A.teamPer[m.id].money, B.teamPer[m.id].money, fmt2)).join('');
   const table = `<div class="cmpbox">
     <div class="bh" style="margin-bottom:6px"><h3>ตารางเทียบ</h3><span class="hint">ผลต่าง = B − A</span></div>
@@ -2463,6 +2502,15 @@ function renderCompare(){
       </tbody>
     </table>
   </div>`;
+
+  /* A ซ้าย | B ขวา */
+  $('#cmpResult').innerHTML = `${win}
+    <div class="cmppair">
+      ${cmpCardHTML(A, 'A', '',  ids, !same && d < 0)}
+      ${cmpCardHTML(B, 'B', 'b', ids, !same && d > 0)}
+    </div>
+    <div style="margin-top:16px">${table}</div>`;
+}
 
   $('#cmpResult').innerHTML = `${win}
     <div class="stack" style="gap:16px;margin-top:16px">${cmpCardHTML(A, 'A', '')}${cmpCardHTML(B, 'B', 'b')}</div>
