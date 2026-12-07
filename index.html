@@ -100,7 +100,7 @@
   .blink{animation:blink 1.8s ease-in-out infinite}
 
   /* glass card base */
-  .dnav,.ed,.ed-more,.roster,.stats,.extra-box,.tcard,.group,.slip,.login-card{
+  .dnav,.ed,.ed-more,.roster,.stats,.extra-box,.tcard,.group,.slip,.login-card,.cmpcard,.cmpbox{
     position:relative;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-card);
     -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.04),var(--shadow)}
@@ -162,9 +162,9 @@
   .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--tabbar-bg);border-top:1px solid var(--line-2);padding-bottom:var(--safe-b);
           -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
   .tabbar::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.55}
-  .tabbar-in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px 10px 4px}
-  .tab-btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px 8px;font-size:13px;font-weight:500;color:var(--ink-3)}
-  .tab-btn .ic{width:60px;height:32px;border-radius:999px;display:grid;place-items:center;border:1px solid transparent;transition:all .2s}
+  .tabbar-in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 6px 4px}
+  .tab-btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px 8px;font-size:12.5px;font-weight:500;color:var(--ink-3);white-space:nowrap}
+  .tab-btn .ic{width:56px;height:32px;border-radius:999px;display:grid;place-items:center;border:1px solid transparent;transition:all .2s}
   .tab-btn.active{color:var(--cyan);font-weight:600}
   .tab-btn.active .ic{background:var(--cyan-tint);border-color:var(--edge);box-shadow:0 0 16px var(--glow-c),inset 0 0 10px var(--cyan-tint)}
 
@@ -293,7 +293,6 @@
   .out{position:relative;margin-top:16px;border-radius:16px;border:1px solid var(--edge);background:var(--panel-2);padding:12px 14px;
        box-shadow:inset 0 0 24px rgba(56,189,248,.05);scroll-margin-top:90px;scroll-margin-bottom:100px}
   .out::before{content:"";position:absolute;left:14px;right:14px;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.8}
-  /* เรืองแสงแว้บเมื่อเลื่อนลงมาที่กล่องคำนวณ */
   @keyframes outFlash{
     0%{border-color:var(--edge);box-shadow:inset 0 0 24px rgba(56,189,248,.05),0 0 0 0 transparent}
     25%{border-color:var(--cyan);box-shadow:inset 0 0 30px rgba(56,189,248,.16),0 0 0 3px var(--cyan-tint),0 0 30px var(--glow-c)}
@@ -320,7 +319,6 @@
   .out .x.ded{color:var(--danger);margin-top:0}
   .out .nop{color:var(--danger);font:500 13px var(--f-body)}
 
-  /* รายชื่อค่าแรงรายคนใน "คำนวณทันที" */
   .outteam{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-2)}
   .ot-total{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
   .ot-total > span{font:500 14.5px var(--f-disp);color:var(--ink-2)}
@@ -580,6 +578,63 @@
   .dtable tfoot .money{color:var(--money)}
   .dtable tfoot .c-note{font:500 14px var(--f-body);color:var(--ink-2)}
 
+  /* ================= เปรียบเทียบ ================= */
+  .cmpbox{padding:16px}
+  .cmpsel{display:grid;gap:12px}
+  .cmpsel .flabel b{font:600 13px var(--f-num);padding:1px 8px;border-radius:7px;margin-right:6px}
+  .cmpsel .la b{color:var(--cyan);background:var(--cyan-tint);border:1px solid var(--cyan)}
+  .cmpsel .lb b{color:var(--green);background:var(--green-tint);border:1px solid var(--green)}
+  .selbox{position:relative}
+  .selbox select{appearance:none;-webkit-appearance:none;width:100%;height:52px;padding:0 44px 0 14px;border-radius:14px;border:1px solid var(--line-2);
+      background:var(--input-bg);color:var(--ink);font:500 15.5px var(--f-body);outline:none}
+  .selbox select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px var(--cyan-tint)}
+  .selbox::after{content:"▾";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--cyan);pointer-events:none}
+  .selbox option{background:#0F1622;color:#E6EEF8}
+  :root[data-theme="light"] .selbox option{background:#fff;color:#0B1626}
+
+  .cmpwin{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--green-tint);border:1px solid var(--green);box-shadow:0 0 18px -6px var(--glow-g)}
+  .cmpwin.eq{background:var(--cyan-tint);border-color:var(--cyan);box-shadow:0 0 18px -6px var(--glow-c)}
+  .cmpwin .led{flex:none;width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 1.4s ease-in-out infinite}
+  .cmpwin.eq .led{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+  .cmpwin p{font:500 15px/1.5 var(--f-disp);color:var(--ink)}
+  .cmpwin p b{font-family:var(--f-num);color:var(--green)}
+  .cmpwin.eq p b{color:var(--cyan)}
+
+  .cmpcard{--k:var(--cyan);--kg:var(--glow-c);--kt:var(--cyan-tint);padding:0;overflow:hidden;border-bottom:3px solid var(--k)}
+  .cmpcard.b{--k:var(--green);--kg:var(--glow-g);--kt:var(--green-tint)}
+  .cmph{padding:14px 16px;background:linear-gradient(135deg,var(--kt),transparent 70%);border-bottom:1px solid var(--line-2)}
+  .cmph .tg{display:inline-block;font:700 12px var(--f-num);letter-spacing:1px;color:var(--k);padding:1px 8px;border-radius:7px;border:1px solid var(--k);background:var(--kt);margin-bottom:4px}
+  .cmph h3{font:600 17px/1.35 var(--f-disp)}
+  .cmph small{display:block;font:400 13px var(--f-num);color:var(--ink-3)}
+  .cmpbody{padding:12px 16px 16px}
+  .cmptotal{text-align:center;margin:2px 0 12px}
+  .cmptotal span{display:block;font-size:13px;color:var(--ink-3)}
+  .cmptotal b{font:700 32px/1.25 var(--f-num);color:var(--k);text-shadow:0 0 16px var(--kg);font-variant-numeric:tabular-nums}
+  .cmptotal b small{font:500 15px var(--f-body);color:var(--ink-3);margin-left:6px;text-shadow:none}
+  .cmpmem{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .cmpmem li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-radius:14px;background:var(--green-tint);border:1px solid rgba(110,231,183,.38)}
+  .cmpmem .od{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 2.2s ease-in-out infinite}
+  .cmpmem .nm{font:600 16px var(--f-disp);overflow-wrap:anywhere}
+  .cmpmem b{font:700 17px var(--f-num);color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cmpmem b small{font:400 12.5px var(--f-body);color:var(--ink-3);margin-left:3px}
+  .cmpmem li.zero{opacity:.55}
+  .cmpmini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+  .cmpmini > div{padding:9px 10px;border-radius:14px;background:var(--panel-2);border:1px solid var(--line-2);min-width:0}
+  .cmpmini span{display:block;font-size:12.5px;color:var(--ink-3)}
+  .cmpmini b{display:block;font:600 17px/1.35 var(--f-num);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .cmpmini b small{font:400 12px var(--f-body);color:var(--ink-3);margin-left:3px}
+  .cmpmini .m b{color:var(--money)} .cmpmini .g b{color:var(--green)} .cmpmini .r b{color:var(--danger)} .cmpmini .c b{color:var(--cyan)}
+
+  .cmpt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .cmpt th,.cmpt td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;font:500 14px var(--f-num);white-space:nowrap}
+  .cmpt th:first-child,.cmpt td:first-child{text-align:left;font:500 14px var(--f-body);color:var(--ink-2);white-space:normal;padding-left:0}
+  .cmpt thead th{font:600 12.5px var(--f-body);color:var(--ink-3);border-bottom:1px solid var(--edge)}
+  .cmpt thead th.ha{color:var(--cyan)} .cmpt thead th.hb{color:var(--green)}
+  .cmpt tr.sec td{padding:14px 0 4px;font:600 13px var(--f-disp);color:var(--cyan);border-bottom:0;text-align:left}
+  .cmpt tr:last-child td{border-bottom:0}
+  .cmpt .up{color:var(--green)} .cmpt .dn{color:var(--danger)} .cmpt .eq{color:var(--ink-3)}
+  .cmpt td small{display:block;font:400 11px var(--f-num);opacity:.85}
+
   /* ================= ตั้งค่า ================= */
   .group{padding:16px}
   .group h3{display:flex;align-items:center;gap:8px;font:600 16.5px/1.35 var(--f-disp);margin-bottom:4px}
@@ -747,6 +802,27 @@
     </div>
   </section>
 
+  <!-- ===== เปรียบเทียบ ===== -->
+  <section id="tab-compare" class="tab" aria-label="เปรียบเทียบ">
+    <div class="cmpbox">
+      <div class="bh" style="margin-bottom:12px">
+        <h3>เปรียบเทียบงวด</h3>
+        <span class="hint">เลือก 2 งวดเพื่อเทียบกัน</span>
+      </div>
+      <div class="cmpsel">
+        <div class="la">
+          <label class="flabel" for="cmpSelA"><b>A</b>งวดแรก</label>
+          <div class="selbox"><select id="cmpSelA"></select></div>
+        </div>
+        <div class="lb">
+          <label class="flabel" for="cmpSelB"><b>B</b>งวดที่เอามาเทียบ</label>
+          <div class="selbox"><select id="cmpSelB"></select></div>
+        </div>
+      </div>
+    </div>
+    <div id="cmpResult"></div>
+  </section>
+
   <!-- ===== ตั้งค่า ===== -->
   <section id="tab-settings" class="tab" aria-label="ตั้งค่า">
     <div class="group">
@@ -819,6 +895,7 @@
   <div class="tabbar-in">
     <button type="button" class="tab-btn active" data-tab="daily"><span class="ic" data-icon="edit"></span><span>กรอกรายวัน</span></button>
     <button type="button" class="tab-btn" data-tab="period"><span class="ic" data-icon="receipt"></span><span>สรุปงวด</span></button>
+    <button type="button" class="tab-btn" data-tab="compare"><span class="ic" data-icon="compare"></span><span>เปรียบเทียบ</span></button>
     <button type="button" class="tab-btn" data-tab="settings"><span class="ic" data-icon="sliders"></span><span>ตั้งค่า</span></button>
   </div>
 </nav>
@@ -846,6 +923,7 @@ const PATHS = {
   chevL:'<path d="M15 5l-7 7 7 7"/>', chevR:'<path d="M9 5l7 7-7 7"/>',
   edit:'<path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 8.5l3 3"/>',
   receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9.5 8h5M9.5 12h5"/>',
+  compare:'<path d="M6 20V10M12 20V4M18 20v-7"/><path d="M3.5 20h17"/>',
   sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   download:'<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/>',
   upload:'<path d="M12 16V5M7.5 9L12 4.5 16.5 9M5 20h14"/>',
@@ -1594,14 +1672,11 @@ function scrollToOut(){
   const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
   const tabH = ($('.tabbar') || {}).offsetHeight || 0;
   const barH = ($('.appbar') || {}).offsetHeight || 0;
-  // ให้ขอบล่างของกล่องอยู่เหนือแถบเมนูล่างพอดี
   let delta = rect.bottom - (vh - tabH - 14);
-  // แต่ห้ามดันหัวกล่องขึ้นไปซ่อนใต้แถบบน
   if (rect.top - delta < barH + 10) delta = rect.top - barH - 10;
   if (Math.abs(delta) > 4) window.scrollBy({ top: delta, behavior: reduceMotion() ? 'auto' : 'smooth' });
   out.classList.remove('flash'); void out.offsetWidth; out.classList.add('flash');
 }
-/* รอให้แป้นพิมพ์ปิดก่อน แล้วค่อยเลื่อน (ถ้าผู้ใช้ยังพิมพ์ช่องอื่นอยู่ จะไม่เลื่อน) */
 function scheduleScrollToOut(force){
   clearTimeout(outScrollTimer);
   outScrollTimer = setTimeout(() => {
@@ -1670,7 +1745,6 @@ $('#dEditor').addEventListener('input', ev => {
   cleanupEntry(k); saveState(); afterDayChange(k);
 });
 
-/* กรอกน้ำหนักรวมเสร็จ (ออกจากช่อง) → เลื่อนลงไปที่ "คำนวณทันที" */
 $('#dEditor').addEventListener('change', ev => {
   const inp = ev.target;
   if (!inp.classList || !inp.classList.contains('in-gross')) return;
@@ -1710,7 +1784,6 @@ $('#dEditor').addEventListener('click', ev => {
   } else if (act === 'off'){
     if (toggleTeamOff(k, b.dataset.mid)) afterDayChange(k);
   } else if (act === 'gosummary'){
-    /* ปุ่ม "สรุปรายวีค" → ไปหน้าสรุปงวดของงวดที่กำลังดูอยู่ */
     clearTimeout(outScrollTimer);
     curPeriodDate = dPeriodDate;
     showTab('period');
@@ -1725,7 +1798,6 @@ $('#dEditor').addEventListener('click', ev => {
 $('#dEditor').addEventListener('keydown', ev => {
   if (ev.key !== 'Enter' || ev.target.tagName !== 'INPUT') return;
   ev.preventDefault();
-  /* กด "เสร็จ" ที่ช่องน้ำหนักรวม → ปิดแป้นพิมพ์ แล้วเลื่อนไปที่ผลคำนวณ */
   if (ev.target.classList.contains('in-gross')){
     ev.target.blur();
     scheduleScrollToOut(true);
@@ -2151,7 +2223,6 @@ $('#dayFilter').addEventListener('click', ev => {
   renderDayTable(collectPeriod());
 });
 
-/* ปุ่ม "สรุปงวดละเอียด" ในกรอบ "ทีมตัดได้รวมงวดนี้" → เลื่อนลงไปที่ตารางรายวัน */
 $('#payoutSlip').addEventListener('click', ev => {
   const b = ev.target.closest('[data-act="godetail"]'); if (!b) return;
   const card = $('#dayTableCard'); if (!card) return;
@@ -2287,6 +2358,119 @@ $('#csvBtn').onclick = () => {
   download(`น้ำยาง_${toKey(p.start)}_ถึง_${toKey(p.end)}.csv`, csv, 'text/csv;charset=utf-8');
 };
 
+/* ================= แท็บเปรียบเทียบ ================= */
+let cmpA = '', cmpB = '';
+
+/* ชื่องวด เช่น "งวดเดือน 11 วีคที่ 1 (69)" นับจากวันตัดวีคที่งวดนั้นสิ้นสุด */
+function cmpLabel(pk){
+  const p = getPeriod(fromKey(pk)), e = p.end;
+  const dim = new Date(e.getFullYear(), e.getMonth()+1, 0).getDate();
+  const cuts = state.settings.cutoffs;
+  let i = cuts.findIndex(c => Math.min(c, dim) === e.getDate());
+  if (i < 0) i = 0;
+  return { name: `งวดเดือน ${e.getMonth()+1} วีคที่ ${i+1} (${beYY(e)})`, range: `${thShort(p.start)} – ${thShort(p.end)}` };
+}
+function cmpKeys(){
+  const set = new Set([pkOf(todayKey()), pkOf(toKey(curPeriodDate))]);
+  Object.keys(state.entries).forEach(k => set.add(pkOf(k)));
+  Object.keys(state.extraIncomes || {}).forEach(k => set.add(pkOf(k)));
+  return [...set].sort().reverse();
+}
+function cmpEnsure(keys){
+  const cur = pkOf(toKey(curPeriodDate));
+  if (!keys.includes(cmpB)) cmpB = keys.includes(cur) ? cur : keys[0];
+  if (!keys.includes(cmpA)){
+    const i = keys.indexOf(cmpB);
+    cmpA = keys[i + 1] || keys[i - 1] || keys[0];
+  }
+}
+function cmpCardHTML(P, tag, cls){
+  const lab = cmpLabel(P.pKey);
+  const members = P.teamList.map(m => {
+    const v = P.teamPer[m.id].money;
+    return `<li class="${v ? '' : 'zero'}"><i class="od"></i><span class="nm">${esc(m.name)}</span><b>${fmt2(v)}<small>บาท</small></b></li>`;
+  }).join('') || '<li class="zero"><i class="od"></i><span class="nm">ยังไม่มีทีมงาน</span><b>–</b></li>';
+  return `<article class="cmpcard ${cls}">
+    <div class="cmph"><span class="tg">${tag}</span><h3>${esc(lab.name)}</h3><small>${lab.range}</small></div>
+    <div class="cmpbody">
+      <div class="cmptotal"><span>เงินรวมที่ทีมได้</span><b>${fmt2(P.tPaid)}<small>บาท</small></b></div>
+      <ul class="cmpmem">${members}</ul>
+      <div class="cmpmini">
+        <div class="g"><span>ทำงาน</span><b>${P.work}<small>วัน</small></b></div>
+        <div class="r"><span>หยุด</span><b>${P.off}<small>วัน</small></b></div>
+        <div class="c"><span>น้ำยางได้จริง</span><b>${fmt1(P.tReal)}<small>กก.</small></b></div>
+        <div class="g"><span>ยางแห้ง</span><b>${fmt1(P.tDry)}<small>กก.</small></b></div>
+        <div class="m"><span>รายได้เพิ่มเติมรวม</span><b>${fmt2(P.totalExtra)}<small>บาท</small></b></div>
+        <div class="m"><span>เงินจากยาง</span><b>${fmt2(P.tMoney)}<small>บาท</small></b></div>
+      </div>
+    </div>
+  </article>`;
+}
+function cmpRow(label, a, b, f, unit, goodUp = true){
+  const d = r2(b - a);
+  let cls = 'eq', sign = '';
+  if (d > 0){ cls = goodUp ? 'up' : 'dn'; sign = '+'; }
+  else if (d < 0){ cls = goodUp ? 'dn' : 'up'; }
+  const pct = a > 0 ? `<small>${d > 0 ? '+' : ''}${fmtP(r1(d / a * 100))}%</small>` : '';
+  return `<tr><td>${label}</td><td>${f(a)}</td><td>${f(b)}</td><td class="${cls}">${sign}${f(d)}${pct}</td></tr>`;
+}
+function renderCompare(){
+  const keys = cmpKeys(); cmpEnsure(keys);
+  const opts = sel => keys.map(k => {
+    const l = cmpLabel(k);
+    return `<option value="${k}"${k === sel ? ' selected' : ''}>${esc(l.name)} · ${l.range}</option>`;
+  }).join('');
+  const sa = $('#cmpSelA'), sb = $('#cmpSelB');
+  sa.innerHTML = opts(cmpA); sb.innerHTML = opts(cmpB);
+
+  const A = collectPeriod(fromKey(cmpA)), B = collectPeriod(fromKey(cmpB));
+  const la = cmpLabel(cmpA).name, lb = cmpLabel(cmpB).name;
+
+  /* สรุปผู้ชนะ */
+  let win;
+  if (cmpA === cmpB){
+    win = `<div class="cmpwin eq"><i class="led"></i><p>เลือกงวดเดียวกันอยู่ ลองเลือกคนละงวดเพื่อเปรียบเทียบ</p></div>`;
+  } else {
+    const d = r2(B.tPaid - A.tPaid);
+    if (d === 0) win = `<div class="cmpwin eq"><i class="led"></i><p>ทั้งสองงวดได้เงินรวมเท่ากัน <b>${fmt2(A.tPaid)}</b> บาท</p></div>`;
+    else {
+      const hi = d > 0 ? lb : la, lo = d > 0 ? la : lb, base = d > 0 ? A.tPaid : B.tPaid;
+      const pct = base > 0 ? ` (${fmtP(r1(Math.abs(d) / base * 100))}%)` : '';
+      win = `<div class="cmpwin"><i class="led"></i><p><b>${esc(hi)}</b> ได้เงินรวมมากกว่า ${esc(lo)} อยู่ <b>${fmt2(Math.abs(d))}</b> บาท${pct}</p></div>`;
+    }
+  }
+
+  /* ตารางเทียบ */
+  const ids = state.team.filter(m => A.teamList.some(x => x.id === m.id) || B.teamList.some(x => x.id === m.id));
+  const memRows = ids.map(m => cmpRow(esc(m.name), A.teamPer[m.id].money, B.teamPer[m.id].money, fmt2)).join('');
+  const table = `<div class="cmpbox">
+    <div class="bh" style="margin-bottom:6px"><h3>ตารางเทียบ</h3><span class="hint">ผลต่าง = B − A</span></div>
+    <table class="cmpt">
+      <thead><tr><th></th><th class="ha">A</th><th class="hb">B</th><th>ผลต่าง</th></tr></thead>
+      <tbody>
+        <tr class="sec"><td colspan="4">เงิน (บาท)</td></tr>
+        ${cmpRow('ทีมได้รับรวม', A.tPaid, B.tPaid, fmt2)}
+        ${cmpRow('เงินจากยาง', A.tMoney, B.tMoney, fmt2)}
+        ${cmpRow('รายได้เพิ่มเติมรวม', A.totalExtra, B.totalExtra, fmt2)}
+        ${cmpRow('ราคาเฉลี่ย (บาท/กก.)', A.avgPrice, B.avgPrice, fmt2)}
+        ${memRows ? `<tr class="sec"><td colspan="4">เงินแบ่งรายคน (บาท)</td></tr>${memRows}` : ''}
+        <tr class="sec"><td colspan="4">วัน</td></tr>
+        ${cmpRow('วันทำงาน', A.work, B.work, fmt2)}
+        ${cmpRow('วันหยุด', A.off, B.off, fmt2, '', false)}
+        <tr class="sec"><td colspan="4">น้ำยาง (กก.)</td></tr>
+        ${cmpRow('น้ำยางได้จริง', A.tReal, B.tReal, fmt1)}
+        ${cmpRow('ยางแห้ง', A.tDry, B.tDry, fmt1)}
+      </tbody>
+    </table>
+  </div>`;
+
+  $('#cmpResult').innerHTML = `${win}
+    <div class="stack" style="gap:16px;margin-top:16px">${cmpCardHTML(A, 'A', '')}${cmpCardHTML(B, 'B', 'b')}</div>
+    <div style="margin-top:16px">${table}</div>`;
+}
+$('#cmpSelA').addEventListener('change', ev => { cmpA = ev.target.value; renderCompare(); });
+$('#cmpSelB').addEventListener('change', ev => { cmpB = ev.target.value; renderCompare(); });
+
 /* ================= หน้าตั้งค่า ================= */
 function renderSettings(){
   const box = $('#teamList'); box.innerHTML = '';
@@ -2401,6 +2585,7 @@ async function checkRemoteUpdate(){
         const typingDaily = ae && ae.tagName === 'INPUT' && ae.closest && ae.closest('#dEditor');
         if ($('#tab-daily').classList.contains('active') && !typingDaily) renderDaily();
         if ($('#tab-period').classList.contains('active') && !typingExtra) renderPeriod();
+        if ($('#tab-compare').classList.contains('active')) renderCompare();
         if ($('#tab-settings').classList.contains('active')) renderSettings();
         toast('อัปเดตข้อมูลอัตโนมัติจากเครื่องอื่นแล้ว!');
       }
@@ -2535,6 +2720,7 @@ $('#sampleBtn').onclick = () => {
 $('#resetBtn').onclick = () => {
   if (!confirm('ล้างข้อมูลทั้งหมด?')) return;
   state = defaultState(); saveState(); dPeriodDate = today(); curPeriodDate = dPeriodDate; openXg.clear(); extraTo = '';
+  cmpA = ''; cmpB = '';
   renderSettings(); toast('ล้างข้อมูลแล้ว');
 };
 
@@ -2545,6 +2731,7 @@ function showTab(name){
   window.scrollTo(0,0);
   if (name === 'daily') renderDaily();
   if (name === 'period') renderPeriod();
+  if (name === 'compare') renderCompare();
   if (name === 'settings') renderSettings();
 }
 document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => {
@@ -2554,6 +2741,7 @@ document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => {
       dPeriodDate = periodKeys(curPeriodDate).includes(todayKey()) ? today() : getPeriod(curPeriodDate).start;
     }
   }
+  if (b.dataset.tab === 'compare'){ cmpA = ''; cmpB = ''; curPeriodDate = dPeriodDate; }
   showTab(b.dataset.tab);
 });
 
