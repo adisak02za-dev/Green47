@@ -1041,6 +1041,7 @@ const toKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())
 const fromKey = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y, m-1, d); };
 const addDays = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
 const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+const yesterday = () => addDays(today(), -1);
 const todayKey = () => toKey(today());
 const beYY = d => String(d.getFullYear()+543).slice(-2);
 const thShort = (d, wd=false) => (wd ? TH_D[d.getDay()]+' ' : '') + `${d.getDate()} ${TH_M[d.getMonth()]} ${beYY(d)}`;
@@ -1451,7 +1452,7 @@ function onRosterKey(ev){
 
 /* ================= หน้ากรอกรายวัน ================= */
 let state = loadState();
-let dPeriodDate = firstRun ? fromKey(SAMPLE_DATE) : today();
+let dPeriodDate = firstRun ? fromKey(SAMPLE_DATE) : yesterday();
 let curPeriodDate = dPeriodDate;
 const selKey = () => toKey(dPeriodDate);
 
@@ -2999,4 +3000,3 @@ if (localStorage.getItem(SYNC_KEY_STORE)){
 </script>
 </body>
 </html>
-
