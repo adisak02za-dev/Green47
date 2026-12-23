@@ -267,10 +267,12 @@
   /* 3) ยังไม่กรอก (หลังวันล่าสุดที่มีข้อมูล): ดำปกติ ไม่มีกรอบ */
   .dchip.idle{background:var(--day-idle-bg);border-color:transparent}
 
-  /* 4) วันหยุดที่ตั้งเอง: เทา กรอบประ */
-  .dchip.hol{background:var(--off-tint);border:1px dashed var(--off)}
-  .dchip.hol b{color:var(--off)}
-  .dchip.hol .k{color:var(--off);font:500 11px/1.4 var(--f-body)}
+  /* 4) วันหยุด (ตั้งเอง / อัตโนมัติ): แดง เหมือนวันที่ยังไม่กรอก */
+  .dchip.hol{background:var(--day-miss-bg);border-color:var(--day-miss-line);
+             box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 6px 16px -10px var(--glow-r)}
+  .dchip.hol .w,.dchip.hol b{color:var(--day-miss-ink)}
+  .dchip.hol .k{color:var(--day-miss-ink);font:500 10.5px/1.4 var(--f-body)}
+  .dchip.hol::after{display:block;background:var(--day-miss-ink);box-shadow:0 0 6px var(--danger)}
 
   /* 5) วันข้างหน้า / ว่าง: พื้นโปร่ง ไม่มีกรอบ */
   .dchip.future{background:transparent;border-color:transparent;box-shadow:none;opacity:.55}
@@ -282,7 +284,7 @@
              box-shadow:0 0 0 1px var(--ring),0 0 18px -2px var(--rg),inset 0 0 14px rgba(255,255,255,.05)}
   .dchip.work.sel{--ring:var(--green-deep);--rg:var(--glow-g);filter:brightness(1.15)}
   .dchip.miss.sel{--ring:var(--day-miss-ink);--rg:var(--glow-r);filter:brightness(1.1)}
-  .dchip.hol.sel{--ring:var(--off);--rg:transparent}
+  .dchip.hol.sel{--ring:var(--day-miss-ink);--rg:var(--glow-r);filter:brightness(1.1)}
   .dchip.sel b{text-shadow:0 0 10px var(--rg)}
   .dchip.idle.sel b,.dchip.future.sel b{color:var(--cyan)}
   .dchip.idle.sel .w,.dchip.future.sel .w,.dchip.idle.sel .k,.dchip.future.sel .k{color:var(--cyan)}
@@ -311,6 +313,8 @@
   .holcard{border-style:dashed;border-color:var(--off)}
   .holcard .lock-ic{background:var(--off-tint);color:var(--off);border-color:var(--line-2)}
   .holcard .lock-h p{color:var(--ink-3);font-weight:400}
+  .autonote{margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--off-tint);border:1px dashed var(--off);color:var(--ink-2);font-size:13.5px}
+  .autonote b{color:var(--off)}
 
   /* ----- การ์ดชั่ง ----- */
   .ed{padding:16px;scroll-margin-top:80px}
@@ -635,7 +639,7 @@
   .gap-in{position:sticky;left:16px;display:inline-flex;align-items:baseline;gap:8px;font:400 14px var(--f-body);color:var(--ink-3)}
   .gap-in b{font:600 15px var(--f-num);color:var(--ink-2)}
   .r-gap.off .gap-in b,.r-gap.off .gap-in span{color:var(--danger)}
-  .r-gap.hol .gap-in b{color:var(--off)}
+  .r-gap.hol .gap-in b,.r-gap.auto .gap-in b{color:var(--off)}
   .r-empty td{text-align:center;color:var(--ink-3);padding:20px 16px;font-family:var(--f-body)}
 
   .dtable tfoot th,.dtable tfoot td{background:var(--thead);border-bottom:0;border-top:1px solid var(--edge);font:600 15.5px var(--f-num);color:var(--ink)}
@@ -974,10 +978,11 @@
 
     <div class="group">
       <h3>กฎการกรอกข้อมูลตามลำดับวัน</h3>
-      <p class="help">ก่อนบันทึกวันใด ระบบจะตรวจวันก่อนหน้าเสมอ<br>
-        • วันก่อนหน้ายังว่าง → ต้องกรอกวันนั้นก่อน<br>
-        • วันก่อนหน้าเป็น “วันหยุด” → ข้ามไปตรวจวันก่อนหน้าอีกวัน<br>
-        ตั้งวันหยุดได้ที่ปุ่ม “ตั้งเป็นวันหยุด” ในหน้ากรอกรายวัน</p>
+      <p class="help">ก่อนบันทึกวันที่ N ระบบจะตรวจวันที่ N-1 เสมอ<br>
+        • N-1 มีข้อมูล → บันทึกได้<br>
+        • N-1 ว่าง แต่ N-2 และ N-3 มีข้อมูลครบ → N-1 เป็น “วันหยุดอัตโนมัติ” บันทึกได้<br>
+        • N-1 ว่าง และ N-2 หรือ N-3 ขาดข้อมูล → ต้องกรอก N-1 ก่อน<br>
+        • หยุดติดกันหลายวัน ให้กด “ตั้งเป็นวันหยุด” เอง ระบบจะข้ามวันนั้นไปตรวจวันก่อนหน้า</p>
     </div>
 
     <div class="group">
@@ -1115,6 +1120,7 @@ const pad = n => String(n).padStart(2,'0');
 const toKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const fromKey = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y, m-1, d); };
 const addDays = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const shiftKey = (k, n) => toKey(addDays(fromKey(k), n));
 const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
 const yesterday = () => addDays(today(), -1);
 const todayKey = () => toKey(today());
@@ -1446,27 +1452,37 @@ function dayData(key){
 }
 
 /* ================= วันหยุด + กฎการกรอกตามลำดับวัน =================
-   วันที่ N จะบันทึกได้ก็ต่อเมื่อ "วันทำการล่าสุดก่อนหน้า" มีข้อมูลแล้ว
-   - N-1 ว่าง (ไม่ได้ตั้งเป็นวันหยุด)  → ห้ามบันทึก ต้องกรอก N-1 ก่อน
-   - N-1 เป็นวันหยุด                 → ข้ามไปตรวจ N-2 (ข้ามวันหยุดติดกันได้หลายวัน)
+   บันทึกวันที่ N:
+   - N-1 มีข้อมูล                                    → บันทึกได้
+   - N-1 ว่าง แต่ N-2 และ N-3 มีข้อมูลทั้งคู่          → N-1 = วันหยุดอัตโนมัติ → บันทึกได้
+   - N-1 ว่าง และ N-2 หรือ N-3 ไม่มีข้อมูล            → ห้ามบันทึก ต้องกรอก N-1 ก่อน
+   - N-1 ตั้งเป็นวันหยุดเอง                           → ข้ามไปตรวจวันก่อนหน้าด้วยกฎเดียวกัน
    - วันที่มีข้อมูลแล้ว แก้ไขได้ตลอด
-   - ถ้ายังไม่เคยมีข้อมูล/วันหยุดใด ๆ ก่อนหน้าเลย (เริ่มใช้งาน) ไม่บังคับ        */
+   - ยังไม่เคยมีข้อมูลก่อนหน้าเลย (เริ่มใช้งาน) ไม่บังคับ                   */
 const isHoliday = k => { const e = state.entries[k]; return !!(e && e.holiday); };
+const hasData = k => !!dayData(k);
+
+/* วันว่างที่มี 2 วันก่อนหน้ามีข้อมูลครบ = วันหยุดอัตโนมัติ (เฉพาะวันที่ผ่านมาแล้ว) */
+function isAutoHoliday(k){
+  if (hasData(k) || isHoliday(k)) return false;
+  if (k >= todayKey() && !hasData(shiftKey(k, 1))) return false;   // ยังไม่ผ่านวัน และยังไม่ได้บันทึกวันถัดไป
+  return hasData(shiftKey(k, -1)) && hasData(shiftKey(k, -2));
+}
 
 function requiredDayFor(k){
-  if (dayData(k) || isHoliday(k)) return null;
-  const prior = Object.keys(state.entries).filter(x => x < k && (dayData(x) || isHoliday(x))).sort();
+  if (hasData(k) || isHoliday(k)) return null;
+  // เริ่มบังคับกฎเมื่อมีข้อมูลจริงแล้วเท่านั้น (ไม่นับข้อมูลตัวอย่างและวันหยุดที่กดไว้)
+  const prior = Object.keys(state.entries).filter(x => x < k && hasData(x) && state.entries[x].note !== 'ตัวอย่าง').sort();
   if (!prior.length) return null;
   const first = prior[0];
-  let d = addDays(fromKey(k), -1);
-  while (toKey(d) >= first){
-    const pk = toKey(d);
-    if (isHoliday(pk)){ d = addDays(d, -1); continue; }
-    return dayData(pk) ? null : pk;
-  }
-  return null;
+  let dk = shiftKey(k, -1);
+  while (dk >= first && isHoliday(dk)) dk = shiftKey(dk, -1);   // ข้ามวันหยุดที่ตั้งเอง
+  if (dk < first) return null;
+  if (hasData(dk)) return null;                                   // วันก่อนหน้ามีข้อมูล
+  if (hasData(shiftKey(dk, -1)) && hasData(shiftKey(dk, -2))) return null; // วันหยุดอัตโนมัติ
+  return dk;                                                      // ต้องกรอกวันนี้ก่อน
 }
-const lockMsg = need => `กรุณากรอกข้อมูลวันที่ ${thShort(fromKey(need))} ก่อนบันทึกวันนี้`;
+const lockMsg = need => `กรุณากรอกข้อมูลวันที่ ${thShort(fromKey(need))} ก่อน`;
 
 function setHoliday(key, on){
   if (on){
@@ -1484,10 +1500,11 @@ function setHoliday(key, on){
   return true;
 }
 
-/* work = มีข้อมูล · hol = วันหยุดที่ตั้งเอง · off = ผ่านมาแล้วแต่ยังไม่กรอก · future = ยังไม่ถึง */
+/* work = มีข้อมูล · hol = วันหยุดตั้งเอง · auto = วันหยุดอัตโนมัติ · off = ผ่านมาแล้วแต่ยังไม่กรอก · future = ยังไม่ถึง */
 function statusOf(key, dd){
   if (dd) return 'work';
   if (isHoliday(key)) return 'hol';
+  if (isAutoHoliday(key)) return 'auto';
   return key > todayKey() ? 'future' : 'off';
 }
 
@@ -1609,7 +1626,7 @@ function adjHTML(k, e){
 
 /* ----- แถบเลือกวัน -----
    work   = มีข้อมูล (เขียว-ฟ้า + จุดเขียว)
-   hol    = วันหยุดที่ตั้งเอง (เทา กรอบประ)
+   hol    = วันหยุดตั้งเอง (เทา กรอบประ) · hol auto = วันหยุดอัตโนมัติ
    miss   = ไม่ได้กรอก แต่มีวันหลังจากนี้ในงวดกรอกแล้ว (แดงอ่อน)
    idle   = ยังไม่กรอก และไม่มีวันหลังจากนี้ที่กรอก (ดำปกติ ไม่มีกรอบ)
    future = วันข้างหน้า (พื้นโปร่ง ไม่มีกรอบ)
@@ -1622,17 +1639,20 @@ function lastWorkIn(keys){
 function chipState(k, dd, lastWork){
   if (dd) return 'work';
   if (isHoliday(k)) return 'hol';
+  if (isAutoHoliday(k)) return 'auto';
   if (lastWork && k < lastWork) return 'miss';
   return k > todayKey() ? 'future' : 'idle';
 }
 function stripChipHTML(k, lastWork){
   const d = fromKey(k), dd = dayData(k), t = todayKey(), sel = k === selKey();
   const st = chipState(k, dd, lastWork);
-  const cls = ['dchip', st];
+  const cls = ['dchip', st === 'auto' ? 'hol auto' : st];
   if (k === t) cls.push('today');
   if (sel) cls.push('sel');
-  const sub = st === 'work' ? fmt1(dd.rnet) + ' กก.' : (st === 'miss' ? 'ยังไม่กรอก' : (st === 'hol' ? 'หยุด' : '–'));
-  const label = thShort(d, true) + (st === 'work' ? ` ${fmt1(dd.rnet)} กก.` : st === 'miss' ? ' ยังไม่กรอก' : st === 'hol' ? ' วันหยุด' : '');
+  const SUB = { miss:'ยังไม่กรอก', hol:'วันหยุด', auto:'วันหยุด' };
+  const sub = st === 'work' ? fmt1(dd.rnet) + ' กก.' : (SUB[st] || '–');
+  const LBL = { miss:' ยังไม่กรอก', hol:' วันหยุด', auto:' วันหยุดอัตโนมัติ' };
+  const label = thShort(d, true) + (st === 'work' ? ` ${fmt1(dd.rnet)} กก.` : (LBL[st] || ''));
   return `<button type="button" class="${cls.join(' ')}" data-key="${k}" aria-pressed="${sel}" aria-label="${label}">
     <span class="w">${k === t ? 'วันนี้' : TH_D[d.getDay()]}</span><b>${d.getDate()}</b><span class="k">${sub}</span></button>`;
 }
@@ -1647,7 +1667,7 @@ function renderStrip(center = true){
     if (el) strip.scrollLeft = el.offsetLeft - strip.clientWidth / 2 + el.offsetWidth / 2;
   });
 }
-/* วาดแถบใหม่ทั้งแถบ (สถานะ "ยังไม่กรอก" ของวันอื่นเปลี่ยนตามได้) โดยไม่เลื่อนตำแหน่ง */
+/* วาดแถบใหม่ทั้งแถบ (สถานะของวันอื่นเปลี่ยนตามได้) โดยไม่เลื่อนตำแหน่ง */
 function updateStripChip(){ renderStrip(false); }
 
 function updateDailySummary(){
@@ -1669,13 +1689,13 @@ function lockHTML(k, need){
         <p>${lockMsg(need)}</p>
       </div>
     </div>
-    <p class="hint">ระบบตรวจวันก่อนหน้าเสมอ · ถ้าวันก่อนหน้าเป็นวันหยุดจะข้ามไปตรวจวันก่อนหน้าอีกวัน</p>
+    <p class="hint">วันที่ ${nd.getDate()} ${TH_M[nd.getMonth()]} ยังว่าง และ 2 วันก่อนหน้านั้นมีข้อมูลไม่ครบ จึงนับเป็นวันหยุดอัตโนมัติไม่ได้</p>
     <button type="button" class="ledbtn r" data-act="gofill" data-key="${need}"><i class="led" aria-hidden="true"></i><span>ไปกรอกวันที่ ${nd.getDate()} ${TH_M[nd.getMonth()]}</span>${ic('chevR', 18)}</button>
     <button type="button" class="btn line wide" data-act="markhol" data-key="${need}">${ic('pause', 18)}วันที่ ${nd.getDate()} ${TH_M[nd.getMonth()]} เป็นวันหยุด (ไม่ได้กรีด)</button>
     <button type="button" class="lock-alt" data-act="markhol" data-key="${k}">ตั้งวันที่ ${kd.getDate()} ${TH_M[kd.getMonth()]} เป็นวันหยุดแทน</button>
   </article>`;
 }
-/* ----- การ์ดวันหยุด ----- */
+/* ----- การ์ดวันหยุด (ตั้งเอง) ----- */
 function holidayHTML(k){
   const d = fromKey(k);
   return `<article class="holcard" data-key="${k}">
@@ -1707,6 +1727,8 @@ function editorHTML(k){
   const e = state.entries[k] || {}, rows = e.rows || {};
   const tlist = state.tappers.filter(t => t.active || rows[t.id]);
   const multi = tlist.length > 1;
+  const autoNote = isAutoHoliday(k)
+    ? `<div class="autonote"><b>วันหยุดอัตโนมัติ</b> · 2 วันก่อนหน้ามีข้อมูลครบ จึงไม่ต้องกรอกวันนี้ ถ้าวันนี้ได้กรีด กรอกน้ำหนักได้ตามปกติ</div>` : '';
 
   const tHTML = tlist.map(t => {
     const r = rows[t.id] || {};
@@ -1748,6 +1770,7 @@ function editorHTML(k){
       <h2>ชั่งน้ำยาง &amp; ยางแห้ง</h2>
       <p class="s1"></p>
     </header>
+    ${autoNote}
     ${tHTML}
     <div class="ed-sec">
       <div class="lrow"><span class="lt">ทีมงานวันนี้</span><span class="hint">แตะชื่อเพื่อตั้งหยุด</span></div>
@@ -1783,7 +1806,7 @@ function updateEditor(){
   const offs = ((e && e.teamOff) || []).filter(x => roster.includes(x));
   const nWork = roster.length - offs.length;
   ed.querySelector('.s1').textContent =
-    `${dd ? 'แก้ไข' : (k > t ? 'ยังไม่ถึง' : 'บันทึกใหม่')} · ${thShort(fromKey(k), true)} · ทำงาน ${nWork} คน`;
+    `${dd ? 'แก้ไข' : (k > t ? 'ยังไม่ถึง' : (isAutoHoliday(k) ? 'วันหยุดอัตโนมัติ' : 'บันทึกใหม่'))} · ${thShort(fromKey(k), true)} · ทำงาน ${nWork} คน`;
 
   /* น้ำหนักแต่ละคนกรีด */
   ed.querySelectorAll('.in-gross').forEach(gIn => {
@@ -2100,7 +2123,7 @@ function collectPeriod(date = curPeriodDate){
   const teamPer = {};
   state.team.forEach(m => teamPer[m.id] = { days:0, shareDays:0, latex:0, penOut:0, penIn:0, extrasDetail:[], extraTotal:0, money:0 });
 
-  let work=0, off=0, hol=0, fut=0, tGross=0, tBucket=0, tReal=0, tRnet=0, tDry=0,
+  let work=0, off=0, hol=0, autoHol=0, fut=0, tGross=0, tBucket=0, tReal=0, tRnet=0, tDry=0,
       tMoney=0, tDeduct=0, tFixed=0, tLeft=0, tPen=0, pricedR=0, noPrice=0;
   const deductNotes = [], penDays = [];
   days.forEach(x => {
@@ -2123,6 +2146,7 @@ function collectPeriod(date = curPeriodDate){
         dd.sharers.forEach(mid => { if (teamPer[mid]) teamPer[mid].shareDays++; });
       } else noPrice++;
     } else if (x.st === 'hol') hol++;
+    else if (x.st === 'auto'){ hol++; autoHol++; }
     else if (x.st === 'off') off++;
     else fut++;
   });
@@ -2168,7 +2192,7 @@ function collectPeriod(date = curPeriodDate){
 
   const teamList = state.team.filter(m => roster.includes(m.id) || teamPer[m.id].days || teamPer[m.id].extraTotal);
   const tPaid = r2(teamList.reduce((a, m) => a + teamPer[m.id].money, 0));
-  return { p, pKey, roster, days, teamPer, teamList, work, off, hol, fut,
+  return { p, pKey, roster, days, teamPer, teamList, work, off, hol, autoHol, fut,
            tGross:r1(tGross), tBucket:r1(tBucket), tReal:r1(tReal), tRnet, tDry:r1(tDry),
            realPct: tGross ? r1(tReal / tGross * 100) : 0,
            bucketPct: tGross ? r1(tBucket / tGross * 100) : 0,
@@ -2402,7 +2426,7 @@ function renderPeriod(){
       <h3 class="stats-h">วัน <small>ทั้งงวด ${days.length} วัน</small></h3>
       <dl>
         <div><dt>วันทำงาน</dt><dd>${P.work}<small>วัน</small></dd></div>
-        <div><dt>วันหยุด</dt><dd>${P.hol}<small>วัน</small></dd></div>
+        <div><dt>วันหยุด${P.autoHol ? `<small>อัตโนมัติ ${P.autoHol} วัน · ตั้งเอง ${P.hol - P.autoHol} วัน</small>` : ''}</dt><dd>${P.hol}<small>วัน</small></dd></div>
         ${P.off ? `<div class="minus"><dt>ยังไม่กรอก<small>ยังไม่ได้กรอกข้อมูลหรือตั้งเป็นวันหยุด</small></dt><dd>${P.off}<small>วัน</small></dd></div>` : ''}
         ${P.fut ? `<div><dt>ยังไม่ถึง</dt><dd>${P.fut}<small>วัน</small></dd></div>` : ''}
       </dl>
@@ -2424,7 +2448,7 @@ function renderDayTable(P){
   const { days, teamList, teamPer } = P;
   const cols = 8 + teamList.length;
   const show = st => dayFilter === 'all' || (dayFilter === 'work' ? st === 'work' : st !== 'work');
-  const GAP_LABEL = { off:'ยังไม่กรอก', hol:'วันหยุด', future:'รอเพิ่มข้อมูล' };
+  const GAP_LABEL = { off:'ยังไม่กรอก', hol:'วันหยุด', auto:'วันหยุดอัตโนมัติ', future:'รอเพิ่มข้อมูล' };
 
   const groups = [];
   days.forEach((x, i) => {
@@ -2599,7 +2623,7 @@ $('#csvBtn').onclick = () => {
   rows.push(['ชื่อ', ...dayCols, 'วันที่ทำ', 'ค่ายาง(ก่อนหัก)', 'ถูกหัก', 'ได้จากที่หัก', 'ค่ายางสุทธิ', 'รายได้เพิ่ม', 'รวม(บาท)']);
   teamList.forEach(m => {
     const s = teamPer[m.id];
-    rows.push([m.name, ...days.map(x => work(x) ? (x.dd.teamOff.includes(m.id) ? 'หยุด' : (x.dd.teamPer[m.id] || 0)) : (x.st === 'hol' ? 'วันหยุด' : '')),
+    rows.push([m.name, ...days.map(x => work(x) ? (x.dd.teamOff.includes(m.id) ? 'หยุด' : (x.dd.teamPer[m.id] || 0)) : (x.st === 'hol' || x.st === 'auto' ? 'วันหยุด' : '')),
       s.days, r2(s.latex + s.penOut - s.penIn), s.penOut || '', s.penIn || '', s.latex, s.extraTotal, s.money]);
   });
 
