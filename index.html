@@ -223,7 +223,7 @@
   .radd .inp{flex:1;height:44px;font-size:15px}
   .radd .btn{min-height:44px;padding:0 14px}
   /* ================= หน้ากรอกรายวัน ================= */
-  .dnav{position:sticky;top:74px;z-index:20;width:100%;box-sizing:border-box;overflow:hidden;padding:12px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-card);
+  .dnav{position:sticky;top:74px;z-index:20;width:100%;box-sizing:border-box;padding:12px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-card);
         -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
         box-shadow:inset 0 1px 0 rgba(255,255,255,.04),var(--shadow);margin-bottom:16px}
   .dnav-top{display:flex;align-items:center;gap:8px}
@@ -236,6 +236,11 @@
   .todaybtn{flex:none;height:46px;padding:0 14px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line-2);font-weight:500;font-size:15px;color:var(--ink-2)}
   .todaybtn.on{background:var(--cyan-tint);color:var(--cyan);border-color:var(--cyan);box-shadow:0 0 14px -2px var(--glow-c)}
   .todaybtn:active{transform:scale(.97)}
+
+  .dstrip{position:relative;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px 0 0;padding:4px 0 6px;
+          touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .dstrip::-webkit-scrollbar{display:none}
+  .dstrip *{touch-action:pan-x pan-y}
 
   .dstrip{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px -12px 0;padding:8px 12px 10px;
           touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
