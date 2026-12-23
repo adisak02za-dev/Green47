@@ -113,7 +113,7 @@
   .blink{animation:blink 1.8s ease-in-out infinite}
 
   /* glass card base */
-  .dnav,.ed,.ed-more,.roster,.stats,.extra-box,.tcard,.group,.slip,.login-card,.cmpcard,.cmpbox{
+  .dnav,.ed,.ed-more,.roster,.stats,.extra-box,.tcard,.group,.slip,.login-card,.cmpcard,.cmpbox,.lockcard,.holcard{
     position:relative;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-card);
     -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.04),var(--shadow)}
@@ -136,6 +136,7 @@
     border-radius:999px;background:var(--lt);color:var(--lc);border:1px solid var(--lc);font:600 16px/1.2 var(--f-disp);
     animation:ledGlow 1.4s ease-in-out infinite}
   .ledbtn.g{--lc:var(--green);--lg:var(--glow-g);--lt:var(--green-tint)}
+  .ledbtn.r{--lc:var(--danger);--lg:var(--glow-r);--lt:var(--danger-tint)}
   .ledbtn .led{flex:none;width:11px;height:11px;border-radius:50%;background:var(--lc);animation:ledBlink 1.1s steps(1,end) infinite}
   .ledbtn svg{flex:none}
   .ledbtn:active{transform:scale(.98)}
@@ -266,16 +267,22 @@
   /* 3) ยังไม่กรอก (หลังวันล่าสุดที่มีข้อมูล): ดำปกติ ไม่มีกรอบ */
   .dchip.idle{background:var(--day-idle-bg);border-color:transparent}
 
+  /* 4) วันหยุดที่ตั้งเอง: เทา กรอบประ */
+  .dchip.hol{background:var(--off-tint);border:1px dashed var(--off)}
+  .dchip.hol b{color:var(--off)}
+  .dchip.hol .k{color:var(--off);font:500 11px/1.4 var(--f-body)}
+
   /* 5) วันข้างหน้า / ว่าง: พื้นโปร่ง ไม่มีกรอบ */
   .dchip.future{background:transparent;border-color:transparent;box-shadow:none;opacity:.55}
 
   .dchip.today .w{color:var(--money);font-weight:600}
 
-  /* 4) วันที่เลือก: กรอบสว่างขึ้น + แสงเรืองรอบนอก */
-  .dchip.sel{--ring:var(--cyan);--rg:var(--glow-c);opacity:1;border-color:var(--ring);
+  /* วันที่เลือก: กรอบสว่างขึ้น + แสงเรืองรอบนอก */
+  .dchip.sel{--ring:var(--cyan);--rg:var(--glow-c);opacity:1;border-color:var(--ring);border-style:solid;
              box-shadow:0 0 0 1px var(--ring),0 0 18px -2px var(--rg),inset 0 0 14px rgba(255,255,255,.05)}
   .dchip.work.sel{--ring:var(--green-deep);--rg:var(--glow-g);filter:brightness(1.15)}
   .dchip.miss.sel{--ring:var(--day-miss-ink);--rg:var(--glow-r);filter:brightness(1.1)}
+  .dchip.hol.sel{--ring:var(--off);--rg:transparent}
   .dchip.sel b{text-shadow:0 0 10px var(--rg)}
   .dchip.idle.sel b,.dchip.future.sel b{color:var(--cyan)}
   .dchip.idle.sel .w,.dchip.future.sel .w,.dchip.idle.sel .k,.dchip.future.sel .k{color:var(--cyan)}
@@ -290,6 +297,20 @@
   .dsumbar span{display:block;font-size:13.5px;color:var(--ink-2)}
   .dsumbar b{display:block;font:600 20px/1.35 var(--f-num);color:var(--k);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
   .dsumbar b small{font:400 12px var(--f-body);color:var(--ink-3);margin-left:3px}
+
+  /* ----- การ์ดล็อก (ต้องกรอกวันก่อนหน้าก่อน) / การ์ดวันหยุด ----- */
+  .lockcard,.holcard{padding:18px 16px}
+  .lockcard{border-color:var(--warn-line);box-shadow:0 0 26px -8px var(--glow-r),var(--shadow)}
+  .lock-h{display:flex;gap:12px;align-items:flex-start}
+  .lock-ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--danger-tint);color:var(--danger);border:1px solid var(--warn-line)}
+  .lock-h h2{font:600 18px/1.35 var(--f-disp)}
+  .lock-h p{margin-top:4px;color:var(--danger);font-weight:500;font-size:15px;line-height:1.5}
+  .lockcard .hint,.holcard .hint{margin-top:12px}
+  .lockcard .btn,.holcard .btn{margin-top:10px}
+  .lock-alt{display:block;margin:14px auto 0;font-size:14px;color:var(--ink-3);text-decoration:underline}
+  .holcard{border-style:dashed;border-color:var(--off)}
+  .holcard .lock-ic{background:var(--off-tint);color:var(--off);border-color:var(--line-2)}
+  .holcard .lock-h p{color:var(--ink-3);font-weight:400}
 
   /* ----- การ์ดชั่ง ----- */
   .ed{padding:16px;scroll-margin-top:80px}
@@ -390,6 +411,8 @@
   .ed-more .adj{margin-top:16px}
   .fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
   .dfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .holbtn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:999px;background:var(--off-tint);color:var(--off);border:1px dashed var(--off);font-weight:500;font-size:14px}
+  .holbtn:active{transform:scale(.97)}
   .linkdel{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:999px;background:var(--danger-tint);color:var(--danger);border:1px solid var(--warn-line);font-weight:500;font-size:14px}
 
   .adj{border-top:1px dashed var(--line-2);padding-top:6px}
@@ -611,7 +634,8 @@
   .r-gap td{padding:10px 16px;background:var(--panel-2);border-bottom:1px dashed var(--line-2)}
   .gap-in{position:sticky;left:16px;display:inline-flex;align-items:baseline;gap:8px;font:400 14px var(--f-body);color:var(--ink-3)}
   .gap-in b{font:600 15px var(--f-num);color:var(--ink-2)}
-  .r-gap.off .gap-in b{color:var(--money)}
+  .r-gap.off .gap-in b,.r-gap.off .gap-in span{color:var(--danger)}
+  .r-gap.hol .gap-in b{color:var(--off)}
   .r-empty td{text-align:center;color:var(--ink-3);padding:20px 16px;font-family:var(--f-body)}
 
   .dtable tfoot th,.dtable tfoot td{background:var(--thead);border-bottom:0;border-top:1px solid var(--edge);font:600 15.5px var(--f-num);color:var(--ink)}
@@ -892,7 +916,7 @@
     <div class="dfilter no-print" id="dayFilter" role="group" aria-label="กรองรายการ">
       <button type="button" data-filter="all" class="active" aria-pressed="true">ทั้งหมด</button>
       <button type="button" data-filter="work" aria-pressed="false">วันทำงาน</button>
-      <button type="button" data-filter="rest" aria-pressed="false">วันหยุด / รอข้อมูล</button>
+      <button type="button" data-filter="rest" aria-pressed="false">วันหยุด / ยังไม่กรอก</button>
     </div>
     <div class="tcard" id="dayTableCard">
       <div class="tcard-h">
@@ -946,6 +970,14 @@
       <p class="help">เชื่อมต่ออยู่กับรหัส: <b id="syncKeyShow">–</b></p>
       <p id="syncStatusSettings" class="sync-status" style="margin:0 0 12px"></p>
       <button type="button" class="btn line wide" id="logoutBtn">เปลี่ยนรหัส / ออกจากระบบซิงค์</button>
+    </div>
+
+    <div class="group">
+      <h3>กฎการกรอกข้อมูลตามลำดับวัน</h3>
+      <p class="help">ก่อนบันทึกวันใด ระบบจะตรวจวันก่อนหน้าเสมอ<br>
+        • วันก่อนหน้ายังว่าง → ต้องกรอกวันนั้นก่อน<br>
+        • วันก่อนหน้าเป็น “วันหยุด” → ข้ามไปตรวจวันก่อนหน้าอีกวัน<br>
+        ตั้งวันหยุดได้ที่ปุ่ม “ตั้งเป็นวันหยุด” ในหน้ากรอกรายวัน</p>
     </div>
 
     <div class="group">
@@ -1050,7 +1082,9 @@ const PATHS = {
   calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   mist:'<path d="M7 14a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 8 3.5 3.5 0 0 1 18 15"/><path d="M5 18h10M8 21h10"/>',
   rain:'<path d="M7 14a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 8 3.5 3.5 0 0 1 18 15H7"/><path d="M9 18l-1 3M13 18l-1 3M17 18l-1 3"/>',
-  undo:'<path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5"/><path d="M4 4v4.5h4.5"/>'
+  undo:'<path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5"/><path d="M4 4v4.5h4.5"/>',
+  lock:'<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/>',
+  pause:'<circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/>'
 };
 const ic = (name, size = 22) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[name]}</svg>`;
 document.querySelectorAll('[data-icon]').forEach(el => { el.insertAdjacentHTML('afterbegin', ic(el.dataset.icon, el.classList.contains('mark') ? 24 : (el.classList.contains('login-logo') ? 30 : 22))); });
@@ -1247,6 +1281,7 @@ function cleanupEntry(key){
   const e = state.entries[key];
   if (!e) return;
   const empty = !Object.keys(e.rows || {}).length && !e.note && !e.price && !e.pct && !e.deduct && !e.deductNote && !e.wx
+    && !e.holiday
     && !(e.teamOff && e.teamOff.length)
     && !(e.fixed && Object.keys(e.fixed).length)
     && !(e.penalty && Object.keys(e.penalty).length);
@@ -1409,7 +1444,52 @@ function dayData(key){
   return { gross, bucket, net, rnet, real:net, count, per,
            pct, pctAuto, pctManual:!!pctManual, dry, price, priced, money, ...splitMoney(money, e, key) };
 }
-function statusOf(key, dd){ return dd ? 'work' : (key > todayKey() ? 'future' : 'off'); }
+
+/* ================= วันหยุด + กฎการกรอกตามลำดับวัน =================
+   วันที่ N จะบันทึกได้ก็ต่อเมื่อ "วันทำการล่าสุดก่อนหน้า" มีข้อมูลแล้ว
+   - N-1 ว่าง (ไม่ได้ตั้งเป็นวันหยุด)  → ห้ามบันทึก ต้องกรอก N-1 ก่อน
+   - N-1 เป็นวันหยุด                 → ข้ามไปตรวจ N-2 (ข้ามวันหยุดติดกันได้หลายวัน)
+   - วันที่มีข้อมูลแล้ว แก้ไขได้ตลอด
+   - ถ้ายังไม่เคยมีข้อมูล/วันหยุดใด ๆ ก่อนหน้าเลย (เริ่มใช้งาน) ไม่บังคับ        */
+const isHoliday = k => { const e = state.entries[k]; return !!(e && e.holiday); };
+
+function requiredDayFor(k){
+  if (dayData(k) || isHoliday(k)) return null;
+  const prior = Object.keys(state.entries).filter(x => x < k && (dayData(x) || isHoliday(x))).sort();
+  if (!prior.length) return null;
+  const first = prior[0];
+  let d = addDays(fromKey(k), -1);
+  while (toKey(d) >= first){
+    const pk = toKey(d);
+    if (isHoliday(pk)){ d = addDays(d, -1); continue; }
+    return dayData(pk) ? null : pk;
+  }
+  return null;
+}
+const lockMsg = need => `กรุณากรอกข้อมูลวันที่ ${thShort(fromKey(need))} ก่อนบันทึกวันนี้`;
+
+function setHoliday(key, on){
+  if (on){
+    if (dayData(key)){ toast('วันนี้มีข้อมูลน้ำยางแล้ว ต้องลบข้อมูลก่อนจึงจะตั้งเป็นวันหยุดได้'); return false; }
+    const e = getEntry(key);
+    e.holiday = true;
+    delete e.teamOff; delete e.fixed; delete e.penalty; delete e.deduct; delete e.deductNote; delete e.pct;
+    saveState();
+    toast(`ตั้ง ${thShort(fromKey(key), true)} เป็นวันหยุดแล้ว`);
+  } else {
+    const e = state.entries[key]; if (!e) return false;
+    delete e.holiday; cleanupEntry(key); saveState();
+    toast(`ยกเลิกวันหยุด ${thShort(fromKey(key), true)} แล้ว`);
+  }
+  return true;
+}
+
+/* work = มีข้อมูล · hol = วันหยุดที่ตั้งเอง · off = ผ่านมาแล้วแต่ยังไม่กรอก · future = ยังไม่ถึง */
+function statusOf(key, dd){
+  if (dd) return 'work';
+  if (isHoliday(key)) return 'hol';
+  return key > todayKey() ? 'future' : 'off';
+}
 
 /* ================= ตั้ง/ยกเลิกวันหยุดรายคน ================= */
 function toggleTeamOff(key, id){
@@ -1495,6 +1575,7 @@ function onRosterKey(ev){
 let state = loadState();
 let dPeriodDate = firstRun ? fromKey(SAMPLE_DATE) : yesterday();
 let curPeriodDate = dPeriodDate;
+let lastLockToast = '';
 const selKey = () => toKey(dPeriodDate);
 
 function adjHTML(k, e){
@@ -1528,6 +1609,7 @@ function adjHTML(k, e){
 
 /* ----- แถบเลือกวัน -----
    work   = มีข้อมูล (เขียว-ฟ้า + จุดเขียว)
+   hol    = วันหยุดที่ตั้งเอง (เทา กรอบประ)
    miss   = ไม่ได้กรอก แต่มีวันหลังจากนี้ในงวดกรอกแล้ว (แดงอ่อน)
    idle   = ยังไม่กรอก และไม่มีวันหลังจากนี้ที่กรอก (ดำปกติ ไม่มีกรอบ)
    future = วันข้างหน้า (พื้นโปร่ง ไม่มีกรอบ)
@@ -1539,6 +1621,7 @@ function lastWorkIn(keys){
 }
 function chipState(k, dd, lastWork){
   if (dd) return 'work';
+  if (isHoliday(k)) return 'hol';
   if (lastWork && k < lastWork) return 'miss';
   return k > todayKey() ? 'future' : 'idle';
 }
@@ -1548,8 +1631,8 @@ function stripChipHTML(k, lastWork){
   const cls = ['dchip', st];
   if (k === t) cls.push('today');
   if (sel) cls.push('sel');
-  const sub = st === 'work' ? fmt1(dd.rnet) + ' กก.' : (st === 'miss' ? 'วันหยุด' : '–');
-  const label = thShort(d, true) + (st === 'work' ? ` ${fmt1(dd.rnet)} กก.` : st === 'miss' ? ' วันหยุด•' : '');
+  const sub = st === 'work' ? fmt1(dd.rnet) + ' กก.' : (st === 'miss' ? 'ยังไม่กรอก' : (st === 'hol' ? 'หยุด' : '–'));
+  const label = thShort(d, true) + (st === 'work' ? ` ${fmt1(dd.rnet)} กก.` : st === 'miss' ? ' ยังไม่กรอก' : st === 'hol' ? ' วันหยุด' : '');
   return `<button type="button" class="${cls.join(' ')}" data-key="${k}" aria-pressed="${sel}" aria-label="${label}">
     <span class="w">${k === t ? 'วันนี้' : TH_D[d.getDay()]}</span><b>${d.getDate()}</b><span class="k">${sub}</span></button>`;
 }
@@ -1575,6 +1658,38 @@ function updateDailySummary(){
     <div><span>เงินรวม</span><b class="money">${fmt2(P.tMoney)}<small>บาท</small></b></div>`;
 }
 
+/* ----- การ์ดล็อก: ต้องกรอกวันก่อนหน้าก่อน ----- */
+function lockHTML(k, need){
+  const nd = fromKey(need), kd = fromKey(k);
+  return `<article class="lockcard" data-key="${k}">
+    <div class="lock-h">
+      <span class="lock-ic">${ic('lock', 26)}</span>
+      <div>
+        <h2>ยังบันทึก ${thShort(kd, true)} ไม่ได้</h2>
+        <p>${lockMsg(need)}</p>
+      </div>
+    </div>
+    <p class="hint">ระบบตรวจวันก่อนหน้าเสมอ · ถ้าวันก่อนหน้าเป็นวันหยุดจะข้ามไปตรวจวันก่อนหน้าอีกวัน</p>
+    <button type="button" class="ledbtn r" data-act="gofill" data-key="${need}"><i class="led" aria-hidden="true"></i><span>ไปกรอกวันที่ ${nd.getDate()} ${TH_M[nd.getMonth()]}</span>${ic('chevR', 18)}</button>
+    <button type="button" class="btn line wide" data-act="markhol" data-key="${need}">${ic('pause', 18)}วันที่ ${nd.getDate()} ${TH_M[nd.getMonth()]} เป็นวันหยุด (ไม่ได้กรีด)</button>
+    <button type="button" class="lock-alt" data-act="markhol" data-key="${k}">ตั้งวันที่ ${kd.getDate()} ${TH_M[kd.getMonth()]} เป็นวันหยุดแทน</button>
+  </article>`;
+}
+/* ----- การ์ดวันหยุด ----- */
+function holidayHTML(k){
+  const d = fromKey(k);
+  return `<article class="holcard" data-key="${k}">
+    <div class="lock-h">
+      <span class="lock-ic">${ic('pause', 26)}</span>
+      <div>
+        <h2>วันหยุด · ${thShort(d, true)}</h2>
+        <p>ไม่ได้กรีดยางวันนี้ ระบบจะข้ามวันนี้เมื่อตรวจวันก่อนหน้า</p>
+      </div>
+    </div>
+    <button type="button" class="btn soft wide" data-act="unhol" data-key="${k}">${ic('undo', 18)}ยกเลิกวันหยุด (กลับไปกรอกข้อมูล)</button>
+  </article>`;
+}
+
 /* ----- การ์ดชั่ง (จอเดียว) + การ์ดรายละเอียดเพิ่มเติม ----- */
 function bucketCellHTML(t, r){
   const bid = esc(`b-${t.id}`), tid = esc(t.id);
@@ -1585,6 +1700,10 @@ function bucketCellHTML(t, r){
 }
 
 function editorHTML(k){
+  if (isHoliday(k)) return holidayHTML(k);
+  const need = requiredDayFor(k);
+  if (need) return lockHTML(k, need);
+
   const e = state.entries[k] || {}, rows = e.rows || {};
   const tlist = state.tappers.filter(t => t.active || rows[t.id]);
   const multi = tlist.length > 1;
@@ -1648,6 +1767,7 @@ function editorHTML(k){
     </div>
     ${adjHTML(k, e)}
     <div class="dfoot">
+      <button type="button" class="holbtn" data-act="markhol" data-key="${k}">${ic('pause', 18)}ตั้งเป็นวันหยุด</button>
       <button type="button" class="linkdel" data-act="clear">${ic('trash', 18)}ลบข้อมูลวันนี้</button>
     </div>
   </article>`;
@@ -1758,7 +1878,7 @@ function updateEditor(){
     return `<button type="button" class="pchip${isOff ? ' off' : ''}${isFx ? ' fx' : ''}" data-act="off" data-mid="${m.id}" aria-pressed="${isOff}" title="${isOff ? 'แตะเพื่อยกเลิกวันหยุด' : 'แตะเพื่อตั้งเป็นวันหยุด'}"><span class="pn">${esc(m.name)}${tagTxt}</span><span class="pv">${isOff ? 'หยุด' : (val ? fmt2(val) : '–')}</span></button>`;
   }).join('') || '<p class="hint">ยังไม่มีทีมงานในงวดนี้</p>';
 
-  /* สภาพอากาศ + ปุ่มลบ */
+  /* สภาพอากาศ + ปุ่มลบ + ปุ่มวันหยุด */
   if (more){
     const wx = e && e.wx;
     more.querySelectorAll('#edWx [data-wx]').forEach(b => {
@@ -1766,6 +1886,8 @@ function updateEditor(){
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
     });
     more.querySelector('[data-act="clear"]').hidden = !e;
+    const hb = more.querySelector('.holbtn');
+    if (hb) hb.hidden = !!dd;
   }
 }
 
@@ -1780,6 +1902,12 @@ function renderDaily(){
   $('#dEditor').innerHTML = editorHTML(k);
   updateEditor();
   $('#dRoster').innerHTML = rosterHTML(d);
+
+  /* แจ้งเตือนเมื่อวันที่เลือกถูกล็อก (ครั้งเดียวต่อวัน) */
+  const need = isHoliday(k) ? null : requiredDayFor(k);
+  const tag = need ? k + '>' + need : '';
+  if (need && tag !== lastLockToast) toast(lockMsg(need));
+  lastLockToast = tag;
 }
 function afterDayChange(k){
   updateEditor(); updateStripChip(k); updateDailySummary();
@@ -1831,6 +1959,16 @@ const bucketOf = tid => edRoot().querySelector(`.in-bucket[data-tid="${cssq(tid)
 $('#dEditor').addEventListener('input', ev => {
   const inp = ev.target, f = inp.dataset.f; if (!f) return;
   const k = selKey();
+
+  /* กันบันทึก: ต้องกรอกวันก่อนหน้าก่อน / วันหยุด */
+  const need = requiredDayFor(k);
+  if (need || isHoliday(k)){
+    inp.value = '';
+    toast(need ? lockMsg(need) : 'วันนี้ตั้งเป็นวันหยุดอยู่ ยกเลิกวันหยุดก่อนจึงจะกรอกได้');
+    renderDaily();
+    return;
+  }
+
   const e = getEntry(k);
   const v = inp.value.trim();
   if (f === 'gross' || f === 'bucket'){
@@ -1878,6 +2016,23 @@ $('#dEditor').addEventListener('change', ev => {
 
 $('#dEditor').addEventListener('click', ev => {
   const k = selKey();
+
+  /* ปุ่มของการ์ดล็อก / วันหยุด */
+  const lb = ev.target.closest('[data-act="gofill"],[data-act="markhol"],[data-act="unhol"]');
+  if (lb){
+    const key = lb.dataset.key, act = lb.dataset.act;
+    if (act === 'gofill'){ goDay(fromKey(key)); window.scrollTo(0, 0); return; }
+    if (act === 'markhol'){
+      if (state.entries[key] && Object.keys(state.entries[key].rows || {}).length && !dayData(key)){
+        if (!confirm('มีข้อมูลบางส่วนในวันนี้ ตั้งเป็นวันหยุดจะลบข้อมูลนั้น ยืนยัน?')) return;
+        state.entries[key].rows = {};
+      }
+      if (setHoliday(key, true)) renderDaily();
+      return;
+    }
+    if (act === 'unhol'){ if (setHoliday(key, false)) renderDaily(); return; }
+  }
+
   const wxBtn = ev.target.closest('[data-wx]');
   if (wxBtn){
     const e = getEntry(k), v = wxBtn.dataset.wx;
@@ -1915,7 +2070,7 @@ $('#dEditor').addEventListener('click', ev => {
     if (!state.entries[k]) return;
     if (!confirm(`ลบข้อมูลของ ${thShort(fromKey(k), true)} ทั้งหมด?`)) return;
     delete state.entries[k]; saveState(); renderDaily();
-    toast('ลบแล้ว วันนั้นเป็นวันหยุด');
+    toast('ลบข้อมูลแล้ว (ถ้าวันนี้ไม่ได้กรีด ให้กด “ตั้งเป็นวันหยุด”)');
   }
 });
 
@@ -1945,7 +2100,7 @@ function collectPeriod(date = curPeriodDate){
   const teamPer = {};
   state.team.forEach(m => teamPer[m.id] = { days:0, shareDays:0, latex:0, penOut:0, penIn:0, extrasDetail:[], extraTotal:0, money:0 });
 
-  let work=0, off=0, fut=0, tGross=0, tBucket=0, tReal=0, tRnet=0, tDry=0,
+  let work=0, off=0, hol=0, fut=0, tGross=0, tBucket=0, tReal=0, tRnet=0, tDry=0,
       tMoney=0, tDeduct=0, tFixed=0, tLeft=0, tPen=0, pricedR=0, noPrice=0;
   const deductNotes = [], penDays = [];
   days.forEach(x => {
@@ -1967,7 +2122,9 @@ function collectPeriod(date = curPeriodDate){
         }
         dd.sharers.forEach(mid => { if (teamPer[mid]) teamPer[mid].shareDays++; });
       } else noPrice++;
-    } else if (x.st === 'off') off++; else fut++;
+    } else if (x.st === 'hol') hol++;
+    else if (x.st === 'off') off++;
+    else fut++;
   });
 
   const extras = (state.extraIncomes && state.extraIncomes[pKey]) || [];
@@ -2011,7 +2168,7 @@ function collectPeriod(date = curPeriodDate){
 
   const teamList = state.team.filter(m => roster.includes(m.id) || teamPer[m.id].days || teamPer[m.id].extraTotal);
   const tPaid = r2(teamList.reduce((a, m) => a + teamPer[m.id].money, 0));
-  return { p, pKey, roster, days, teamPer, teamList, work, off, fut,
+  return { p, pKey, roster, days, teamPer, teamList, work, off, hol, fut,
            tGross:r1(tGross), tBucket:r1(tBucket), tReal:r1(tReal), tRnet, tDry:r1(tDry),
            realPct: tGross ? r1(tReal / tGross * 100) : 0,
            bucketPct: tGross ? r1(tBucket / tGross * 100) : 0,
@@ -2245,7 +2402,8 @@ function renderPeriod(){
       <h3 class="stats-h">วัน <small>ทั้งงวด ${days.length} วัน</small></h3>
       <dl>
         <div><dt>วันทำงาน</dt><dd>${P.work}<small>วัน</small></dd></div>
-        <div><dt>วันหยุด</dt><dd>${P.off}<small>วัน</small></dd></div>
+        <div><dt>วันหยุด</dt><dd>${P.hol}<small>วัน</small></dd></div>
+        ${P.off ? `<div class="minus"><dt>ยังไม่กรอก<small>ยังไม่ได้กรอกข้อมูลหรือตั้งเป็นวันหยุด</small></dt><dd>${P.off}<small>วัน</small></dd></div>` : ''}
         ${P.fut ? `<div><dt>ยังไม่ถึง</dt><dd>${P.fut}<small>วัน</small></dd></div>` : ''}
       </dl>
     </section>`;
@@ -2266,6 +2424,7 @@ function renderDayTable(P){
   const { days, teamList, teamPer } = P;
   const cols = 8 + teamList.length;
   const show = st => dayFilter === 'all' || (dayFilter === 'work' ? st === 'work' : st !== 'work');
+  const GAP_LABEL = { off:'ยังไม่กรอก', hol:'วันหยุด', future:'รอเพิ่มข้อมูล' };
 
   const groups = [];
   days.forEach((x, i) => {
@@ -2291,7 +2450,7 @@ function renderDayTable(P){
   const body = groups.map(g => {
     if (g.st !== 'work'){
       const a = g.items[0], b = g.items[g.items.length - 1];
-      const label = g.st === 'off' ? 'วันหยุด' : 'รอเพิ่มข้อมูล';
+      const label = GAP_LABEL[g.st] || '';
       return `<tr class="r-gap ${g.st}" data-key="${a.k}" title="แตะเพื่อกรอกข้อมูล">
         <td colspan="${cols}"><span class="gap-in"><b>${rangeLabel(a.d, b.d)}</b><span>· ${label}</span></span></td>
       </tr>`;
@@ -2440,7 +2599,7 @@ $('#csvBtn').onclick = () => {
   rows.push(['ชื่อ', ...dayCols, 'วันที่ทำ', 'ค่ายาง(ก่อนหัก)', 'ถูกหัก', 'ได้จากที่หัก', 'ค่ายางสุทธิ', 'รายได้เพิ่ม', 'รวม(บาท)']);
   teamList.forEach(m => {
     const s = teamPer[m.id];
-    rows.push([m.name, ...days.map(x => work(x) ? (x.dd.teamOff.includes(m.id) ? 'หยุด' : (x.dd.teamPer[m.id] || 0)) : ''),
+    rows.push([m.name, ...days.map(x => work(x) ? (x.dd.teamOff.includes(m.id) ? 'หยุด' : (x.dd.teamPer[m.id] || 0)) : (x.st === 'hol' ? 'วันหยุด' : '')),
       s.days, r2(s.latex + s.penOut - s.penIn), s.penOut || '', s.penIn || '', s.latex, s.extraTotal, s.money]);
   });
 
@@ -2537,7 +2696,7 @@ function cmpCardHTML(P, tag, cls, ids, isWin){
       <p class="cmpsub">ข้อมูลงวด</p>
       <div class="cmpmini">
         <div class="g"><span>ทำงาน</span><b>${P.work}<small>วัน</small></b></div>
-        <div class="r"><span>หยุด</span><b>${P.off}<small>วัน</small></b></div>
+        <div class="r"><span>หยุด</span><b>${P.hol}<small>วัน</small></b></div>
         <div class="c"><span>น้ำยางได้จริง</span><b>${fmt1(P.tReal)}<small>กก.</small></b></div>
         <div class="g"><span>ยางแห้ง</span><b>${fmt1(P.tDry)}<small>กก.</small></b></div>
         <div class="m"><span>เงินจากยาง</span><b>${fmt2(P.tMoney)}<small>บาท</small></b></div>
@@ -2723,7 +2882,7 @@ function renderCompare(){
         ${memRows ? `<tr class="sec"><td colspan="4">เงินแบ่งรายคน (บาท)</td></tr>${memRows}` : ''}
         <tr class="sec"><td colspan="4">วัน</td></tr>
         ${cmpRow('วันทำงาน', A.work, B.work, fmt2)}
-        ${cmpRow('วันหยุด', A.off, B.off, fmt2, '', false)}
+        ${cmpRow('วันหยุด', A.hol, B.hol, fmt2, '', false)}
         <tr class="sec"><td colspan="4">น้ำยาง (กก.)</td></tr>
         ${cmpRow('น้ำยางได้จริง', A.tReal, B.tReal, fmt1)}
         ${cmpRow('ยางแห้ง', A.tDry, B.tDry, fmt1)}
