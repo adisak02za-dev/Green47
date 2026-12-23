@@ -1843,9 +1843,11 @@ function updateEditor(){
     const tid = gIn.dataset.tid;
     const bIn = ed.querySelector(`.in-bucket[data-tid="${cssq(tid)}"]`);
     const c = calcRow({ gross:gIn.value, bucket:bIn ? bIn.value : '' });
-    const gs = ed.querySelector(`.gsum[data-tid="${cssq(tid)}"]`);
-    if (gs) gs.textContent = c
-      ? `ได้จริง ${fmt1(c.net)} กก.${c.multi ? ` (ชั่งหลายครั้ง รวม ${fmt1(c.gross)})` : ''}` : '';
+    const gs = ed.querySelector(`.gsum[data-tid="{cssq(tid)}"]`);
+    if (gs) {
+      const compHtml = c ? getComparisonHTML(k, tid, c.net) : '';
+      gs.innerHTML = c ? `ได้จริง {fmt1(c.net)} กก.{c.multi ? ` (ชั่งหลายครั้ง รวม {fmt1(c.gross)})` : ''} ${compHtml}` : '';
+    }
     const db = ed.querySelector(`[data-act="defbucket"][data-tid="${cssq(tid)}"]`);
     if (db){
       const lb = lastBucket(k, tid);
