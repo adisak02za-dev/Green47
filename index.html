@@ -736,12 +736,6 @@
   .cmpt tr:last-child td{border-bottom:0}
   .cmpt .up{color:var(--green)} .cmpt .dn{color:var(--danger)} .cmpt .eq{color:var(--ink-3)}
   .cmpt td small{display:block;font:400 10.5px/1.15 var(--f-num);opacity:.8}
-  .comp-diff{display:inline-block;margin-left:6px;font-size:12.5px;font-weight:500;font-family:var(--f-num)}
-  .comp-diff.up{color:var(--green)}       /* สีเขียว: มากกว่าเมื่อวาน */
-  .comp-diff.dn{color:var(--danger)}     /* สีแดง/ส้ม: น้อยกว่าเมื่อวาน */
-  .comp-diff.neutral{color:var(--ink-3)} /* สีเทา: ต่างกันไม่ถึง 2 กก. */
-
-
 
   /* —— กราฟเงินรวมทุกงวด —— */
   .cmpchart{padding:14px 12px 12px}
@@ -1396,29 +1390,6 @@ function calcRow(r){
   const net = gross - bucket; // ค่าจริงตามจริง ไม่ปัด
   return { gross, bucket, net, rnet: net, multi: vals.length > 1 };
 }
-  function getComparisonHTML(k, tid, currentNet){
-  const yKey = shiftKey(k, -1); // หาวันที่ของเมื่อวาน
-  const yE = state.entries[yKey];
-  if (!yE || !yE.rows || !yE.rows[tid]) return ''; // ถ้าไม่มีข้อมูลเมื่อวาน ไม่แสดงอะไร
-  
-  const yC = calcRow(yE.rows[tid]);
-  if (!yC) return '';
-  
-  const diff = r1(currentNet - yC.net); // คำนวณผลต่าง (วันนี้ - เมื่อวาน)
-  const sign = diff > 0 ? '+' : '';
-  
-  if (Math.abs(diff) < 2) {
-    // ถ้าผลต่างน้อยกว่า 2 กก. แสดงแบบกลาง ๆ
-    return `<span class="comp-diff neutral">เทียบเมื่อวาน ${sign}${diff} กก.</span>`;
-  } else if (diff >= 2) {
-    // มากกว่าหรือเท่ากับ 2 กก. (สีเขียว)
-    return `<span class="comp-diff up">↑ มากกว่าเมื่อวาน +${diff} กก.</span>`;
-  } else {
-    // น้อยกว่าหรือเท่ากับ -2 กก. (สีแดง)
-    return `<span class="comp-diff dn">↓ น้อยกว่าเมื่อวาน ${diff} กก.</span>`;
-  }
-}
-  
 function autoPct(rnet, gross){
   return gross > 0 ? (rnet / gross * 100 / pctDiv()) : 0;
 }
@@ -1851,11 +1822,9 @@ function updateEditor(){
     const tid = gIn.dataset.tid;
     const bIn = ed.querySelector(`.in-bucket[data-tid="${cssq(tid)}"]`);
     const c = calcRow({ gross:gIn.value, bucket:bIn ? bIn.value : '' });
-    const gs = ed.querySelector(`.gsum[data-tid="{cssq(tid)}"]`);
-    if (gs) {
-      const compHtml = c ? getComparisonHTML(k, tid, c.net) : '';
-      gs.innerHTML = c ? `ได้จริง {fmt1(c.net)} กก.{c.multi ? ` (ชั่งหลายครั้ง รวม {fmt1(c.gross)})` : ''} ${compHtml}` : '';
-    }
+    const gs = ed.querySelector(`.gsum[data-tid="${cssq(tid)}"]`);
+    if (gs) gs.textContent = c
+      ? `ได้จริง ${fmt1(c.net)} กก.${c.multi ? ` (ชั่งหลายครั้ง รวม ${fmt1(c.gross)})` : ''}` : '';
     const db = ed.querySelector(`[data-act="defbucket"][data-tid="${cssq(tid)}"]`);
     if (db){
       const lb = lastBucket(k, tid);
