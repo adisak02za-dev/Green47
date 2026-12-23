@@ -289,6 +289,13 @@
   .dchip.idle.sel b,.dchip.future.sel b{color:var(--cyan)}
   .dchip.idle.sel .w,.dchip.future.sel .w,.dchip.idle.sel .k,.dchip.future.sel .k{color:var(--cyan)}
 
+  /* วันที่เลือก: กระพริบทั้งกรอบ */
+  @keyframes selBlink{
+    0%,55%{border-color:var(--money);box-shadow:inset 0 0 0 2px var(--money),0 0 14px 1px var(--money);filter:brightness(1.2)}
+    56%,100%{border-color:transparent;box-shadow:none;filter:brightness(.85)}
+  }
+  .dchip.sel{animation:selBlink 1s steps(1,end) infinite}
+
   .dperiod{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--ink-3)}
   .dperiod b{font:500 14.5px var(--f-disp);color:var(--ink-2)}
   .dsumbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
@@ -820,6 +827,8 @@
   #toast.show{opacity:1}
 
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  /* วันที่เลือกให้กระพริบเสมอ แม้เครื่องเปิด "ลดการเคลื่อนไหว" */
+  @media (prefers-reduced-motion:reduce){.dchip.sel{animation:selBlink 1s steps(1,end) infinite!important}}
   @media (min-width:700px){.shell{padding-top:24px}}
 
   @media print{
