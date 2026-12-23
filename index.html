@@ -1549,7 +1549,7 @@ function stripChipHTML(k, lastWork){
   if (k === t) cls.push('today');
   if (sel) cls.push('sel');
   const sub = st === 'work' ? fmt1(dd.rnet) + ' กก.' : (st === 'miss' ? 'ยังไม่กรอก' : '–');
-  const label = thShort(d, true) + (st === 'work' ? ` ${fmt1(dd.rnet)} กก.` : st === 'miss' ? ' ยังไม่กรอก' : '');
+  const label = thShort(d, true) + (st === 'work' ? ` ${fmt1(dd.rnet)} กก.` : st === 'miss' ? ' วันหยุด•' : '');
   return `<button type="button" class="${cls.join(' ')}" data-key="${k}" aria-pressed="${sel}" aria-label="${label}">
     <span class="w">${k === t ? 'วันนี้' : TH_D[d.getDay()]}</span><b>${d.getDate()}</b><span class="k">${sub}</span></button>`;
 }
