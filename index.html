@@ -46,6 +46,13 @@
     --grid:rgba(125,211,252,.035);
     --shadow:0 14px 34px -16px rgba(0,0,0,.85);
     --r-card:20px;
+    /* สีแถบเลือกวัน */
+    --day-work-bg:linear-gradient(165deg,rgba(110,231,183,.34) 0%,rgba(52,211,153,.16) 45%,rgba(56,189,248,.12) 100%);
+    --day-work-line:rgba(110,231,183,.62);
+    --day-miss-bg:linear-gradient(165deg,rgba(251,113,133,.62) 0%,rgba(244,63,94,.32) 55%,rgba(244,63,94,.14) 100%);
+    --day-miss-line:rgba(251,113,133,.7);
+    --day-miss-ink:#FFE4E8;
+    --day-idle-bg:#05080E;
     --f-body:'Kanit','IBM Plex Sans Thai','Noto Sans Thai',system-ui,-apple-system,'Segoe UI',sans-serif;
     --f-disp:'Kanit','IBM Plex Sans Thai','Noto Sans Thai',system-ui,sans-serif;
     --f-num:'JetBrains Mono','Kanit',ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -72,6 +79,12 @@
     --glow-c:rgba(2,132,199,.25); --glow-g:rgba(5,150,105,.22); --glow-m:rgba(217,119,6,.22); --glow-r:rgba(225,29,72,.22);
     --grid:rgba(14,116,144,.045);
     --shadow:0 12px 28px -16px rgba(15,40,70,.35);
+    --day-work-bg:linear-gradient(165deg,rgba(5,150,105,.22) 0%,rgba(5,150,105,.10) 50%,rgba(2,132,199,.08) 100%);
+    --day-work-line:rgba(5,150,105,.55);
+    --day-miss-bg:linear-gradient(165deg,rgba(225,29,72,.24) 0%,rgba(225,29,72,.10) 60%,rgba(225,29,72,.05) 100%);
+    --day-miss-line:rgba(225,29,72,.5);
+    --day-miss-ink:#BE123C;
+    --day-idle-bg:#F3F6FA;
   }
 
   /* ================= BASE ================= */
@@ -222,23 +235,51 @@
   .todaybtn.on{background:var(--cyan-tint);color:var(--cyan);border-color:var(--cyan);box-shadow:0 0 14px -2px var(--glow-c)}
   .todaybtn:active{transform:scale(.97)}
 
-  .dstrip{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px -12px 0;padding:6px 12px 6px;
+  .dstrip{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px -12px 0;padding:8px 12px 10px;
           touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
   .dstrip::-webkit-scrollbar{display:none}
   .dstrip *{touch-action:pan-x pan-y}
-  .dchip{position:relative;flex:none;width:62px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0 7px;border-radius:16px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink-2)}
+
+  /* ----- ชิปวัน: สถานะต่าง ๆ ----- */
+  .dchip{position:relative;flex:none;width:62px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0 7px;border-radius:16px;
+         border:1px solid transparent;background:var(--day-idle-bg);color:var(--ink-2);transition:box-shadow .2s,border-color .2s,filter .2s}
   .dchip .w{font-size:12.5px;color:var(--ink-3);line-height:1.3}
   .dchip b{font:600 20px/1.2 var(--f-num);color:var(--ink)}
   .dchip .k{font:500 11px/1.4 var(--f-num);color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
-  .dchip.work{border-color:rgba(110,231,183,.45)}
-  .dchip.work .k{color:var(--green)}
-  .dchip.work::after{content:"";position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green)}
-  .dchip.today .w{color:var(--money);font-weight:600}
-  .dchip.future{opacity:.5}
-  .dchip.sel{background:var(--cyan-tint);border-color:var(--cyan);box-shadow:0 0 18px -2px var(--glow-c),inset 0 0 12px var(--cyan-tint)}
-  .dchip.sel b{color:var(--cyan);text-shadow:0 0 10px var(--glow-c)}
-  .dchip.sel .w,.dchip.sel .k{color:var(--cyan)}
+  .dchip::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;display:none}
   .dchip:active{transform:scale(.96)}
+
+  /* 1) วันที่มีข้อมูล: เขียว-ฟ้า ไล่เฉด + จุดเขียวมุมขวาบน */
+  .dchip.work{background:var(--day-work-bg);border-color:var(--day-work-line);
+              box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 16px -10px var(--glow-g)}
+  .dchip.work .w{color:var(--ink-2)}
+  .dchip.work .k{color:var(--green)}
+  .dchip.work::after{display:block;background:var(--green);box-shadow:0 0 6px var(--green),0 0 10px var(--glow-g)}
+
+  /* 2) วันที่ข้ามไม่ได้กรอก (มีวันหลังกรอกแล้ว): แดงอ่อน ไล่เฉด */
+  .dchip.miss{background:var(--day-miss-bg);border-color:var(--day-miss-line);
+              box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 6px 16px -10px var(--glow-r)}
+  .dchip.miss .w,.dchip.miss b{color:var(--day-miss-ink)}
+  .dchip.miss .k{color:var(--day-miss-ink);font:500 10.5px/1.4 var(--f-body)}
+  .dchip.miss::after{display:block;background:var(--day-miss-ink);box-shadow:0 0 6px var(--danger)}
+
+  /* 3) ยังไม่กรอก (หลังวันล่าสุดที่มีข้อมูล): ดำปกติ ไม่มีกรอบ */
+  .dchip.idle{background:var(--day-idle-bg);border-color:transparent}
+
+  /* 5) วันข้างหน้า / ว่าง: พื้นโปร่ง ไม่มีกรอบ */
+  .dchip.future{background:transparent;border-color:transparent;box-shadow:none;opacity:.55}
+
+  .dchip.today .w{color:var(--money);font-weight:600}
+
+  /* 4) วันที่เลือก: กรอบสว่างขึ้น + แสงเรืองรอบนอก */
+  .dchip.sel{--ring:var(--cyan);--rg:var(--glow-c);opacity:1;border-color:var(--ring);
+             box-shadow:0 0 0 1px var(--ring),0 0 18px -2px var(--rg),inset 0 0 14px rgba(255,255,255,.05)}
+  .dchip.work.sel{--ring:var(--green-deep);--rg:var(--glow-g);filter:brightness(1.15)}
+  .dchip.miss.sel{--ring:var(--day-miss-ink);--rg:var(--glow-r);filter:brightness(1.1)}
+  .dchip.sel b{text-shadow:0 0 10px var(--rg)}
+  .dchip.idle.sel b,.dchip.future.sel b{color:var(--cyan)}
+  .dchip.idle.sel .w,.dchip.future.sel .w,.dchip.idle.sel .k,.dchip.future.sel .k{color:var(--cyan)}
+
   .dperiod{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--ink-3)}
   .dperiod b{font:500 14.5px var(--f-disp);color:var(--ink-2)}
   .dsumbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
@@ -1485,29 +1526,46 @@ function adjHTML(k, e){
   </details>`;
 }
 
-/* ----- แถบเลือกวัน ----- */
-function stripChipHTML(k){
-  const d = fromKey(k), dd = dayData(k), t = todayKey(), sel = k === selKey();
-  const cls = ['dchip'];
-  if (dd) cls.push('work');
-  if (k === t) cls.push('today');
-  if (k > t && !dd) cls.push('future');
-  if (sel) cls.push('sel');
-  return `<button type="button" class="${cls.join(' ')}" data-key="${k}" aria-pressed="${sel}" aria-label="${thShort(d, true)}">
-    <span class="w">${k === t ? 'วันนี้' : TH_D[d.getDay()]}</span><b>${d.getDate()}</b><span class="k">${dd ? fmt1(dd.rnet) + ' กก.' : '–'}</span></button>`;
+/* ----- แถบเลือกวัน -----
+   work   = มีข้อมูล (เขียว-ฟ้า + จุดเขียว)
+   miss   = ไม่ได้กรอก แต่มีวันหลังจากนี้ในงวดกรอกแล้ว (แดงอ่อน)
+   idle   = ยังไม่กรอก และไม่มีวันหลังจากนี้ที่กรอก (ดำปกติ ไม่มีกรอบ)
+   future = วันข้างหน้า (พื้นโปร่ง ไม่มีกรอบ)
+   sel    = วันที่เลือกอยู่ (กรอบสว่าง + แสงเรือง)                      */
+function lastWorkIn(keys){
+  let last = '';
+  keys.forEach(k => { if (dayData(k)) last = k; });
+  return last;
 }
-function renderStrip(){
+function chipState(k, dd, lastWork){
+  if (dd) return 'work';
+  if (lastWork && k < lastWork) return 'miss';
+  return k > todayKey() ? 'future' : 'idle';
+}
+function stripChipHTML(k, lastWork){
+  const d = fromKey(k), dd = dayData(k), t = todayKey(), sel = k === selKey();
+  const st = chipState(k, dd, lastWork);
+  const cls = ['dchip', st];
+  if (k === t) cls.push('today');
+  if (sel) cls.push('sel');
+  const sub = st === 'work' ? fmt1(dd.rnet) + ' กก.' : (st === 'miss' ? 'ยังไม่กรอก' : '–');
+  const label = thShort(d, true) + (st === 'work' ? ` ${fmt1(dd.rnet)} กก.` : st === 'miss' ? ' ยังไม่กรอก' : '');
+  return `<button type="button" class="${cls.join(' ')}" data-key="${k}" aria-pressed="${sel}" aria-label="${label}">
+    <span class="w">${k === t ? 'วันนี้' : TH_D[d.getDay()]}</span><b>${d.getDate()}</b><span class="k">${sub}</span></button>`;
+}
+function renderStrip(center = true){
   const strip = $('#dStrip');
-  strip.innerHTML = periodKeys(dPeriodDate).map(stripChipHTML).join('');
+  const keys = periodKeys(dPeriodDate), lw = lastWorkIn(keys);
+  const keep = strip.scrollLeft;
+  strip.innerHTML = keys.map(k => stripChipHTML(k, lw)).join('');
+  if (!center){ strip.scrollLeft = keep; return; }
   requestAnimationFrame(() => {
     const el = strip.querySelector('.sel');
     if (el) strip.scrollLeft = el.offsetLeft - strip.clientWidth / 2 + el.offsetWidth / 2;
   });
 }
-function updateStripChip(k){
-  const old = $('#dStrip').querySelector(`[data-key="${k}"]`);
-  if (old) old.outerHTML = stripChipHTML(k);
-}
+/* วาดแถบใหม่ทั้งแถบ (สถานะ "ยังไม่กรอก" ของวันอื่นเปลี่ยนตามได้) โดยไม่เลื่อนตำแหน่ง */
+function updateStripChip(){ renderStrip(false); }
 
 function updateDailySummary(){
   const P = collectPeriod(dPeriodDate);
