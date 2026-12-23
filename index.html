@@ -736,6 +736,11 @@
   .cmpt tr:last-child td{border-bottom:0}
   .cmpt .up{color:var(--green)} .cmpt .dn{color:var(--danger)} .cmpt .eq{color:var(--ink-3)}
   .cmpt td small{display:block;font:400 10.5px/1.15 var(--f-num);opacity:.8}
+    .comp-diff{display:inline-block;margin-left:6px;font-size:12.5px;font-weight:500;font-family:var(--f-num)}
+  .comp-diff.up{color:var(--green)}
+  .comp-diff.dn{color:var(--danger)}
+  .comp-diff.neutral{color:var(--ink-3)}
+
 
   /* —— กราฟเงินรวมทุกงวด —— */
   .cmpchart{padding:14px 12px 12px}
@@ -1390,6 +1395,22 @@ function calcRow(r){
   const net = gross - bucket; // ค่าจริงตามจริง ไม่ปัด
   return { gross, bucket, net, rnet: net, multi: vals.length > 1 };
 }
+  function getComparisonHTML(k, tid, currentNet){
+  const yKey = shiftKey(k, -1);
+  const yE = state.entries[yKey];
+  if (!yE || !yE.rows || !yE.rows[tid]) return '';
+  const yC = calcRow(yE.rows[tid]);
+  if (!yC) return '';
+  const diff = r1(currentNet - yC.net);
+  if (Math.abs(diff) < 2) {
+    return `<span class="comp-diff neutral">เทียบเมื่อวาน ${diff >= 0 ? '+' : ''}${diff} กก.</span>`;
+  } else if (diff >= 2) {
+    return `<span class="comp-diff up">↑ มากกว่าเมื่อวาน +${diff} กก.</span>`;
+  } else {
+    return `<span class="comp-diff dn">↓ น้อยกว่าเมื่อวาน ${diff} กก.</span>`;
+  }
+}
+  
 function autoPct(rnet, gross){
   return gross > 0 ? (rnet / gross * 100 / pctDiv()) : 0;
 }
