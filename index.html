@@ -1457,9 +1457,9 @@ function splitMoney(money, e, key){
     if (left > 0){
       const penalized = sharers.find(m => parseNum(pen[m.id]));
       const last = penalized || sharers[sharers.length - 1];
-      teamPer[last.id] += left;
-      left = 0;
+      if (last){ teamPer[last.id] = r2(teamPer[last.id] + left); left = 0; }
     }
+  }
   return { teamPer, teamOff: offIds, sharers: sharers.map(m => m.id), sharerCount:n,
            deduct, deductNote: e.deductNote || '', fixedTotal, pool, each, left, penOut, penIn, penList };
 }
@@ -2216,14 +2216,15 @@ function collectPeriod(date = curPeriodDate){
     }
     if (!extraCount) return;
     const each = floorB(amt / extraCount);
-    const rem  = amt - each * extraCount;          // เศษที่เคยค้าง
+    const rem = r2(amt - each * extraCount);
     recips.forEach((m, i) => {
-      const v = (i === recips.length - 1) ? each + rem : each;
+      const v = i === recips.length - 1 ? each + rem : each;
       teamPer[m.id].extraTotal += v;
       teamPer[m.id].extrasDetail.push({ name: ex.name, amount: v, own:false });
     });
+  });
 
-  const sharedExtras = extras.filter(x => !isTargeted(x));
+  const sharedExtras = extras.filter(x => !isTargeted(x) && !x.auto);
   const sharedTotal = r2(sharedExtras.reduce((s, x) => s + parseNum(x.amount), 0));
   const sharedEach = extraCount ? sharedExtras.reduce((s, x) => s + floorB(parseNum(x.amount) / extraCount), 0) : 0;
   const personal = state.team.map(m => {
@@ -2407,10 +2408,12 @@ function renderPeriod(){
       return incomeLine(ic('coins', 16), esc(name), `+${fmt2(total)}`, 'ex', note);
     }).join('');
 
+    const scrapEach = P.extraCount ? floorB(P.scrapTotal / P.extraCount) : 0;
+    const scrapRem  = P.extraCount ? r2(P.scrapTotal - scrapEach * P.extraCount) : 0;
     const scrapLine = P.scrapTotal
       ? incomeLine(ic('coins', 16), 'ค่าขี้ยาง', `+${fmt2(P.scrapTotal)}`, 'ex',
           `<span class="per">${P.scrapDays.map(s => `${s.d.getDate()} ${TH_M[s.d.getMonth()]}: ${fmtP(s.w)} × ${fmtP(s.p)} = ${fmt2(s.amount)}`).join(' · ')}`
-          + `${P.extraCount ? ` · หาร ${P.extraCount} คน ได้คนละ ${fmt2(floorB(P.scrapTotal / P.extraCount))}` : ''}</span>`)
+          + `${P.extraCount ? ` · หาร ${P.extraCount} คน คนละ ${fmt2(scrapEach)}${scrapRem ? ` (คนสุดท้าย +${fmt2(scrapRem)})` : ''}` : ''}</span>`)
       : '';
 
     const personalLine = P.personal.length
@@ -2758,7 +2761,7 @@ $('#csvBtn').onclick = () => {
       g.items.forEach(x => rows.push([x.name, memberName(g.id), x.amount, x.amount]));
       rows.push([`  รวมของ ${memberName(g.id)}`, '', g.total, g.total]);
     });
-    rows.push(['รวมรายได้เพิ่มเติมทั้งหมด', '', P.totalExtra]);
+    rows.push(['รวมขี้ยาง/รายได้เพิ่มเติมทั้งหมด', '', P.totalExtra]);
   }
 
   if (P.scrapDays.length){
