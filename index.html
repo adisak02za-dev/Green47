@@ -1454,8 +1454,12 @@ function splitMoney(money, e, key){
       });
     }
     left = r2(pool - used);
-    const penalized = sharers.find(m => parseNum(pen[m.id]));
-    if (penalized && left > 0){ teamPer[penalized.id] += left; left = 0; }
+    if (left > 0){
+      const penalized = sharers.find(m => parseNum(pen[m.id]));
+      const last = penalized || sharers[sharers.length - 1];
+      teamPer[last.id] += left;
+      left = 0;
+    }
   }
   return { teamPer, teamOff: offIds, sharers: sharers.map(m => m.id), sharerCount:n,
            deduct, deductNote: e.deductNote || '', fixedTotal, pool, each, left, penOut, penIn, penList };
@@ -2213,12 +2217,12 @@ function collectPeriod(date = curPeriodDate){
     }
     if (!extraCount) return;
     const each = floorB(amt / extraCount);
-    recips.forEach(m => {
-      teamPer[m.id].extraTotal += each;
-      teamPer[m.id].extrasDetail.push({ name: ex.name, amount: each, own:false });
+    const rem  = amt - each * extraCount;          // เศษที่เคยค้าง
+    recips.forEach((m, i) => {
+      const v = (i === recips.length - 1) ? each + rem : each;
+      teamPer[m.id].extraTotal += v;
+      teamPer[m.id].extrasDetail.push({ name: ex.name, amount: v, own:false });
     });
-    extraLeft += amt - each * extraCount;
-  });
 
   const sharedExtras = extras.filter(x => !isTargeted(x));
   const sharedTotal = r2(sharedExtras.reduce((s, x) => s + parseNum(x.amount), 0));
