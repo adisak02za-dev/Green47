@@ -208,6 +208,7 @@
 
   .badge{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
   .badge.work{background:var(--green-tint);color:var(--green);border:1px solid var(--green)}
+  .defbadge{display:inline-flex;align-items:center;height:22px;padding:0 9px;margin-left:8px;border-radius:999px;font:500 12px var(--f-body);color:var(--cyan);background:var(--cyan-tint);border:1px solid var(--edge);vertical-align:2px}
 
   .notice{padding:14px 16px;border-radius:16px;background:var(--surface);border:1px dashed var(--edge);color:var(--ink-2);font-size:15px}
   .notice.warn{background:var(--danger-tint);border:1px solid var(--warn-line);color:var(--danger);font-weight:500;box-shadow:0 0 18px -6px var(--glow-r)}
@@ -250,36 +251,30 @@
   .dchip::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;display:none}
   .dchip:active{transform:scale(.96)}
 
-  /* 1) วันที่มีข้อมูล: เขียว-ฟ้า ไล่เฉด + จุดเขียวมุมขวาบน */
   .dchip.work{background:var(--day-work-bg);border-color:var(--day-work-line);
               box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 16px -10px var(--glow-g)}
   .dchip.work .w{color:var(--ink-2)}
   .dchip.work .k{color:var(--green)}
   .dchip.work::after{display:block;background:var(--green);box-shadow:0 0 6px var(--green),0 0 10px var(--glow-g)}
 
-  /* 2) วันที่ข้ามไม่ได้กรอก (มีวันหลังกรอกแล้ว): แดงอ่อน ไล่เฉด */
   .dchip.miss{background:var(--day-miss-bg);border-color:var(--day-miss-line);
               box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 6px 16px -10px var(--glow-r)}
   .dchip.miss .w,.dchip.miss b{color:var(--day-miss-ink)}
   .dchip.miss .k{color:var(--day-miss-ink);font:500 10.5px/1.4 var(--f-body)}
   .dchip.miss::after{display:block;background:var(--day-miss-ink);box-shadow:0 0 6px var(--danger)}
 
-  /* 3) ยังไม่กรอก (หลังวันล่าสุดที่มีข้อมูล): ดำปกติ ไม่มีกรอบ */
   .dchip.idle{background:var(--day-idle-bg);border-color:transparent}
 
-  /* 4) วันหยุด (ตั้งเอง / อัตโนมัติ): แดง เหมือนวันที่ยังไม่กรอก */
   .dchip.hol{background:var(--day-miss-bg);border-color:var(--day-miss-line);
              box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 6px 16px -10px var(--glow-r)}
   .dchip.hol .w,.dchip.hol b{color:var(--day-miss-ink)}
   .dchip.hol .k{color:var(--day-miss-ink);font:500 10.5px/1.4 var(--f-body)}
   .dchip.hol::after{display:block;background:var(--day-miss-ink);box-shadow:0 0 6px var(--danger)}
 
-  /* 5) วันข้างหน้า / ว่าง: พื้นโปร่ง ไม่มีกรอบ */
   .dchip.future{background:transparent;border-color:transparent;box-shadow:none;opacity:.55}
 
   .dchip.today .w{color:var(--money);font-weight:600}
 
-  /* วันที่เลือก: กรอบสว่างขึ้น + แสงเรืองรอบนอก */
   .dchip.sel{--ring:var(--cyan);--rg:var(--glow-c);opacity:1;border-color:var(--ring);border-style:solid;
              box-shadow:0 0 0 1px var(--ring),0 0 18px -2px var(--rg),inset 0 0 14px rgba(255,255,255,.05)}
   .dchip.work.sel{--ring:var(--green-deep);--rg:var(--glow-g);filter:brightness(1.15)}
@@ -289,7 +284,6 @@
   .dchip.idle.sel b,.dchip.future.sel b{color:var(--cyan)}
   .dchip.idle.sel .w,.dchip.future.sel .w,.dchip.idle.sel .k,.dchip.future.sel .k{color:var(--cyan)}
 
-  /* วันที่เลือก: กระพริบทั้งกรอบ */
   @keyframes selBlink{
     0%,55%{border-color:var(--money);box-shadow:inset 0 0 0 2px var(--money),0 0 14px 1px var(--money);filter:brightness(1.2)}
     56%,100%{border-color:transparent;box-shadow:none;filter:brightness(.85)}
@@ -307,7 +301,6 @@
   .dsumbar b{display:block;font:600 20px/1.35 var(--f-num);color:var(--k);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
   .dsumbar b small{font:400 12px var(--f-body);color:var(--ink-3);margin-left:3px}
 
-  /* ----- การ์ดล็อก (ต้องกรอกวันก่อนหน้าก่อน) / การ์ดวันหยุด ----- */
   .lockcard,.holcard{padding:18px 16px}
   .lockcard{border-color:var(--warn-line);box-shadow:0 0 26px -8px var(--glow-r),var(--shadow)}
   .lock-h{display:flex;gap:12px;align-items:flex-start}
@@ -323,7 +316,6 @@
   .autonote{margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--off-tint);border:1px dashed var(--off);color:var(--ink-2);font-size:13.5px}
   .autonote b{color:var(--off)}
 
-  /* ----- การ์ดชั่ง ----- */
   .ed{padding:16px;scroll-margin-top:80px}
   .ed-h{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line-2)}
   .ed-h h2{font:600 19px/1.3 var(--f-disp)}
@@ -654,7 +646,7 @@
   .dtable tfoot .money{color:var(--money)}
   .dtable tfoot .c-note{font:500 14px var(--f-body);color:var(--ink-2)}
 
-  /* ================= เปรียบเทียบ (A ซ้าย | B ขวา) ================= */
+  /* ================= เปรียบเทียบ ================= */
   .cmpbox{padding:16px}
   .cmpsel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .cmpsel > div{min-width:0}
@@ -681,7 +673,6 @@
   .cmpwin p b{font-family:var(--f-num);color:var(--green)}
   .cmpwin.eq p b{color:var(--cyan)}
 
-  /* ----- 2 ฝั่ง ----- */
   .cmppair{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px;align-items:stretch}
   .cmppair::before{content:"VS";position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:3;width:28px;height:28px;border-radius:50%;
       display:grid;place-items:center;background:var(--ground-2);border:1px solid var(--edge);font:700 10px var(--f-num);color:var(--ink-2);
@@ -723,7 +714,6 @@
     .cmpmem b,.cmpmini b{font-size:13.5px}
   }
 
-  /* —— ตารางเทียบ (กระชับ) —— */
   .cmptbl{padding:12px 12px 8px}
   .cmptbl .bh{margin-bottom:6px}
   .cmpt{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-variant-numeric:tabular-nums}
@@ -737,7 +727,6 @@
   .cmpt .up{color:var(--green)} .cmpt .dn{color:var(--danger)} .cmpt .eq{color:var(--ink-3)}
   .cmpt td small{display:block;font:400 10.5px/1.15 var(--f-num);opacity:.8}
 
-  /* —— กราฟเงินรวมทุกงวด —— */
   .cmpchart{padding:14px 12px 12px}
   .cmpchart .bh{align-items:center;margin-bottom:8px}
   .ckind{display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line-2)}
@@ -827,7 +816,6 @@
   #toast.show{opacity:1}
 
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-  /* วันที่เลือกให้กระพริบเสมอ แม้เครื่องเปิด "ลดการเคลื่อนไหว" */
   @media (prefers-reduced-motion:reduce){.dchip.sel{animation:selBlink 1s steps(1,end) infinite!important}}
   @media (min-width:700px){.shell{padding-top:24px}}
 
@@ -922,6 +910,7 @@
     <div id="periodWarn"></div>
     <div id="payoutSlip"></div>
     <div id="extraIncomeSection"></div>
+    <div id="insuranceSection" class="no-print"></div>
     <div id="penaltySection"></div>
     <div id="pRoster" class="roster-wrap no-print"></div>
     <div id="periodStats" class="stack"></div>
@@ -1003,6 +992,8 @@
         <button type="button" class="btn" id="addTeamMember" aria-label="เพิ่มคน"><span data-icon="plus"></span>เพิ่มคน</button>
       </div>
     </div>
+
+    <div class="group" id="insDefaultBox"></div>
 
     <div class="group">
       <h3>สูตรคิดเปอร์เซ็นต์น้ำยาง</h3>
@@ -1113,6 +1104,7 @@ const SYNC_LAST_STORE = 'rubber_sync_last_v1';
 const SKIP_LOGIN_STORE = 'rubber_skip_login_v1';
 const DEFAULT_TEAM = ['โอ็ต', 'กรีน', 'พี่นิ่ม'];
 const DEFAULT_PCT_DIV = 2.8;
+const DEFAULT_INS = { on:true, pct:5, mode:'rubber' };   // ค่าเริ่มต้นประกันของงวดใหม่
 const TH_M = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const TH_M_FULL = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 const TH_D = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
@@ -1148,7 +1140,6 @@ const initialOf = name => {
   const s = String(name || '').replace(/^พี่\s*/, '').replace(/^[เแโใไ]+/, '');
   return Array.from(s)[0] || '?';
 };
-/* วันที่ + เวลา ที่บันทึกข้อมูล เช่น "14 พ.ย. 69 · 13:34" */
 const stampFmt = ts => { const d = new Date(ts); return `${thShort(d)} · ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 function stampHTML(e){
   if (!e || !e.addedAt) return '';
@@ -1223,6 +1214,26 @@ if (darkMQ){
 }
 applyTheme();
 
+/* ================= งวด (ต้องอยู่ก่อน fixSettings เพราะใช้ตอนย้ายข้อมูล) ================= */
+function getPeriod(date, cuts){
+  cuts = cuts || state.settings.cutoffs;
+  const y = date.getFullYear(), m = date.getMonth();
+  const map = new Map();
+  for (let mm = m-2; mm <= m+2; mm++){
+    const dim = new Date(y, mm+1, 0).getDate();
+    for (const c of cuts){ const d = new Date(y, mm, Math.min(c, dim)); map.set(d.getTime(), d); }
+  }
+  const list = [...map.values()].sort((a,b) => a-b);
+  const idx = list.findIndex(d => d.getTime() >= date.getTime());
+  return { start: addDays(list[idx-1], 1), end: list[idx] };
+}
+function periodKeys(date){
+  const p = getPeriod(date), keys = [];
+  for (let d = new Date(p.start); d <= p.end; d = addDays(d,1)) keys.push(toKey(d));
+  return keys;
+}
+const pkOf = dayKey => toKey(getPeriod(fromKey(dayKey)).start);
+
 /* ================= ข้อมูลและการซิงค์อัตโนมัติ ================= */
 let firstRun = false;
 let isRemoteUpdating = false;
@@ -1235,7 +1246,8 @@ function defaultState(){
     entries: {},
     extraIncomes: {},
     periodTeam: {},
-    settings: { cutoffs:[8,25], pctDiv:DEFAULT_PCT_DIV }
+    insurance: {},
+    settings: { cutoffs:[8,25], pctDiv:DEFAULT_PCT_DIV, insDefault:{ ...DEFAULT_INS } }
   };
 }
 function fixSettings(s){
@@ -1247,6 +1259,18 @@ function fixSettings(s){
   if (!Array.isArray(s.tappers) || !s.tappers.length) s.tappers = [{ id:newId(), name:'ตี๋', active:true }];
   if (!s.extraIncomes || typeof s.extraIncomes !== 'object') s.extraIncomes = {};
   if (!s.periodTeam || typeof s.periodTeam !== 'object') s.periodTeam = {};
+  if (!s.insurance || typeof s.insurance !== 'object') s.insurance = {};
+
+  /* ย้ายข้อมูลครั้งเดียว: เปิดใช้ค่าเริ่มต้นประกัน แต่ล็อกงวดเก่า (ก่อนงวดปัจจุบัน) ที่มีข้อมูลอยู่แล้วเป็น "ไม่หัก" ยอดเดิมจึงไม่เปลี่ยน */
+  if (!s.settings.insDefault){
+    s.settings.insDefault = { ...DEFAULT_INS };
+    const cuts = s.settings.cutoffs;
+    const curPk = toKey(getPeriod(today(), cuts).start);
+    const pks = new Set();
+    Object.keys(s.entries).forEach(k => pks.add(toKey(getPeriod(fromKey(k), cuts).start)));
+    Object.keys(s.extraIncomes).forEach(k => pks.add(k));
+    pks.forEach(pk => { if (pk < curPk && !s.insurance[pk]) s.insurance[pk] = { on:false, pct:DEFAULT_INS.pct, mode:DEFAULT_INS.mode }; });
+  }
   return s;
 }
 function applySample(s){
@@ -1322,26 +1346,6 @@ function getEntry(key){
   return e;
 }
 
-/* ================= งวด ================= */
-function getPeriod(date){
-  const cuts = state.settings.cutoffs;
-  const y = date.getFullYear(), m = date.getMonth();
-  const map = new Map();
-  for (let mm = m-2; mm <= m+2; mm++){
-    const dim = new Date(y, mm+1, 0).getDate();
-    for (const c of cuts){ const d = new Date(y, mm, Math.min(c, dim)); map.set(d.getTime(), d); }
-  }
-  const list = [...map.values()].sort((a,b) => a-b);
-  const idx = list.findIndex(d => d.getTime() >= date.getTime());
-  return { start: addDays(list[idx-1], 1), end: list[idx] };
-}
-function periodKeys(date){
-  const p = getPeriod(date), keys = [];
-  for (let d = new Date(p.start); d <= p.end; d = addDays(d,1)) keys.push(toKey(d));
-  return keys;
-}
-const pkOf = dayKey => toKey(getPeriod(fromKey(dayKey)).start);
-
 /* ================= ทีมงานรายงวด ================= */
 function rosterIds(pk){
   const pt = (state.periodTeam && state.periodTeam[pk]) || {};
@@ -1381,20 +1385,38 @@ function restoreRosters(snap){
 /* ================= คำนวณ (ไม่ปัดน้ำหนัก) ================= */
 const pctDiv = () => parseNum(state.settings.pctDiv) || DEFAULT_PCT_DIV;
 
+/* ================= หักประกัน (รายงวด + ค่าเริ่มต้น) ================= */
+const INS_MODE = { rubber:'ค่ายางอย่างเดียว', all:'ค่ายาง + ขี้ยาง' };
+function insDefault(){
+  const d = (state.settings && state.settings.insDefault) || DEFAULT_INS;
+  return { on:!!d.on, pct:parseNum(d.pct) || DEFAULT_INS.pct, mode:d.mode === 'all' ? 'all' : 'rubber' };
+}
+const insIsDefault = pk => !(state.insurance && state.insurance[pk]);
+function insOf(pk){
+  const i = state.insurance && state.insurance[pk];
+  if (!i) return insDefault();
+  return { on:!!i.on, pct:parseNum(i.pct) || DEFAULT_INS.pct, mode:i.mode === 'all' ? 'all' : 'rubber' };
+}
+function setIns(pk, patch){
+  if (!state.insurance) state.insurance = {};
+  state.insurance[pk] = { ...insOf(pk), ...patch };
+  saveState(); renderPeriod();
+}
+
 function calcRow(r){
   if (!r) return null;
   const vals = String(r.gross || '').split(/[+,;\s]+/).filter(Boolean).map(Number).filter(v => isFinite(v));
   if (!vals.length) return null;
   const gross = vals.reduce((a,b) => a+b, 0);
   const bucket = parseFloat(r.bucket) || 0;
-  const net = gross - bucket; // ค่าจริงตามจริง ไม่ปัด
+  const net = gross - bucket;
   return { gross, bucket, net, rnet: net, multi: vals.length > 1 };
 }
 function autoPct(rnet, gross){
   return gross > 0 ? (rnet / gross * 100 / pctDiv()) : 0;
 }
 function dryOf(w, pct){
-  return w * pct / 100; // ค่าจริงตามจริง ไม่ปัด
+  return w * pct / 100;
 }
 
 function splitMoney(money, e, key){
@@ -1460,36 +1482,27 @@ function dayData(key){
            pct, pctAuto, pctManual:!!pctManual, dry, price, priced, money, ...splitMoney(money, e, key) };
 }
 
-/* ================= วันหยุด + กฎการกรอกตามลำดับวัน =================
-   บันทึกวันที่ N:
-   - N-1 มีข้อมูล                                    → บันทึกได้
-   - N-1 ว่าง แต่ N-2 และ N-3 มีข้อมูลทั้งคู่          → N-1 = วันหยุดอัตโนมัติ → บันทึกได้
-   - N-1 ว่าง และ N-2 หรือ N-3 ไม่มีข้อมูล            → ห้ามบันทึก ต้องกรอก N-1 ก่อน
-   - N-1 ตั้งเป็นวันหยุดเอง                           → ข้ามไปตรวจวันก่อนหน้าด้วยกฎเดียวกัน
-   - วันที่มีข้อมูลแล้ว แก้ไขได้ตลอด
-   - ยังไม่เคยมีข้อมูลก่อนหน้าเลย (เริ่มใช้งาน) ไม่บังคับ                   */
+/* ================= วันหยุด + กฎการกรอกตามลำดับวัน ================= */
 const isHoliday = k => { const e = state.entries[k]; return !!(e && e.holiday); };
 const hasData = k => !!dayData(k);
 
-/* วันว่างที่มี 2 วันก่อนหน้ามีข้อมูลครบ = วันหยุดอัตโนมัติ (เฉพาะวันที่ผ่านมาแล้ว) */
 function isAutoHoliday(k){
   if (hasData(k) || isHoliday(k)) return false;
-  if (k >= todayKey() && !hasData(shiftKey(k, 1))) return false;   // ยังไม่ผ่านวัน และยังไม่ได้บันทึกวันถัดไป
+  if (k >= todayKey() && !hasData(shiftKey(k, 1))) return false;
   return hasData(shiftKey(k, -1)) && hasData(shiftKey(k, -2));
 }
 
 function requiredDayFor(k){
   if (hasData(k) || isHoliday(k)) return null;
-  // เริ่มบังคับกฎเมื่อมีข้อมูลจริงแล้วเท่านั้น (ไม่นับข้อมูลตัวอย่างและวันหยุดที่กดไว้)
   const prior = Object.keys(state.entries).filter(x => x < k && hasData(x) && state.entries[x].note !== 'ตัวอย่าง').sort();
   if (!prior.length) return null;
   const first = prior[0];
   let dk = shiftKey(k, -1);
-  while (dk >= first && isHoliday(dk)) dk = shiftKey(dk, -1);   // ข้ามวันหยุดที่ตั้งเอง
+  while (dk >= first && isHoliday(dk)) dk = shiftKey(dk, -1);
   if (dk < first) return null;
-  if (hasData(dk)) return null;                                   // วันก่อนหน้ามีข้อมูล
-  if (hasData(shiftKey(dk, -1)) && hasData(shiftKey(dk, -2))) return null; // วันหยุดอัตโนมัติ
-  return dk;                                                      // ต้องกรอกวันนี้ก่อน
+  if (hasData(dk)) return null;
+  if (hasData(shiftKey(dk, -1)) && hasData(shiftKey(dk, -2))) return null;
+  return dk;
 }
 const lockMsg = need => `กรุณากรอกข้อมูลวันที่ ${thShort(fromKey(need))} ก่อน`;
 
@@ -1509,7 +1522,6 @@ function setHoliday(key, on){
   return true;
 }
 
-/* work = มีข้อมูล · hol = วันหยุดตั้งเอง · auto = วันหยุดอัตโนมัติ · off = ผ่านมาแล้วแต่ยังไม่กรอก · future = ยังไม่ถึง */
 function statusOf(key, dd){
   if (dd) return 'work';
   if (isHoliday(key)) return 'hol';
@@ -1628,18 +1640,11 @@ function adjHTML(k, e){
       </div>
       <div class="adj-head"><span>ทีมงาน</span><span>จ่ายเหมา (บาท)</span><span>หัก (แบ่งให้คนอื่น)</span></div>
       ${rows}
-      <p class="hint">จ่ายเหมา = ได้เงินตายตัว ไม่ร่วมหาร · หัก = หักจากคนนั้น แล้วแบ่งให้คนที่ทำงานวันนั้นเท่า ๆ กัน<br>เช่น คนละ 321 หาร 3 คน หักโอ็ต 100 → โอ็ตเหลือ 221 อีก 2 คนได้คนละ 371</p>
+      <p class="hint">จ่ายเหมา = ได้เงินตายตัว ไม่ร่วมหาร · หัก = หักจากคนนั้น แล้วแบ่งให้คนที่ทำงานวันนั้นเท่า ๆ กัน<br>เช่น คนละ 321 หาร 3 คน หักโอ็ต 100 → โอ็ตเหลือ 221 อีก 2 คนได้คนละ 371<br>ประกันไม่ต้องกรอกที่นี่ ระบบหักให้อัตโนมัติที่หน้าสรุปงวด</p>
     </div>
   </details>`;
 }
 
-/* ----- แถบเลือกวัน -----
-   work   = มีข้อมูล (เขียว-ฟ้า + จุดเขียว)
-   hol    = วันหยุดตั้งเอง (เทา กรอบประ) · hol auto = วันหยุดอัตโนมัติ
-   miss   = ไม่ได้กรอก แต่มีวันหลังจากนี้ในงวดกรอกแล้ว (แดงอ่อน)
-   idle   = ยังไม่กรอก และไม่มีวันหลังจากนี้ที่กรอก (ดำปกติ ไม่มีกรอบ)
-   future = วันข้างหน้า (พื้นโปร่ง ไม่มีกรอบ)
-   sel    = วันที่เลือกอยู่ (กรอบสว่าง + แสงเรือง)                      */
 function lastWorkIn(keys){
   let last = '';
   keys.forEach(k => { if (dayData(k)) last = k; });
@@ -1676,7 +1681,6 @@ function renderStrip(center = true){
     if (el) strip.scrollLeft = el.offsetLeft - strip.clientWidth / 2 + el.offsetWidth / 2;
   });
 }
-/* วาดแถบใหม่ทั้งแถบ (สถานะของวันอื่นเปลี่ยนตามได้) โดยไม่เลื่อนตำแหน่ง */
 function updateStripChip(){ renderStrip(false); }
 
 function updateDailySummary(){
@@ -1687,7 +1691,6 @@ function updateDailySummary(){
     <div><span>เงินรวม</span><b class="money">${fmt2(P.tMoney)}<small>บาท</small></b></div>`;
 }
 
-/* ----- การ์ดล็อก: ต้องกรอกวันก่อนหน้าก่อน ----- */
 function lockHTML(k, need){
   const nd = fromKey(need), kd = fromKey(k);
   return `<article class="lockcard" data-key="${k}">
@@ -1704,7 +1707,6 @@ function lockHTML(k, need){
     <button type="button" class="lock-alt" data-act="markhol" data-key="${k}">ตั้งวันที่ ${kd.getDate()} ${TH_M[kd.getMonth()]} เป็นวันหยุดแทน</button>
   </article>`;
 }
-/* ----- การ์ดวันหยุด (ตั้งเอง) ----- */
 function holidayHTML(k){
   const d = fromKey(k);
   return `<article class="holcard" data-key="${k}">
@@ -1719,7 +1721,6 @@ function holidayHTML(k){
   </article>`;
 }
 
-/* ----- การ์ดชั่ง (จอเดียว) + การ์ดรายละเอียดเพิ่มเติม ----- */
 function bucketCellHTML(t, r){
   const bid = esc(`b-${t.id}`), tid = esc(t.id);
   return `<div class="fcell">
@@ -1810,14 +1811,12 @@ function updateEditor(){
   const k = ed.dataset.key, dd = dayData(k), e = state.entries[k];
   const t = todayKey();
 
-  /* หัวการ์ด */
   const roster = rosterIds(pkOf(k));
   const offs = ((e && e.teamOff) || []).filter(x => roster.includes(x));
   const nWork = roster.length - offs.length;
   ed.querySelector('.s1').textContent =
     `${dd ? 'แก้ไข' : (k > t ? 'ยังไม่ถึง' : (isAutoHoliday(k) ? 'วันหยุดอัตโนมัติ' : 'บันทึกใหม่'))} · ${thShort(fromKey(k), true)} · ทำงาน ${nWork} คน`;
 
-  /* น้ำหนักแต่ละคนกรีด */
   ed.querySelectorAll('.in-gross').forEach(gIn => {
     const tid = gIn.dataset.tid;
     const bIn = ed.querySelector(`.in-bucket[data-tid="${cssq(tid)}"]`);
@@ -1836,7 +1835,6 @@ function updateEditor(){
     }
   });
 
-  /* เปอร์เซ็นต์ / ราคาล่าสุด */
   const pin = ed.querySelector('.in-pct');
   if (pin) pin.placeholder = dd && dd.pctAuto ? fmtP(dd.pctAuto) : 'อัตโนมัติ';
   const lpBtn = ed.querySelector('[data-act="lastprice"]');
@@ -1846,7 +1844,6 @@ function updateEditor(){
     lpBtn.textContent = `ล่าสุด ${fmtP(lp.val)}`;
   } else lpBtn.hidden = true;
 
-  /* กล่องคำนวณทันที */
   let out;
   if (!dd){
     out = `<div class="out-h"><span class="out-t">คำนวณทันที</span></div><p class="out-empty">กรอกน้ำหนักรวมเพื่อดูน้ำยางสุทธิ ยางแห้ง และเงินวันนี้</p>`;
@@ -1859,11 +1856,11 @@ function updateEditor(){
       line = `<span class="x">${fmt1(dd.dry)} × ${fmtP(dd.price)} · ทำงาน ${dd.sharerCount} คน · ได้ <b>~${fmt2(dd.each)}</b> บาท/คน</span>`;
       if (dd.deduct) line += `<span class="x ded">หักก่อนหาร${dd.deductNote ? ' ' + esc(dd.deductNote) : ''} ${fmt2(dd.deduct)}</span>`;
       if (dd.fixedTotal) line += `<span class="x" style="margin-top:0">จ่ายเหมา ${fmt2(dd.fixedTotal)}</span>`;
+      line += `<span class="x" style="margin-top:0">ยังไม่รวมประกัน (หักที่หน้าสรุปงวด)</span>`;
     } else {
       line = `<span class="x"><span class="nop">ยังไม่ใส่ราคา จึงยังคิดเงินไม่ได้</span></span>`;
     }
 
-    /* เงินรวมวันนี้ทั้งหมด + ค่าแรงรายคน */
     let team = '';
     if (dd.priced){
       const fixedMap = (e && e.fixed) || {};
@@ -1880,7 +1877,6 @@ function updateEditor(){
       </div>`;
     }
 
-    /* ปุ่มไฟ LED: ไปหน้าสรุปงวด (สรุปรายวีค) */
     const goBtn = `<button type="button" class="ledbtn" data-act="gosummary"><i class="led" aria-hidden="true"></i><span>สรุปรายวีค</span>${ic('chevR', 18)}</button>`;
 
     out = `<div class="out-h"><span class="out-t">คำนวณทันที</span>${stampHTML(e)}</div>
@@ -1897,7 +1893,6 @@ function updateEditor(){
   }
   ed.querySelector('#edOut').innerHTML = out;
 
-  /* ทีมงานวันนี้ */
   const offList = dd ? dd.teamOff : offs;
   const fixed = (e && e.fixed) || {};
   ed.querySelector('#edPeople').innerHTML = rosterOf(pkOf(k)).map(m => {
@@ -1910,7 +1905,6 @@ function updateEditor(){
     return `<button type="button" class="pchip${isOff ? ' off' : ''}${isFx ? ' fx' : ''}" data-act="off" data-mid="${m.id}" aria-pressed="${isOff}" title="${isOff ? 'แตะเพื่อยกเลิกวันหยุด' : 'แตะเพื่อตั้งเป็นวันหยุด'}"><span class="pn">${esc(m.name)}${tagTxt}</span><span class="pv">${isOff ? 'หยุด' : (val ? fmt2(val) : '–')}</span></button>`;
   }).join('') || '<p class="hint">ยังไม่มีทีมงานในงวดนี้</p>';
 
-  /* สภาพอากาศ + ปุ่มลบ + ปุ่มวันหยุด */
   if (more){
     const wx = e && e.wx;
     more.querySelectorAll('#edWx [data-wx]').forEach(b => {
@@ -1935,7 +1929,6 @@ function renderDaily(){
   updateEditor();
   $('#dRoster').innerHTML = rosterHTML(d);
 
-  /* แจ้งเตือนเมื่อวันที่เลือกถูกล็อก (ครั้งเดียวต่อวัน) */
   const need = isHoliday(k) ? null : requiredDayFor(k);
   const tag = need ? k + '>' + need : '';
   if (need && tag !== lastLockToast) toast(lockMsg(need));
@@ -1971,7 +1964,6 @@ function scheduleScrollToOut(force){
   }, 380);
 }
 
-/* ----- เหตุการณ์ของแถบวัน ----- */
 const goDay = d => { dPeriodDate = d; renderDaily(); };
 $('#dPrevDay').onclick = () => goDay(addDays(dPeriodDate, -1));
 $('#dNextDay').onclick = () => goDay(addDays(dPeriodDate, 1));
@@ -1983,7 +1975,6 @@ $('#dStrip').addEventListener('click', ev => {
   goDay(fromKey(c.dataset.key));
 });
 
-/* ----- เหตุการณ์ของการ์ด ----- */
 const edRoot = () => $('#dEditor');
 const grossOf = tid => edRoot().querySelector(`.in-gross[data-tid="${cssq(tid)}"]`);
 const bucketOf = tid => edRoot().querySelector(`.in-bucket[data-tid="${cssq(tid)}"]`);
@@ -1992,7 +1983,6 @@ $('#dEditor').addEventListener('input', ev => {
   const inp = ev.target, f = inp.dataset.f; if (!f) return;
   const k = selKey();
 
-  /* กันบันทึก: ต้องกรอกวันก่อนหน้าก่อน / วันหยุด */
   const need = requiredDayFor(k);
   if (need || isHoliday(k)){
     inp.value = '';
@@ -2030,7 +2020,6 @@ $('#dEditor').addEventListener('input', ev => {
   } else {
     if (v) e[f] = v; else delete e[f];
   }
-  /* บันทึกวันเวลาที่เพิ่ม/แก้ไขข้อมูล */
   const nowTs = Date.now();
   if (Object.keys(e.rows).length){
     if (!e.addedAt) e.addedAt = nowTs;
@@ -2049,7 +2038,6 @@ $('#dEditor').addEventListener('change', ev => {
 $('#dEditor').addEventListener('click', ev => {
   const k = selKey();
 
-  /* ปุ่มของการ์ดล็อก / วันหยุด */
   const lb = ev.target.closest('[data-act="gofill"],[data-act="markhol"],[data-act="unhol"]');
   if (lb){
     const key = lb.dataset.key, act = lb.dataset.act;
@@ -2130,7 +2118,7 @@ function collectPeriod(date = curPeriodDate){
     days.push({ d, k, dd, st: statusOf(k, dd) });
   }
   const teamPer = {};
-  state.team.forEach(m => teamPer[m.id] = { days:0, shareDays:0, latex:0, penOut:0, penIn:0, extrasDetail:[], extraTotal:0, money:0 });
+  state.team.forEach(m => teamPer[m.id] = { days:0, shareDays:0, latex:0, penOut:0, penIn:0, extrasDetail:[], extraTotal:0, money:0, ins:0 });
 
   let work=0, off=0, hol=0, autoHol=0, fut=0, tGross=0, tBucket=0, tReal=0, tRnet=0, tDry=0,
       tMoney=0, tDeduct=0, tFixed=0, tLeft=0, tPen=0, pricedR=0, noPrice=0;
@@ -2199,9 +2187,29 @@ function collectPeriod(date = curPeriodDate){
     s.extraTotal = r2(s.extraTotal); s.money = r2(s.latex + s.extraTotal);
   });
 
+  /* ----- หักประกัน (หลังหารเงินแล้ว แบ่งหักตามสัดส่วนที่แต่ละคนได้) ----- */
+  const ins = insOf(pKey);
+  let tIns = 0, insBase = 0;
+  if (ins.on && ins.pct > 0){
+    const all = ins.mode === 'all';
+    insBase = r2(tMoney + (all ? totalExtra : 0));
+    const wOf = m => teamPer[m.id].latex + (all ? teamPer[m.id].extraTotal : 0);
+    const ms = state.team.filter(m => wOf(m) > 0);
+    const W = ms.reduce((a, m) => a + wOf(m), 0);
+    if (W > 0){
+      tIns = r2(insBase * ins.pct / 100);
+      let used = 0;
+      ms.forEach((m, i) => {
+        const v = i === ms.length - 1 ? r2(tIns - used) : r2(tIns * wOf(m) / W);
+        teamPer[m.id].ins = v; used = r2(used + v);
+        teamPer[m.id].money = r2(teamPer[m.id].money - v);
+      });
+    }
+  }
+
   const teamList = state.team.filter(m => roster.includes(m.id) || teamPer[m.id].days || teamPer[m.id].extraTotal);
   const tPaid = r2(teamList.reduce((a, m) => a + teamPer[m.id].money, 0));
-  return { p, pKey, roster, days, teamPer, teamList, work, off, hol, autoHol, fut,
+  return { p, pKey, ins, tIns, insBase, roster, days, teamPer, teamList, work, off, hol, autoHol, fut,
            tGross:r1(tGross), tBucket:r1(tBucket), tReal:r1(tReal), tRnet, tDry:r1(tDry),
            realPct: tGross ? r1(tReal / tGross * 100) : 0,
            bucketPct: tGross ? r1(tBucket / tGross * 100) : 0,
@@ -2287,6 +2295,47 @@ function syncPick(){
   });
 }
 
+/* ----- การ์ดหักประกัน (รายงวด) ----- */
+function insuranceHTML(P){
+  const i = P.ins, isDef = insIsDefault(P.pKey);
+  const seg = (attr, val, on, label) =>
+    `<button type="button" ${attr}="${val}" class="${on ? 'active' : ''}" aria-pressed="${on}">${label}</button>`;
+  return `<div class="extra-box">
+    <div class="bh" style="margin-bottom:10px">
+      <h3>หักประกัน${isDef ? '<span class="defbadge">ค่าเริ่มต้น</span>' : ''}${i.on && P.tIns ? `<small>${fmtP(i.pct)}% · ${fmt2(P.tIns)} บาท</small>` : ''}</h3>
+      <span class="hint">ตั้งค่าเฉพาะงวดนี้</span>
+    </div>
+    <div class="seg seg2">
+      ${seg('data-ins-on', '0', !i.on, 'ไม่หัก')}${seg('data-ins-on', '1', i.on, 'หักประกัน')}
+    </div>
+    ${i.on ? `
+    <p class="flabel" style="margin-top:12px">หักจาก</p>
+    <div class="seg seg2">
+      ${seg('data-ins-mode', 'rubber', i.mode === 'rubber', 'ค่ายางอย่างเดียว<small>ไม่รวมขี้ยาง</small>')}
+      ${seg('data-ins-mode', 'all', i.mode === 'all', 'ค่ายาง + ขี้ยาง<small>รวมรายได้เพิ่มเติม</small>')}
+    </div>
+    <label class="flabel" for="insPct" style="margin-top:12px">เปอร์เซ็นต์ประกัน</label>
+    <div class="add-row" style="margin-top:0">
+      <input id="insPct" class="inp" inputmode="decimal" value="${fmtP(i.pct)}" enterkeyhint="done" aria-label="เปอร์เซ็นต์ประกัน">
+      <button type="button" class="btn" data-act="inspct">บันทึก</button>
+    </div>
+    <p class="hint" style="margin-top:8px">คิดจาก ${fmt2(P.insBase)} บาท × ${fmtP(i.pct)}% = ${fmt2(P.tIns)} บาท · แบ่งหักตามสัดส่วนที่แต่ละคนได้</p>` : ''}
+    ${isDef ? '<p class="hint" style="margin-top:8px">งวดนี้ใช้ค่าเริ่มต้นจากหน้าตั้งค่า ถ้าแก้ตรงนี้จะบันทึกเฉพาะงวดนี้</p>' : ''}
+  </div>`;
+}
+$('#insuranceSection').addEventListener('click', ev => {
+  const pk = toKey(getPeriod(curPeriodDate).start);
+  const on = ev.target.closest('[data-ins-on]');
+  if (on){ setIns(pk, { on: on.dataset.insOn === '1' }); return; }
+  const md = ev.target.closest('[data-ins-mode]');
+  if (md){ setIns(pk, { mode: md.dataset.insMode }); return; }
+  if (ev.target.closest('[data-act="inspct"]')){
+    const v = parseNum($('#insPct').value);
+    if (!v || v > 100){ toast('ใส่เปอร์เซ็นต์ 0–100'); return; }
+    setIns(pk, { pct: v }); toast(`ตั้งประกันเป็น ${fmtP(v)}% แล้ว`);
+  }
+});
+
 function renderPeriod(){
   const P = collectPeriod(); const { p, days, teamPer, teamList } = P;
   $('#periodLabel').innerHTML = `<b>${thShort(p.start)} – ${thShort(p.end)}</b><small>ตัดวีควันที่ ${p.end.getDate()} ${TH_M_FULL[p.end.getMonth()]} ${p.end.getFullYear()+543} (${days.length} วัน)</small>`;
@@ -2318,6 +2367,11 @@ function renderPeriod(){
     const dedLine = P.tDeduct
       ? incomeLine(ic('minus', 16), `หักก่อนหาร${P.deductNotes.length ? ' (' + esc(P.deductNotes.join(', ')) + ')' : ''}`, `−${fmt2(P.tDeduct)}`, 'ded') : '';
 
+    const insLine = P.tIns
+      ? incomeLine(ic('minus', 16), `หักประกัน ${fmtP(P.ins.pct)}%`, `−${fmt2(P.tIns)}`, 'ded',
+          `<span class="per">${INS_MODE[P.ins.mode]} · คิดจาก ${fmt2(P.insBase)} บาท</span>`)
+      : '';
+
     const maxDays = Math.max(0, ...teamList.map(m => teamPer[m.id].days));
 
     const crewLines = teamList.map(m => {
@@ -2325,7 +2379,8 @@ function renderPeriod(){
       const avg = s.days ? `<small>วันละ ${fmt2(r2(s.latex / s.days))}</small>` : '';
       const base = r2(s.latex + s.penOut - s.penIn);
       const penRows = (s.penOut ? `<div class="ded"><dt>ถูกหัก</dt><dd>−${fmt2(s.penOut)}</dd></div>` : '')
-                    + (s.penIn ? `<div class="gain"><dt>ได้จากที่หัก</dt><dd>+${fmt2(s.penIn)}</dd></div>` : '');
+                    + (s.penIn ? `<div class="gain"><dt>ได้จากที่หัก</dt><dd>+${fmt2(s.penIn)}</dd></div>` : '')
+                    + (s.ins ? `<div class="ded"><dt>หักประกัน</dt><dd>−${fmt2(s.ins)}</dd></div>` : '');
       const exMap = new Map();
       s.extrasDetail.forEach(ed => {
         const k = (ed.own ? '1|' : '0|') + ed.name;
@@ -2365,8 +2420,9 @@ function renderPeriod(){
         </div>
         <div class="slip-body">
           <ul class="income">
-            ${incomeLine(ic('box', 16), `จากยางแห้ง ${fmt1(P.tDry)} กก.`, fmt2(P.tMoney))}
+            ${incomeLine(ic('box', 16), 'ค่าราคายางสด', fmt2(P.tMoney), '', `<span class="per">ยางแห้ง ${fmt1(P.tDry)} กก. · ก่อนหักประกัน ไม่รวมขี้ยาง</span>`)}
             ${dedLine}
+            ${insLine}
             ${sharedLines}
             ${personalLine}
           </ul>
@@ -2379,8 +2435,8 @@ function renderPeriod(){
   }
 
   $('#extraIncomeSection').innerHTML = extraSectionHTML(P);
+  $('#insuranceSection').innerHTML = insuranceHTML(P);
 
-  /* ----- รายการหักรายคน ----- */
   $('#penaltySection').innerHTML = P.penDays.length ? `
     <div class="extra-box">
       <div class="bh" style="margin-bottom:8px">
@@ -2422,8 +2478,9 @@ function renderPeriod(){
       <h3 class="stats-h">เงิน</h3>
       <dl>
         <div><dt>ราคาเฉลี่ย</dt><dd>${P.avgPrice ? fmtP(P.avgPrice) : '–'}<small>บาท/กก.</small></dd></div>
-        <div class="total"><dt>เงินจากยางงวดนี้</dt><dd class="money">${fmt2(P.tMoney)}<small>บาท</small></dd></div>
+        <div class="total"><dt>ค่าราคายางสด<small>ก่อนหักประกัน ไม่รวมขี้ยาง</small></dt><dd class="money">${fmt2(P.tMoney)}<small>บาท</small></dd></div>
         ${P.tDeduct ? `<div class="minus"><dt>หักก่อนหาร${P.deductNotes.length ? `<small>${esc(P.deductNotes.join(', '))}</small>` : ''}</dt><dd>− ${fmt2(P.tDeduct)}<small>บาท</small></dd></div>` : ''}
+        ${P.tIns ? `<div class="minus"><dt>หักประกัน ${fmtP(P.ins.pct)}%<small>${INS_MODE[P.ins.mode]}</small></dt><dd>− ${fmt2(P.tIns)}<small>บาท</small></dd></div>` : ''}
         ${P.tFixed ? `<div><dt>จ่ายเหมา</dt><dd>${fmt2(P.tFixed)}<small>บาท</small></dd></div>` : ''}
         ${P.tPen ? `<div><dt>หักรายคน (แบ่งให้คนอื่นแล้ว)</dt><dd>${fmt2(P.tPen)}<small>บาท</small></dd></div>` : ''}
         ${extraStatLines}
@@ -2629,11 +2686,11 @@ $('#csvBtn').onclick = () => {
   const rows = [];
   rows.push([`งวด ${thShort(p.start)} - ${thShort(p.end)}`]);
 
-  rows.push(['ชื่อ', ...dayCols, 'วันที่ทำ', 'ค่ายาง(ก่อนหัก)', 'ถูกหัก', 'ได้จากที่หัก', 'ค่ายางสุทธิ', 'รายได้เพิ่ม', 'รวม(บาท)']);
+  rows.push(['ชื่อ', ...dayCols, 'วันที่ทำ', 'ค่ายา(ก่อนหัก)', 'ถูกหัก', 'ได้จากที่หัก', 'ค่ายางสุทธิ', 'รายได้เพิ่ม', 'หักประกัน', 'รวม(บาท)'].map(h => h === 'ค่ายา(ก่อนหัก)' ? 'ค่ายาง(ก่อนหัก)' : h));
   teamList.forEach(m => {
     const s = teamPer[m.id];
     rows.push([m.name, ...days.map(x => work(x) ? (x.dd.teamOff.includes(m.id) ? 'หยุด' : (x.dd.teamPer[m.id] || 0)) : (x.st === 'hol' || x.st === 'auto' ? 'วันหยุด' : '')),
-      s.days, r2(s.latex + s.penOut - s.penIn), s.penOut || '', s.penIn || '', s.latex, s.extraTotal, s.money]);
+      s.days, r2(s.latex + s.penOut - s.penIn), s.penOut || '', s.penIn || '', s.latex, s.extraTotal, s.ins || '', s.money]);
   });
 
   if (P.extras.length){
@@ -2646,6 +2703,11 @@ $('#csvBtn').onclick = () => {
       rows.push([`  รวมของ ${memberName(g.id)}`, '', g.total, g.total]);
     });
     rows.push(['รวมรายได้เพิ่มเติมทั้งหมด', '', P.totalExtra]);
+  }
+
+  if (P.tIns){
+    rows.push([]);
+    rows.push(['หักประกัน', `${P.ins.pct}%`, INS_MODE[P.ins.mode], 'คิดจาก', P.insBase, 'ยอดประกัน', P.tIns]);
   }
 
   if (P.penDays.length){
@@ -2664,10 +2726,11 @@ $('#csvBtn').onclick = () => {
   rows.push(['เปอร์เซ็นต์ (%)',      ...days.map(x => work(x) ? x.dd.pct : ''), '', P.avgPct || '']);
   rows.push(['ยางแห้ง (กก.)',       ...days.map(x => work(x) ? x.dd.dry : ''), '', P.tDry]);
   rows.push(['ราคา (บาท/กก.)',      ...days.map(x => work(x) ? (x.dd.price || '') : ''), '', P.avgPrice || '']);
-  rows.push(['เงินรวม (บาท)',       ...days.map(x => pr(x) ? x.dd.money : ''), '', P.tMoney]);
+  rows.push(['ค่าราคายางสด (บาท)',   ...days.map(x => pr(x) ? x.dd.money : ''), '', P.tMoney]);
   rows.push(['หักก่อนหาร (บาท)',    ...days.map(x => pr(x) && x.dd.deduct ? x.dd.deduct : ''), '', P.tDeduct]);
   rows.push(['จ่ายเหมา (บาท)',       ...days.map(x => pr(x) && x.dd.fixedTotal ? x.dd.fixedTotal : ''), '', P.tFixed]);
   rows.push(['คนละ (บาท)',          ...days.map(x => pr(x) && x.dd.sharerCount ? x.dd.each : ''), '', '']);
+  rows.push(['หักประกัน (บาท)',      ...days.map(() => ''), '', P.tIns]);
   rows.push(['ทีมได้รับรวม', ...days.map(() => ''), '', P.tPaid]);
 
   const csv = '\uFEFF' + rows.map(r => r.map(cell).join(',')).join('\r\n');
@@ -2677,7 +2740,6 @@ $('#csvBtn').onclick = () => {
 /* ================= แท็บเปรียบเทียบ ================= */
 let cmpA = '', cmpB = '';
 
-/* ชื่องวด เช่น "งวดเดือน 11 วีคที่ 1 (69)" นับจากวันตัดวีคที่งวดนั้นสิ้นสุด */
 function cmpLabel(pk){
   const p = getPeriod(fromKey(pk)), e = p.end;
   const dim = new Date(e.getFullYear(), e.getMonth()+1, 0).getDate();
@@ -2703,7 +2765,6 @@ function cmpEnsure(keys){
 function cmpCardHTML(P, tag, cls, ids, isWin){
   const lab = cmpLabel(P.pKey);
   const side = tag === 'A' ? 'ฝั่งซ้าย' : 'ฝั่งขวา';
-  /* ใช้รายชื่อชุดเดียวกันทั้ง 2 ฝั่ง ให้แต่ละคนอยู่บรรทัดตรงกัน */
   const members = ids.map(m => {
     const s = P.teamPer[m.id], v = s ? s.money : 0;
     return `<li class="${v ? '' : 'zero'}"><i class="od"></i><span class="nm">${esc(m.name)}</span>`
@@ -2732,8 +2793,9 @@ function cmpCardHTML(P, tag, cls, ids, isWin){
         <div class="r"><span>หยุด</span><b>${P.hol}<small>วัน</small></b></div>
         <div class="c"><span>น้ำยางได้จริง</span><b>${fmt1(P.tReal)}<small>กก.</small></b></div>
         <div class="g"><span>ยางแห้ง</span><b>${fmt1(P.tDry)}<small>กก.</small></b></div>
-        <div class="m"><span>เงินจากยาง</span><b>${fmt2(P.tMoney)}<small>บาท</small></b></div>
+        <div class="m"><span>ค่าราคายางสด</span><b>${fmt2(P.tMoney)}<small>บาท</small></b></div>
         <div class="m"><span>รายได้เพิ่มเติม</span><b>${fmt2(P.totalExtra)}<small>บาท</small></b></div>
+        <div class="r"><span>หักประกัน</span><b>${fmt2(P.tIns)}<small>บาท</small></b></div>
       </div>
     </div>
   </article>`;
@@ -2761,7 +2823,6 @@ function cmpShort(pk){
   const i = state.settings.cutoffs.findIndex(c => Math.min(c, dim) === e.getDate());
   return { top: `${TH_M[e.getMonth()]} ว.${(i < 0 ? 0 : i) + 1}`, sub: beYY(e) };
 }
-/* ทุกงวดต่อเนื่อง ตั้งแต่งวดแรกถึงงวดล่าสุด */
 function cmpSeries(){
   const ks = cmpKeys();
   if (!ks.length) return [];
@@ -2787,7 +2848,6 @@ function cmpChartHTML(S){
   const cx = i => padL + i * slot + slot / 2;
   const tag = pk => pk === cmpA ? ' a' : (pk === cmpB ? ' b' : '');
 
-  /* เส้นกริด */
   let grid = '';
   for (let t = 0; t <= 4; t++){
     const v = nice * t / 4, yy = y(v);
@@ -2795,7 +2855,6 @@ function cmpChartHTML(S){
     if (t) grid += `<text class="kgt" x="2" y="${(yy - 3).toFixed(1)}">${kShort(v)}</text>`;
   }
 
-  /* พื้นหลังคอลัมน์ A/B + ป้ายแกน X */
   let cols = '', labs = '';
   S.forEach((s, i) => {
     const t = tag(s.pk), lb = cmpShort(s.pk);
@@ -2804,7 +2863,6 @@ function cmpChartHTML(S){
           + `<text class="kxs${t}" x="${cx(i)}" y="${H - 10}">${t === ' a' ? 'A·' : t === ' b' ? 'B·' : ''}${lb.sub}</text>`;
   });
 
-  /* แท่ง หรือ เส้น */
   let marks = '';
   if (cmpChartKind === 'bar'){
     const bw = slot - 22;
@@ -2825,7 +2883,6 @@ function cmpChartHTML(S){
     });
   }
 
-  /* เส้นค่าเฉลี่ย (เฉพาะงวดที่มีรายได้) */
   const wk = S.filter(s => s.paid > 0);
   const avg = wk.length ? wk.reduce((a, s) => a + s.paid, 0) / wk.length : 0;
   if (avg){
@@ -2834,11 +2891,9 @@ function cmpChartHTML(S){
            + `<text class="kavgt" x="${W - 4}" y="${(ya - 4).toFixed(1)}" text-anchor="end">เฉลี่ย ${kShort(avg)}</text>`;
   }
 
-  /* พื้นที่แตะ */
   const hits = S.map((s, i) =>
     `<rect class="khit" data-pk="${s.pk}" x="${padL + i * slot}" y="0" width="${slot}" height="${H}"><title>${esc(cmpLabel(s.pk).name)}: ${fmt2(s.paid)} บาท</title></rect>`).join('');
 
-  /* สรุปตัวเลข */
   const hi = wk.length ? wk.reduce((a, s) => s.paid > a.paid ? s : a, wk[0]) : null;
   const lo = wk.length ? wk.reduce((a, s) => s.paid < a.paid ? s : a, wk[0]) : null;
   const total = r2(S.reduce((a, s) => a + s.paid, 0));
@@ -2885,7 +2940,6 @@ function renderCompare(){
   const same = cmpA === cmpB;
   const d = r2(B.tPaid - A.tPaid);
 
-  /* สรุปผู้ชนะ */
   let win;
   if (same){
     win = `<div class="cmpwin eq"><i class="led"></i><p>เลือกงวดเดียวกันอยู่ ลองเลือกคนละงวดเพื่อเปรียบเทียบ</p></div>`;
@@ -2899,7 +2953,6 @@ function renderCompare(){
 
   const ids = state.team.filter(m => A.teamList.some(x => x.id === m.id) || B.teamList.some(x => x.id === m.id));
 
-  /* ตารางเทียบ (กระชับ ข้อมูลครบ) */
   const memRows = ids.map(m => cmpRow(esc(m.name), A.teamPer[m.id].money, B.teamPer[m.id].money, fmt2)).join('');
   const table = `<div class="cmpbox cmptbl">
     <div class="bh"><h3>ตารางเทียบ</h3><span class="hint">ผลต่าง = B − A</span></div>
@@ -2909,7 +2962,8 @@ function renderCompare(){
       <tbody>
         <tr class="sec"><td colspan="4">เงิน (บาท)</td></tr>
         ${cmpRow('ทีมได้รับรวม', A.tPaid, B.tPaid, fmt2)}
-        ${cmpRow('เงินจากยาง', A.tMoney, B.tMoney, fmt2)}
+        ${cmpRow('ค่าราคายางสด', A.tMoney, B.tMoney, fmt2)}
+        ${cmpRow('หักประกัน', A.tIns, B.tIns, fmt2, '', false)}
         ${cmpRow('รายได้เพิ่มเติม', A.totalExtra, B.totalExtra, fmt2)}
         ${cmpRow('ราคาเฉลี่ย/กก.', A.avgPrice, B.avgPrice, fmt2)}
         ${memRows ? `<tr class="sec"><td colspan="4">เงินแบ่งรายคน (บาท)</td></tr>${memRows}` : ''}
@@ -2923,7 +2977,6 @@ function renderCompare(){
     </table>
   </div>`;
 
-  /* กราฟทุกงวด */
   const S = cmpSeries();
 
   $('#cmpResult').innerHTML = `${win}
@@ -2934,7 +2987,6 @@ function renderCompare(){
     <div style="margin-top:16px">${table}</div>
     <div style="margin-top:16px">${cmpChartHTML(S)}</div>`;
 
-  /* เลื่อนกราฟให้งวด B อยู่กลางจอ */
   requestAnimationFrame(() => {
     const sc = $('#cmpResult .cscroll'); if (!sc) return;
     let i = S.findIndex(s => s.pk === cmpB); if (i < 0) i = S.length - 1;
@@ -2942,7 +2994,6 @@ function renderCompare(){
   });
 }
 
-/* แตะปุ่มสลับกราฟ / แตะแท่งเพื่อตั้งเป็นงวด B */
 $('#cmpResult').addEventListener('click', ev => {
   const kb = ev.target.closest('[data-kind]');
   if (kb){
@@ -2960,6 +3011,50 @@ $('#cmpSelA').addEventListener('change', ev => { cmpA = ev.target.value; renderC
 $('#cmpSelB').addEventListener('change', ev => { cmpB = ev.target.value; renderCompare(); });
 
 /* ================= หน้าตั้งค่า ================= */
+function insDefaultHTML(){
+  const d = insDefault();
+  const seg = (attr, val, on, label) =>
+    `<button type="button" ${attr}="${val}" class="${on ? 'active' : ''}" aria-pressed="${on}">${label}</button>`;
+  return `<h3>หักประกัน (ค่าเริ่มต้นงวดใหม่)</h3>
+    <p class="help">งวดที่ยังไม่เคยตั้งค่าเอง จะใช้ค่านี้อัตโนมัติ · งวดที่ตั้งเองแล้วไม่เปลี่ยนตาม · ปรับรายงวดได้ที่หน้า “สรุปงวด”</p>
+    <div class="seg seg2">
+      ${seg('data-dins-on', '1', d.on, 'หักอัตโนมัติ')}${seg('data-dins-on', '0', !d.on, 'ไม่หัก')}
+    </div>
+    ${d.on ? `
+    <p class="flabel" style="margin-top:12px">หักจาก</p>
+    <div class="seg seg2">
+      ${seg('data-dins-mode', 'rubber', d.mode === 'rubber', 'ค่ายางอย่างเดียว<small>ไม่รวมขี้ยาง</small>')}
+      ${seg('data-dins-mode', 'all', d.mode === 'all', 'ค่ายาง + ขี้ยาง<small>รวมรายได้เพิ่มเติม</small>')}
+    </div>
+    <label class="flabel" for="dinsPct" style="margin-top:12px">เปอร์เซ็นต์ประกัน</label>
+    <div class="add-row" style="margin-top:0">
+      <input id="dinsPct" class="inp" inputmode="decimal" value="${fmtP(d.pct)}" enterkeyhint="done" aria-label="เปอร์เซ็นต์ประกันเริ่มต้น">
+      <button type="button" class="btn" data-act="dinspct">บันทึก</button>
+    </div>` : ''}`;
+}
+$('#insDefaultBox').addEventListener('click', ev => {
+  const s = state.settings;
+  if (!s.insDefault) s.insDefault = { ...DEFAULT_INS };
+  const on = ev.target.closest('[data-dins-on]');
+  if (on){
+    s.insDefault.on = on.dataset.dinsOn === '1';
+    saveState(); $('#insDefaultBox').innerHTML = insDefaultHTML();
+    toast(s.insDefault.on ? 'เปิดหักประกันอัตโนมัติสำหรับงวดใหม่แล้ว' : 'ปิดหักประกันอัตโนมัติแล้ว');
+    return;
+  }
+  const md = ev.target.closest('[data-dins-mode]');
+  if (md){
+    s.insDefault.mode = md.dataset.dinsMode === 'all' ? 'all' : 'rubber';
+    saveState(); $('#insDefaultBox').innerHTML = insDefaultHTML(); return;
+  }
+  if (ev.target.closest('[data-act="dinspct"]')){
+    const v = parseNum($('#dinsPct').value);
+    if (!v || v > 100){ toast('ใส่เปอร์เซ็นต์ 0–100'); return; }
+    s.insDefault.pct = v; saveState(); $('#insDefaultBox').innerHTML = insDefaultHTML();
+    toast(`ตั้งค่าเริ่มต้นประกันเป็น ${fmtP(v)}% แล้ว`);
+  }
+});
+
 function renderSettings(){
   const box = $('#teamList'); box.innerHTML = '';
   state.team.forEach((m,i) => {
@@ -2977,6 +3072,7 @@ function renderSettings(){
       </div>`;
     box.appendChild(div);
   });
+  $('#insDefaultBox').innerHTML = insDefaultHTML();
   $('#cutoffInput').value = state.settings.cutoffs.join(', ');
   $('#pctDivInput').value = fmtP(pctDiv());
 
@@ -3071,10 +3167,11 @@ async function checkRemoteUpdate(){
         const ae = document.activeElement;
         const typingExtra = ae && ae.id === 'extraAmount' && ae.value;
         const typingDaily = ae && ae.tagName === 'INPUT' && ae.closest && ae.closest('#dEditor');
+        const typingIns = ae && (ae.id === 'insPct' || ae.id === 'dinsPct');
         if ($('#tab-daily').classList.contains('active') && !typingDaily) renderDaily();
-        if ($('#tab-period').classList.contains('active') && !typingExtra) renderPeriod();
+        if ($('#tab-period').classList.contains('active') && !typingExtra && !typingIns) renderPeriod();
         if ($('#tab-compare').classList.contains('active')) renderCompare();
-        if ($('#tab-settings').classList.contains('active')) renderSettings();
+        if ($('#tab-settings').classList.contains('active') && !typingIns) renderSettings();
         toast('อัปเดตข้อมูลอัตโนมัติจากเครื่องอื่นแล้ว!');
       }
     }
@@ -3179,7 +3276,7 @@ $('#saveCutoff').onclick = () => {
   const nums = [...new Set(($('#cutoffInput').value.match(/\d+/g) || []).map(Number).filter(n => n >= 1 && n <= 31))].sort((a,b) => a-b);
   if (!nums.length) return toast('กรุณาใส่วันที่ 1–31 เช่น 8, 25');
   state.settings.cutoffs = nums; saveState(); renderSettings();
-  toast('ตั้งวันตัดวีคเรียบร้อย (ถ้าเปลี่ยนวันตัด ควรตรวจ “ทีมงานงวดนี้” อีกครั้ง)');
+  toast('ตั้งวันตัดวีคเรียบร้อย (ถ้าเปลี่ยนวันตัด ควรตรวจ “ทีมงานงวดนี้” และ “หักประกัน” อีกครั้ง)');
 };
 $('#backupBtn').onclick = () => {
   download(`สำรองน้ำยาง_${todayKey()}.json`, JSON.stringify(state, null, 2), 'application/json');
@@ -3250,4 +3347,3 @@ if (localStorage.getItem(SYNC_KEY_STORE)){
 </script>
 </body>
 </html>
-
