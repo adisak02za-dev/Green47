@@ -2243,16 +2243,17 @@ function collectPeriod(date = curPeriodDate){
     const wOf = m => teamPer[m.id].latex;
     const ms = state.team.filter(m => wOf(m) > 0);
     const W = ms.reduce((a, m) => a + wOf(m), 0);
-    if (W > 0){
-      tIns = r2(insBase * ins.pct / 100);
+        if (W > 0){
+      /* ปัดยอดประกันขึ้นเป็นบาทเต็ม (เศษเท่าไรก็ปัดขึ้น เช่น 300.75 → 301) */
+      tIns = Math.ceil(r2(insBase * ins.pct / 100) - 1e-9);
       let used = 0;
       ms.forEach((m, i) => {
-        const v = i === ms.length - 1 ? r2(tIns - used) : r2(tIns * wOf(m) / W);
-        teamPer[m.id].ins = v; used = r2(used + v);
+        /* แบ่งหักเป็นบาทเต็มตามสัดส่วน คนสุดท้ายรับส่วนที่เหลือ ผลรวมจึงตรงกับ tIns */
+        const v = i === ms.length - 1 ? tIns - used : Math.round(tIns * wOf(m) / W);
+        teamPer[m.id].ins = v; used += v;
         teamPer[m.id].money = r2(teamPer[m.id].money - v);
       });
     }
-  }
 
   const teamList = state.team.filter(m => roster.includes(m.id) || teamPer[m.id].days || teamPer[m.id].extraTotal);
   const tPaid = r2(teamList.reduce((a, m) => a + teamPer[m.id].money, 0));
