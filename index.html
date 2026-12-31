@@ -1460,7 +1460,6 @@ function splitMoney(money, e, key){
       teamPer[last.id] += left;
       left = 0;
     }
-  }
   return { teamPer, teamOff: offIds, sharers: sharers.map(m => m.id), sharerCount:n,
            deduct, deductNote: e.deductNote || '', fixedTotal, pool, each, left, penOut, penIn, penList };
 }
