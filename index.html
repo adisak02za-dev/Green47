@@ -606,56 +606,6 @@
   .tscroll,.tscroll *{touch-action:pan-x pan-y}
   .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 
-  /* ปุ่มขยายตารางเต็มจอ */
-  .widebtn{margin-left:auto;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px 0 11px;
-    border-radius:13px;border:1px solid var(--edge);color:var(--cyan);white-space:nowrap;
-    background:linear-gradient(180deg,rgba(103,212,245,.18),rgba(103,212,245,.07));
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 18px -14px var(--glow-c);
-    font:600 13px var(--f-body);transition:transform .12s ease,box-shadow .15s ease,background .15s ease,color .15s ease}
-  .widebtn{flex:none;max-width:52vw}
-  .widebtn .wic{display:inline-flex;line-height:0}
-  .widebtn svg{width:18px;height:18px}
-  .widebtn .wt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .widebtn .wic-min{display:none}
-  .widebtn:active{transform:scale(.96)}
-  @media (max-width:640px){
-    .tcard-h{gap:6px 10px;align-items:center}
-    .tcard-h h3{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .tcard-h .hint{order:3;flex-basis:100%;margin:2px 0 0;font-size:11.5px;line-height:1.45}
-    .widebtn{margin-left:0}
-  }
-
-  body.wide-lock{overflow:hidden}
-  .tcard.wide{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:90;border-radius:0;border:0;overflow-y:auto;
-    box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
-    background:radial-gradient(90% 42% at 50% -12%,rgba(56,189,248,.16),transparent 72%),linear-gradient(180deg,var(--ground) 0%,var(--ground-2) 100%);
-    padding:0 12px calc(28px + var(--safe-b))}
-  .tcard.wide .tcard-h{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;
-    padding:max(12px,env(safe-area-inset-top)) 2px 12px;background:linear-gradient(180deg,var(--ground) 76%,transparent);
-    border-bottom:1px solid var(--line-2);backdrop-filter:blur(14px) saturate(140%)}
-  .tcard.wide h3{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 17px/1.35 var(--f-disp)}
-  .tcard.wide .hint{display:none}
-  .tcard.wide .widebtn{margin-left:0;flex:none;background:var(--btn-grad);color:var(--on-accent);border-color:transparent;
-    box-shadow:0 8px 22px -10px var(--glow-c),inset 0 1px 0 rgba(255,255,255,.35)}
-  .tcard.wide .widebtn .wic-min{display:inline-flex}
-  .tcard.wide .widebtn .wic-max{display:none}
-  .tcard.wide .tscroll{max-height:calc(100vh - 88px);max-height:calc(100dvh - 88px);margin:10px auto 0;max-width:1160px;
-    padding:10px;background:var(--surface);border:1px solid var(--line-2);border-radius:18px;box-shadow:var(--shadow);overflow:auto}
-  .tcard.wide .dtable{min-width:max-content;font-size:13.5px}
-  .tcard.wide .dtable th,.tcard.wide .dtable td{padding:10px 12px}
-  .tcard.wide .dtable thead th{position:sticky;top:0;z-index:4}
-  .tcard.wide tbody tr:nth-child(even) td{background:rgba(125,211,252,.035)}
-  .tcard.wide tbody tr:hover td{background:var(--cyan-tint)}
-  .tcard.wide .r-gap td{background:var(--panel-2)}
-  .tcard.wide .r-gap .gap-in b{font-size:14px}
-  .tcard.wide .c-day{background:var(--panel)}
-  .tcard.wide .c-note{min-width:210px}
-  @media print{
-    .tcard.wide{position:static;overflow:visible;background:var(--ground);padding:0}
-    body.wide-lock{overflow:visible}
-    .tcard.wide .tscroll{max-height:none;margin:0;max-width:none;padding:0;border:0;box-shadow:none;overflow:visible}
-  }
-
   .dtable{width:100%;min-width:max-content;border-collapse:separate;border-spacing:0;font:400 14.5px var(--f-num);font-variant-numeric:tabular-nums}
   .dtable th,.dtable td{padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:left;vertical-align:middle;font-weight:400}
   .dtable thead th{background:var(--thead);color:var(--ink-2);font:500 13px/1.3 var(--f-body);padding-top:10px;padding-bottom:10px}
@@ -972,11 +922,6 @@
       <div class="tcard-h">
         <h3><span data-icon="table"></span>ตารางรายวัน</h3>
         <span class="hint no-print">แตะแถวเพื่อแก้ · แตะยอดเงินเพื่อตั้งหยุด · เลื่อนซ้าย-ขวา</span>
-        <button type="button" class="widebtn no-print" id="dayWideBtn" aria-pressed="false">
-          <span class="wic wic-max" data-icon="max" aria-hidden="true"></span>
-          <span class="wic wic-min" data-icon="min" aria-hidden="true"></span>
-          <span class="wt">เต็มจอ</span>
-        </button>
       </div>
       <div class="tscroll"><table class="dtable" id="dayList"></table></div>
     </div>
@@ -1142,9 +1087,7 @@ const PATHS = {
   rain:'<path d="M7 14a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 8 3.5 3.5 0 0 1 18 15H7"/><path d="M9 18l-1 3M13 18l-1 3M17 18l-1 3"/>',
   undo:'<path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5"/><path d="M4 4v4.5h4.5"/>',
   lock:'<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/>',
-  pause:'<circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/>',
-  max:'<path d="M8.5 4H4v4.5M15.5 4H20v4.5M8.5 20H4v-4.5M15.5 20H20v-4.5"/>',
-  min:'<path d="M4 8.5h4.5V4M20 8.5h-4.5V4M4 15.5h4.5V20M20 15.5h-4.5V20"/>'
+  pause:'<circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/>'
 };
 const ic = (name, size = 22) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[name]}</svg>`;
 document.querySelectorAll('[data-icon]').forEach(el => { el.insertAdjacentHTML('afterbegin', ic(el.dataset.icon, el.classList.contains('mark') ? 24 : (el.classList.contains('login-logo') ? 30 : 22))); });
@@ -1187,7 +1130,6 @@ const r2 = x => Math.round(x*100)/100;
 const floorB = x => Math.floor(x + 1e-6);
 const fmt1 = n => Number(n).toLocaleString('en-US',{minimumFractionDigits:1, maximumFractionDigits:1});
 const fmt2 = n => Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
-const fmtB = n => Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtP = n => Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
 const parseNum = v => { const n = parseFloat(String(v ?? '').replace(/,/g,'')); return isFinite(n) && n > 0 ? n : 0; };
 const newId = () => 't' + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
@@ -1489,26 +1431,33 @@ function splitMoney(money, e, key){
   const teamPer = {}, penOut = {}, penIn = {}, penList = [];
   fixedMembers.forEach(m => teamPer[m.id] = parseNum(fixed[m.id]));
   const n = sharers.length;
-  let each = 0, left = n ? 0 : pool;
+  let each = 0, left = pool;
   if (n){
-    /* หารค่ายางเป็นสตางค์: ปัดเศษลงที่ 1 สตางค์ แล้วแจกเศษให้คนสุดท้าย ผลรวมจึงตรงพูล */
-    const totalCents = Math.round(pool * 100);
-    const eachCents = Math.floor(totalCents / n);
-    const remCents = totalCents - eachCents * n;
-    each = r2(pool / n);
-    sharers.forEach((m, i) => {
-      const cents = eachCents + (i === n - 1 ? remCents : 0);
-      teamPer[m.id] = r2(cents / 100);
+    const base = pool / n;
+    each = floorB(base);
+    const P = sharers.reduce((a,m) => a + parseNum(pen[m.id]), 0);
+    let used = 0;
+    sharers.forEach(m => {
+      const p = parseNum(pen[m.id]);
+      const v = n > 1 ? base - p + (P - p) / (n - 1) : base;
+      teamPer[m.id] = Math.max(0, floorB(v));
+      used += teamPer[m.id];
     });
     if (n > 1){
       sharers.forEach(m => {
         const p = parseNum(pen[m.id]); if (!p) return;
         const to = sharers.filter(o => o.id !== m.id);
-        const share = r2(p / (n - 1));
-        penOut[m.id] = r2((penOut[m.id] || 0) + p);
-        to.forEach(o => penIn[o.id] = r2((penIn[o.id] || 0) + share));
+        const share = p / (n - 1);
+        penOut[m.id] = (penOut[m.id] || 0) + p;
+        to.forEach(o => penIn[o.id] = (penIn[o.id] || 0) + share);
         penList.push({ id:m.id, amount:p, to:to.map(o => o.id), each:share });
       });
+    }
+    left = r2(pool - used);
+    if (left > 0){
+      const penalized = sharers.find(m => parseNum(pen[m.id]));
+      const last = penalized || sharers[sharers.length - 1];
+      if (last){ teamPer[last.id] = r2(teamPer[last.id] + left); left = 0; }
     }
   }
   return { teamPer, teamOff: offIds, sharers: sharers.map(m => m.id), sharerCount:n,
@@ -1532,7 +1481,7 @@ function dayData(key){
   const scrap = scrapW && scrapP ? r2(scrapW * scrapP) : 0;
   const dry = pct ? dryOf(rnet, pct) : 0;
   const priced = !!(pct && price);
-  const money = priced ? r2(dry * price) : 0;
+  const money = priced ? floorB(dry * price) : 0;
   return { gross, bucket, net, rnet, real:net, count, per,
            pct, pctAuto, pctManual:!!pctManual, dry, price, priced, money, scrapW, scrapP, scrap, ...splitMoney(money, e, key) };
 }
@@ -1936,7 +1885,7 @@ function updateEditor(){
       : `${fmt1(dd.rnet)} ÷ ${fmt1(dd.gross)} × 100 ÷ ${fmtP(pctDiv())} = ${fmtP(dd.pct)}%`;
     let line = '';
     if (dd.priced){
-      line = `<span class="x">${fmt1(dd.dry)} × ${fmtP(dd.price)} · ทำงาน ${dd.sharerCount} คน · ได้ <b>~${fmtB(dd.each)}</b> บาท/คน</span>`;
+      line = `<span class="x">${fmt1(dd.dry)} × ${fmtP(dd.price)} · ทำงาน ${dd.sharerCount} คน · ได้ <b>~${fmt2(dd.each)}</b> บาท/คน</span>`;
       if (dd.deduct) line += `<span class="x ded">หักก่อนหาร${dd.deductNote ? ' ' + esc(dd.deductNote) : ''} ${fmt2(dd.deduct)}</span>`;
       if (dd.fixedTotal) line += `<span class="x" style="margin-top:0">จ่ายเหมา ${fmt2(dd.fixedTotal)}</span>`;
       line += `<span class="x" style="margin-top:0">ยังไม่รวมประกัน (หักที่หน้าสรุปงวด)</span>`;
@@ -1953,10 +1902,10 @@ function updateEditor(){
           return `<li class="off"><i class="od"></i><span class="nm">${esc(m.name)}</span><span class="wg">หยุด</span></li>`;
         const isFx = !!parseNum(fixedMap[m.id]);
         return `<li class="${isFx ? 'fx' : ''}"><i class="od"></i><span class="nm">${esc(m.name)}</span>`
-             + `<span class="wg"><small>ค่าแรงวันนี้</small> <b>${fmtB(dd.teamPer[m.id] || 0)}</b> <small>บาท</small></span></li>`;
+             + `<span class="wg"><small>ค่าแรงวันนี้</small> <b>${fmt2(dd.teamPer[m.id] || 0)}</b> <small>บาท</small></span></li>`;
       }).join('');
       team = `<div class="outteam">
-        <div class="ot-total"><span>เงินรวมวันนี้ทั้งหมด</span><b>${fmtB(dd.money)}<small>บาท</small></b></div>
+        <div class="ot-total"><span>เงินรวมวันนี้ทั้งหมด</span><b>${fmt2(dd.money)}<small>บาท</small></b></div>
         <ul class="ot-list">${li}</ul>
       </div>`;
     }
@@ -1969,7 +1918,7 @@ function updateEditor(){
       <div class="out3">
         <div><span class="out-lb">น้ำยางสุทธิ</span><b class="v">${fmt1(dd.rnet)}<small>กก.</small></b></div>
         <div><span class="out-lb">ยางแห้ง</span><b class="v g">${fmt1(dd.dry)}<small>กก.</small></b></div>
-        <div><span class="out-lb">เงินวันนี้</span><b class="v m">${dd.priced ? fmtB(dd.money) : '–'}<small>${dd.priced ? '฿' : ''}</small></b></div>
+        <div><span class="out-lb">เงินวันนี้</span><b class="v m">${dd.priced ? fmt2(dd.money) : '–'}<small>${dd.priced ? '฿' : ''}</small></b></div>
       </div>
       ${line}
       ${team}
@@ -2484,10 +2433,10 @@ function renderPeriod(){
 
     const crewLines = teamList.map(m => {
       const s = teamPer[m.id];
-      const avg = s.days ? `<small>วันละ ${fmtB(r2(s.latex / s.days))}</small>` : '';
+      const avg = s.days ? `<small>วันละ ${fmt2(r2(s.latex / s.days))}</small>` : '';
       const base = r2(s.latex + s.penOut - s.penIn);
-      const penRows = (s.penOut ? `<div class="ded"><dt>ถูกหัก</dt><dd>−${fmtB(s.penOut)}</dd></div>` : '')
-                    + (s.penIn ? `<div class="gain"><dt>ได้จากที่หัก</dt><dd>+${fmtB(s.penIn)}</dd></div>` : '')
+      const penRows = (s.penOut ? `<div class="ded"><dt>ถูกหัก</dt><dd>−${fmt2(s.penOut)}</dd></div>` : '')
+                    + (s.penIn ? `<div class="gain"><dt>ได้จากที่หัก</dt><dd>+${fmt2(s.penIn)}</dd></div>` : '')
                     + (s.ins ? `<div class="ded"><dt>หักประกัน</dt><dd>−${fmt2(s.ins)}</dd></div>` : '');
       const exMap = new Map();
       s.extrasDetail.forEach(ed => {
@@ -2506,9 +2455,9 @@ function renderPeriod(){
           ${avg}
         </div>
         <div class="cbox">
-          <div class="ctotal"><b>${s.money ? fmtB(s.money) : '–'}</b>บาท</div>
+          <div class="ctotal"><b>${s.money ? fmt2(s.money) : '–'}</b>บาท</div>
           <dl>
-            <div><dt>ค่ายาง</dt><dd>${fmtB(base)}</dd></div>
+            <div><dt>ค่ายาง</dt><dd>${fmt2(base)}</dd></div>
             ${penRows}
             ${extraRows}
           </dl>
@@ -2524,11 +2473,11 @@ function renderPeriod(){
       <div class="slip">
         <div class="slip-head">
           <span class="slip-cap"><i class="ldot blink" aria-hidden="true"></i>ทีมตัดได้รวมงวดนี้</span>
-          <div class="slip-total"><span>${fmtB(P.tPaid)}<small>บาท</small></span></div>
+          <div class="slip-total"><span>${fmt2(P.tPaid)}<small>บาท</small></span></div>
         </div>
         <div class="slip-body">
           <ul class="income">
-            ${incomeLine(ic('box', 16), 'ค่าราคายางสด', fmtB(P.tMoney), '', `<span class="per">ยางแห้ง ${fmt1(P.tDry)} กก. · ก่อนหักประกัน ไม่รวมขี้ยาง</span>`)}
+            ${incomeLine(ic('box', 16), 'ค่าราคายางสด', fmt2(P.tMoney), '', `<span class="per">ยางแห้ง ${fmt1(P.tDry)} กก. · ก่อนหักประกัน ไม่รวมขี้ยาง</span>`)}
             ${dedLine}
             ${insLine}
             ${scrapLine}
@@ -2587,13 +2536,13 @@ function renderPeriod(){
       <h3 class="stats-h">เงิน</h3>
       <dl>
         <div><dt>ราคาเฉลี่ย</dt><dd>${P.avgPrice ? fmtP(P.avgPrice) : '–'}<small>บาท/กก.</small></dd></div>
-        <div class="total"><dt>ค่าราคายางสด<small>ก่อนหักประกัน ไม่รวมขี้ยาง</small></dt><dd class="money">${fmtB(P.tMoney)}<small>บาท</small></dd></div>
+        <div class="total"><dt>ค่าราคายางสด<small>ก่อนหักประกัน ไม่รวมขี้ยาง</small></dt><dd class="money">${fmt2(P.tMoney)}<small>บาท</small></dd></div>
         ${P.tDeduct ? `<div class="minus"><dt>หักก่อนหาร${P.deductNotes.length ? `<small>${esc(P.deductNotes.join(', '))}</small>` : ''}</dt><dd>− ${fmt2(P.tDeduct)}<small>บาท</small></dd></div>` : ''}
         ${P.tIns ? `<div class="minus"><dt>หักประกัน ${fmtP(P.ins.pct)}%<small>หัก ${fmtP(P.ins.pct)}% จาก ${fmt2(P.insBase)} (ค่ายางอย่างเดียว)</small></dt><dd>− ${fmt2(P.tIns)}<small>บาท</small></dd></div>` : ''}
         ${P.tFixed ? `<div><dt>จ่ายเหมา</dt><dd>${fmt2(P.tFixed)}<small>บาท</small></dd></div>` : ''}
         ${P.tPen ? `<div><dt>หักรายคน (แบ่งให้คนอื่นแล้ว)</dt><dd>${fmt2(P.tPen)}<small>บาท</small></dd></div>` : ''}
         ${extraStatLines}
-        <div class="total"><dt>ทีมได้รับรวม</dt><dd>${fmtB(P.tPaid)}<small>บาท</small></dd></div>
+        <div class="total"><dt>ทีมได้รับรวม</dt><dd>${fmt2(P.tPaid)}<small>บาท</small></dd></div>
       </dl>
     </section>
 
@@ -2659,7 +2608,7 @@ function renderDayTable(P){
     const mem = teamList.map(m => {
       const isOff = dd.teamOff.includes(m.id);
       const val = dd.teamPer[m.id] || 0;
-      const txt = isOff ? 'หยุด' : (priced && val ? fmtB(val) : '–');
+      const txt = isOff ? 'หยุด' : (priced && val ? fmt2(val) : '–');
       if (!P.roster.includes(m.id)) return `<td class="c-mem">${txt}</td>`;
       return `<td class="c-mem"><button type="button" class="tchip${isOff ? ' off' : ''}" data-key="${x.k}" data-mid="${m.id}"
         aria-pressed="${isOff}" aria-label="${esc(m.name)} ${isOff ? 'หยุด แตะเพื่อยกเลิก' : 'แตะเพื่อตั้งหยุด'}">${txt}</button></td>`;
@@ -2705,20 +2654,6 @@ $('#dayFilter').addEventListener('click', ev => {
   });
   renderDayTable(collectPeriod());
 });
-
-/* ปุ่มขยายตารางรายวันเต็มจอ / ย่อกลับ */
-const dayCard = document.getElementById('dayTableCard');
-const dayWideBtn = document.getElementById('dayWideBtn');
-function setDayWide(on){
-  if (!dayCard || !dayWideBtn) return;
-  dayCard.classList.toggle('wide', on);
-  document.body.classList.toggle('wide-lock', on);
-  dayWideBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-  const lab = dayWideBtn.querySelector('.wt'); if (lab) lab.textContent = on ? 'ย่อเต็มจอ' : 'เต็มจอ';
-  if (on && window.scrollTo) { try { window.scrollTo(0, 0); } catch (_) {} }
-}
-dayWideBtn.addEventListener('click', () => setDayWide(!dayCard.classList.contains('wide')));
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape') setDayWide(false); });
 
 $('#payoutSlip').addEventListener('click', ev => {
   const b = ev.target.closest('[data-act="godetail"]'); if (!b) return;
